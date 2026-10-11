@@ -54,6 +54,7 @@ type Session = {
   modules: string[];
 };
 import { Logo, Kpi, DataTable, type Row } from "./components";
+import { apiUrl } from "./apiUrl";
 type Summary = {
   revenue: number;
   gross_profit: number;
@@ -125,7 +126,7 @@ export default function App() {
     let live = true;
     (async () => {
       try {
-        const response = await fetch("/api/auth/me", {
+        const response = await fetch(apiUrl("/auth/me"), {
           headers: { Authorization: `Bearer ${accessToken}` },
         });
         if (response.status === 401) {
@@ -157,7 +158,7 @@ export default function App() {
   }, [session?.access_token, refresh]);
   const query = `?start=${start}&end=${end}`;
   const api = useCallback(async (path: string, method = "GET", body?: unknown) => {
-    const r = await fetch("/api" + path, {
+    const r = await fetch(apiUrl(path), {
       method,
       headers: {
         "Content-Type": "application/json",
@@ -238,7 +239,7 @@ export default function App() {
     setError("");
     setBusy(true);
     try {
-      const r = await fetch("/api/reports/" + format + query, {
+      const r = await fetch(apiUrl("/reports/" + format + query), {
         headers: { Authorization: `Bearer ${session!.access_token}` },
       });
       if (!r.ok) throw Error("Could not export this report");

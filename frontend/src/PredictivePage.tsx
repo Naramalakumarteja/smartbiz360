@@ -2,6 +2,7 @@ import {useEffect,useState,type FormEvent} from 'react';
 import {LineChart,Line,BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer} from 'recharts';
 import {Download,RefreshCw,Search} from 'lucide-react';
 import {money,title} from './format';
+import { apiUrl } from './apiUrl';
 import './predictive.css';
 
 type Row=Record<string,any>;
@@ -17,7 +18,7 @@ export default function PredictivePage({api,token}:{api:(path:string,method?:str
  const [data,setData]=useState<Dashboard|null>(null),[horizon,setHorizon]=useState(6),[active,setActive]=useState('revenue'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[refresh,setRefresh]=useState(0),[exporting,setExporting]=useState(false);
  const [scenario,setScenario]=useState<Row|null>(null),[estimate,setEstimate]=useState<Row|null>(null),[estimating,setEstimating]=useState(false);
  useEffect(()=>{let live=true;setLoading(true);setError('');api(`/predictive/dashboard?horizon=${horizon}`).then(d=>{if(live){setData(d);setScenario(s=>s||d.models.marketing.examples[0])}}).catch(e=>live&&setError(e.message)).finally(()=>live&&setLoading(false));return()=>{live=false}},[horizon,refresh,token]);
- async function download(){setExporting(true);setError('');try{const r=await fetch(`/api/predictive/export/${active}?horizon=${horizon}`,{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error('Prediction export failed');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=`smartbiz-${active}-predictions.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){setError((e as Error).message)}finally{setExporting(false)}}
+ async function download(){setExporting(true);setError('');try{const r=await fetch(apiUrl(`/predictive/export/${active}?horizon=${horizon}`),{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error('Prediction export failed');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=`smartbiz-${active}-predictions.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){setError((e as Error).message)}finally{setExporting(false)}}
  async function predictCampaign(e:FormEvent){e.preventDefault();if(!scenario)return;setEstimating(true);setEstimate(null);setError('');try{const {name,...body}=scenario;setEstimate(await api('/predictive/marketing/estimate','POST',body))}catch(e){setError((e as Error).message)}finally{setEstimating(false)}}
  const meta=data?.metadata[active];const model=data?.models[active];
  const revenue=data?.models.revenue.forecast.reduce((s:number,r:Row)=>s+r.forecast,0)||0;
