@@ -998,3 +998,41 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .dark select { background: #253f31; color: #d5e9dc; }
 @media(max-width:600px) { .admin-page .panel { padding: 16px !important; } .admin-page table { min-width: 600px; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
+
+
+/* Nexora Retail Intelligence logo lockup */
+.logo-full {
+  width: 100%;
+  max-width: 199px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: #031713;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(36, 221, 164, 0.10);
+}
+.logo-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.login-story .logo-full {
+  max-width: 420px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 11px;
+}
+.sidebar .logo-full {
+  max-width: 199px;
+}
+.login-form .logo-full {
+  display: none;
+}
+@media (max-width: 850px) {
+  .login-form .logo-full {
+    display: flex;
+    max-width: 360px;
+    margin: 0 auto 28px;
+  }
+}

@@ -2,7 +2,14 @@ import { useState } from "react";
 import { ChartNoAxesCombined, Search } from "lucide-react";
 import { money, title } from "./format";
 export type Row = Record<string, string | number | boolean>;
-export function Logo() {
+export function Logo({ variant = "compact" }: { variant?: "compact" | "full" } = {}) {
+  if (variant === "full") {
+    return (
+      <div className="logo logo-full">
+        <img src="/assets/nexora-retail-intelligence.webp" alt="Nexora Retail Intelligence" />
+      </div>
+    );
+  }
   return (
     <div className="logo">
       <span>

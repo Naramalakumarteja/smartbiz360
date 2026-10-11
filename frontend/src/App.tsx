@@ -307,7 +307,7 @@ export default function App() {
     return (
       <div className="login">
         <section className="login-story">
-          <Logo />
+          <Logo variant="full" />
           <div>
             <span className="eyebrow">NEXORA INTELLIGENCE PLATFORM</span>
             <h1>
@@ -329,6 +329,7 @@ export default function App() {
           <small>SMARTBIZ 360 · MBA project demonstration</small>
         </section>
         <section className="login-form">
+          <Logo variant="full" />
           <span className="pill">SYNTHETIC DATA ENVIRONMENT</span>
           <h2>Welcome to your workspace</h2>
           <p>Sign in to Nexora Retail & E-Commerce. Demo-only accounts use the locally configured password; all business data is synthetic.</p>
@@ -373,7 +374,7 @@ export default function App() {
   return (
     <div className={dark ? "app dark" : "app"}>
       <aside className={mobile ? "sidebar open" : "sidebar"}>
-        <Logo />
+        <Logo variant="full" />
         <div className="workspace">
           <span className="avatar">N</span>
           <div>
