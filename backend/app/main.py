@@ -40,6 +40,8 @@ from .admin import router as admin_router
 app.include_router(admin_router)
 from .presence import router as presence_router
 app.include_router(presence_router)
+from .databricks import router as databricks_router
+app.include_router(databricks_router)
 
 from sqlalchemy.exc import OperationalError
 

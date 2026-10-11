@@ -255,6 +255,24 @@ class GeneratedReport(Base):
     csv: Mapped[bytes] = mapped_column(LargeBinary)
     deleted: Mapped[bool] = mapped_column(default=False)
 
+class DatabricksConnection(Base):
+    """One encrypted Databricks service-principal credential set per signed-in account."""
+    __tablename__ = "databricks_connections"
+    __table_args__ = (UniqueConstraint("user_id", name="uq_databricks_connections_user_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    workspace_host: Mapped[str] = mapped_column(String(255))
+    http_path: Mapped[str] = mapped_column(String(300))
+    catalog: Mapped[str] = mapped_column(String(128))
+    schema_name: Mapped[str] = mapped_column(String(128))
+    client_id: Mapped[str] = mapped_column(String(255))
+    encrypted_client_secret: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    connection_status: Mapped[str] = mapped_column(String(24), nullable=False, default="not_tested", server_default="not_tested")
+    last_tested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
 class SecurityEvent(Base):
     __tablename__ = "security_events"
 

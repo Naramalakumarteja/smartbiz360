@@ -91,26 +91,58 @@ function initialTheme():ThemeId {
  try { const saved=localStorage.getItem("smartbiz-theme-v2"); if(saved && themes.some(t=>t.id===saved)) return saved as ThemeId; return localStorage.getItem("smartbiz-theme")==="dark"?"midnight":"nexora"; }
  catch { return "nexora"; }
 }
-function ThemeSettings({activeTheme,onThemeChange}:{activeTheme:ThemeId;onThemeChange:(theme:ThemeId)=>void}) {
+type DatabricksInfo = { configured: boolean; workspace_url?: string; http_path?: string; catalog?: string; schema_name?: string; client_id?: string; status?: string; last_tested_at?: string | null };
+type AppApi = (path:string, method?:string, body?:unknown)=>Promise<any>;
+function ThemeSettings({activeTheme,onThemeChange,api}:{activeTheme:ThemeId;onThemeChange:(theme:ThemeId)=>void;api:AppApi}) {
  const selected=themes.find(t=>t.id===activeTheme)??themes[0];
+ const [connection,setConnection]=useState<DatabricksInfo|null>(null);
+ const [workspaceUrl,setWorkspaceUrl]=useState("");
+ const [httpPath,setHttpPath]=useState("");
+ const [catalog,setCatalog]=useState("main");
+ const [schemaName,setSchemaName]=useState("default");
+ const [clientId,setClientId]=useState("");
+ const [clientSecret,setClientSecret]=useState("");
+ const [connectionBusy,setConnectionBusy]=useState(false);
+ const [connectionError,setConnectionError]=useState("");
+ const [connectionMessage,setConnectionMessage]=useState("");
+ const [tables,setTables]=useState<string[]>([]);
+ const [selectedTable,setSelectedTable]=useState("");
+ const [preview,setPreview]=useState<any>(null);
+ useEffect(()=>{let live=true;api("/integrations/databricks").then((data)=>{if(!live)return;setConnection(data.configured?data:null);if(data.configured){setWorkspaceUrl(data.workspace_url||"");setHttpPath(data.http_path||"");setCatalog(data.catalog||"main");setSchemaName(data.schema_name||"default");setClientId(data.client_id||"");}}).catch((e)=>{if(live)setConnectionError((e as Error).message)}).finally(()=>{if(live)setConnectionBusy(false)});return()=>{live=false};},[api]);
+ async function saveConnection(event:FormEvent<HTMLFormElement>){event.preventDefault();setConnectionBusy(true);setConnectionError("");setConnectionMessage("");setTables([]);setPreview(null);try{const saved=await api("/integrations/databricks","PUT",{workspace_url:workspaceUrl,http_path:httpPath,catalog,schema_name:schemaName,client_id:clientId,client_secret:clientSecret||undefined});setConnection(saved);setClientSecret("");setConnectionMessage("Configuration saved. Test the connection before browsing tables.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function testConnection(){setConnectionBusy(true);setConnectionError("");setConnectionMessage("");try{const data=await api("/integrations/databricks/test","POST");setConnection(data);setConnectionMessage("Connected successfully. You can now browse tables in the selected schema.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function browseTables(){setConnectionBusy(true);setConnectionError("");setPreview(null);try{const data=await api("/integrations/databricks/tables");setTables(data.tables||[]);setSelectedTable(data.tables?.[0]||"");setConnectionMessage(data.truncated?"Showing the first 250 tables.":"Table list loaded.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function previewTable(){if(!selectedTable)return;setConnectionBusy(true);setConnectionError("");try{setPreview(await api("/integrations/databricks/tables/"+encodeURIComponent(selectedTable)+"/preview"));}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function removeConnection(){setConnectionBusy(true);setConnectionError("");try{await api("/integrations/databricks","DELETE");setConnection(null);setWorkspaceUrl("");setHttpPath("");setCatalog("main");setSchemaName("default");setClientId("");setClientSecret("");setTables([]);setPreview(null);setConnectionMessage("Databricks workspace disconnected.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
  return <div className="settings-layout">
   <section className="panel settings-panel">
    <div className="panel-head"><div><h2>Appearance</h2><p>Choose a workspace look. Your selection applies immediately.</p></div><span className="pill">{selected.name}</span></div>
    <div className="theme-grid">{themes.map(theme=><button type="button" key={theme.id} className={`theme-card ${activeTheme===theme.id?"active":""}`} aria-pressed={activeTheme===theme.id} onClick={()=>onThemeChange(theme.id)}>
     <span className="theme-preview" style={{background:theme.bg,borderColor:theme.line,color:theme.text}}>
      <span className="theme-preview-top" style={{borderColor:theme.line}}><i style={{background:"#ff6b6b"}}/><i style={{background:"#f6c453"}}/><i style={{background:"#52c788"}}/><span style={{background:theme.surface,borderColor:theme.line}}/></span>
-     <span className="theme-preview-body"><span className="theme-preview-sidebar" style={{background:theme.surface,borderColor:theme.line}}><i style={{background:theme.accent}}/><i/><i/><i/></span>
-      <span className="theme-preview-content"><i className="theme-preview-line" style={{background:theme.muted,width:"50%"}}/><i className="theme-preview-line" style={{background:theme.line,width:"80%"}}/><i className="theme-preview-chart" style={{background:theme.accent}}/><i className="theme-preview-line" style={{background:theme.line,width:"65%"}}/></span></span>
+     <span className="theme-preview-body"><span className="theme-preview-sidebar" style={{background:theme.surface,borderColor:theme.line}}><i style={{background:theme.accent}}/><i/><i/><i/></span><span className="theme-preview-content"><i className="theme-preview-line" style={{background:theme.muted,width:"50%"}}/><i className="theme-preview-line" style={{background:theme.line,width:"80%"}}/><i className="theme-preview-chart" style={{background:theme.accent}}/><i className="theme-preview-line" style={{background:theme.line,width:"65%"}}/></span></span>
     </span>
     <span className="theme-card-footer"><span><b>{theme.name}</b><small>{theme.family}</small></span><span className="theme-swatches" aria-hidden="true"><i style={{background:theme.bg,borderColor:theme.line}}/><i style={{background:theme.surface,borderColor:theme.line}}/><i style={{background:theme.accent,borderColor:theme.accent}}/></span>{activeTheme===theme.id&&<span className="theme-check"><Check size={13}/></span>}</span>
    </button>)}</div>
-   <p className="settings-footnote">Themes are saved in this browser. The gallery uses built-in colors and adds no external packages.</p>
+   <p className="settings-footnote">Theme preferences are saved in this browser. The gallery requires no external packages.</p>
   </section>
   <section className="panel connector-panel">
-   <div className="panel-head"><div><h2>Data connections</h2><p>Choose where Nexora reads business data.</p></div><Database size={21}/></div>
-   <div className="connector-row"><span className="connector-icon"><Database size={19}/></span><div className="connector-copy"><b>Built-in demo workspace</b><small>Available now · synthetic sample data</small></div><span className="connector-state">Active</span></div>
-   <div className="connector-row"><span className="connector-icon"><Database size={19}/></span><div className="connector-copy"><b>Databricks workspace</b><small>Per-customer connection · read-only data access</small></div><span className="connector-state pending">Next</span></div>
-   <p className="connector-note">The Databricks connector is not live yet. Before enabling it, the backend needs customer-level connection ownership, server-side credential protection, read-only query limits, and tenant-isolation tests. No workspace credentials are collected or stored by this screen.</p>
+   <div className="panel-head"><div><h2>Databricks workspace</h2><p>Connect a workspace owned by your organization.</p></div><Database size={21}/></div>
+   <p className="connector-note">Use a Databricks service principal configured for read-only access to your SQL warehouse and selected catalog/schema. Save stores the OAuth secret encrypted on the server; it is never sent back to the browser. SQL warehouse usage may incur charges in your Databricks account.</p>
+   <form className="databricks-form" onSubmit={saveConnection}>
+    <label>Workspace URL<input type="url" required placeholder="https://adb-…azuredatabricks.net" value={workspaceUrl} onChange={e=>setWorkspaceUrl(e.target.value)} autoComplete="url"/></label>
+    <label>SQL warehouse HTTP Path<input required placeholder="/sql/1.0/warehouses/…" value={httpPath} onChange={e=>setHttpPath(e.target.value)}/></label>
+    <div className="databricks-form-row"><label>Catalog<input required value={catalog} onChange={e=>setCatalog(e.target.value)}/></label><label>Schema<input required value={schemaName} onChange={e=>setSchemaName(e.target.value)}/></label></div>
+    <label>Service-principal OAuth client ID<input required value={clientId} onChange={e=>setClientId(e.target.value)} autoComplete="off"/></label>
+    <label>OAuth client secret<input type="password" required={!connection} value={clientSecret} onChange={e=>setClientSecret(e.target.value)} placeholder={connection?"Saved securely · enter only to rotate":"Paste the service-principal secret"} autoComplete="new-password"/><small>{connection?"Leave blank to keep the existing secret. The secret is write-only.":"The secret is sent only to this app's HTTPS API and is encrypted before storage."}</small></label>
+    <div className="connector-actions"><button className="primary" type="submit" disabled={connectionBusy}>{connectionBusy?"Saving…":connection?"Save changes":"Save connection"}</button>{connection&&<><button type="button" disabled={connectionBusy} onClick={testConnection}>Test connection</button><button type="button" disabled={connectionBusy} onClick={removeConnection}>Disconnect</button></>}</div>
+   </form>
+   {connectionError&&<p className="connector-message connector-error" role="alert">{connectionError}</p>}
+   {connectionMessage&&<p className="connector-message" role="status">{connectionMessage}</p>}
+   {connection&&<div className="connector-status"><span className={`connector-state ${connection.status==="connected"?"":"pending"}`}>{connection.status==="connected"?"Connected":connection.status==="failed"?"Connection failed":"Saved · not tested"}</span><small>Workspace: {connection.workspace_url} · Catalog/schema: {connection.catalog}.{connection.schema_name}</small>{connection.last_tested_at&&<small>Last checked: {new Date(connection.last_tested_at).toLocaleString()}</small>}</div>}
+   {connection?.status==="connected"&&<div className="table-browser"><div className="connector-actions"><button type="button" disabled={connectionBusy} onClick={browseTables}>Browse tables</button>{tables.length>0&&<><select aria-label="Table to preview" value={selectedTable} onChange={e=>{setSelectedTable(e.target.value);setPreview(null)}}>{tables.map(t=><option key={t} value={t}>{t}</option>)}</select><button type="button" disabled={connectionBusy||!selectedTable} onClick={previewTable}>Preview 50 rows</button></>}</div>
+   {tables.length>0&&<small>{tables.length} table(s) listed · preview capped at 50 rows</small>}
+   {preview&&<div className="table-scroll databricks-preview"><table><thead><tr>{preview.columns.map((column:string)=><th key={column}>{column}</th>)}</tr></thead><tbody>{preview.rows.map((row:Record<string,unknown>,index:number)=><tr key={index}>{preview.columns.map((column:string)=><td key={column}>{row[column]===null||row[column]===undefined?"—":String(row[column])}</td>)}</tr>)}</tbody></table><small>Read-only preview · maximum {preview.limit} rows</small></div>}</div>}
   </section>
  </div>;
 }
@@ -616,7 +648,7 @@ export default function App() {
               {page === "copilot" && <CopilotPage api={api} token={session.access_token}/>}
               {page === "reports" && <ReportsPage api={api} token={session.access_token}/>}
               {page === "admin" && <AdminPage api={api}/>}
-              {page === "settings" && <ThemeSettings activeTheme={activeTheme} onThemeChange={setActiveTheme} />}
+              {page === "settings" && <ThemeSettings activeTheme={activeTheme} onThemeChange={setActiveTheme} api={api} />}
             </>
           )}
           <footer>

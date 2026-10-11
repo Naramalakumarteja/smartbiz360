@@ -17,7 +17,7 @@ from database.generate import cents, month_start, month_end, START, END
 def validate_database(db):
     # Presence is volatile operational state, not part of the deterministic
     # synthetic business dataset. It has a user_id key rather than an id column.
-    operational_tables = {"user_presence"}
+    operational_tables = {"user_presence", "databricks_connections"}
     data = {
         t.name: [dict(r) for r in db.execute(select(t).order_by(t.c.id)).mappings()]
         for t in Base.metadata.sorted_tables
