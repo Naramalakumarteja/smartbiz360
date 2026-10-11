@@ -21,7 +21,7 @@ const PRESETS = [
 ] as const;
 type PresetKey = typeof PRESETS[number]["key"];
 
-function authHeaders(token: string) { return { Authorization: \`Bearer \${token}\` }; }
+function authHeaders(token: string) { return { Authorization: `Bearer ${token}` }; }
 
 function Face({ person, urls, size = "normal" }: {
   person?: Person; urls: Record<number, string>; size?: "normal" | "small";
@@ -31,7 +31,7 @@ function Face({ person, urls, size = "normal" }: {
   const preset = PRESETS.find((item) => item.key === key) || PRESETS[0];
   const src = person?.has_custom_avatar ? urls[person.id] : undefined;
   return (
-    <span className={\`presence-face presence-face--\${key} presence-face--\${size}\`} aria-hidden="true">
+    <span className={`presence-face presence-face--${key} presence-face--${size}`} aria-hidden="true">
       {src ? <img src={src} alt="" /> : <span>{preset.emoji}</span>}
     </span>
   );
@@ -80,7 +80,7 @@ export default function TeamPresence({ token, email, role }: Props) {
   const [avatarUrls, setAvatarUrls] = useState<Record<number, string>>({});
   const me = users.find((person) => person.email.toLowerCase() === email.toLowerCase());
   const avatarSignature = useMemo(
-    () => users.map((person) => \`\${person.id}:\${person.has_custom_avatar ? person.avatar_updated_at : "preset"}\`).sort().join("|"),
+    () => users.map((person) => `${person.id}:${person.has_custom_avatar ? person.avatar_updated_at : "preset"}`).sort().join("|"),
     [users],
   );
 
@@ -123,7 +123,7 @@ export default function TeamPresence({ token, email, role }: Props) {
       if (avatarCache.current[person.id]?.version === person.avatar_updated_at) continue;
       void (async () => {
         try {
-          const response = await fetch(apiUrl(\`/presence/avatar/\${person.id}\`), { headers: authHeaders(token) });
+          const response = await fetch(apiUrl(`/presence/avatar/${person.id}`), { headers: authHeaders(token) });
           if (!response.ok) return;
           const url = URL.createObjectURL(await response.blob());
           if (!active) { URL.revokeObjectURL(url); return; }
@@ -183,15 +183,15 @@ export default function TeamPresence({ token, email, role }: Props) {
         <Face person={me} urls={avatarUrls} size="small" />
       </button>
       <button className="presence-count-trigger" type="button"
-        aria-label={status === "ready" ? \`\${count} people online\` : "Online presence status"}
+        aria-label={status === "ready" ? `${count} people online` : "Online presence status"}
         onClick={() => { setOpen((value) => !value); setError(""); setMessage(""); }}>
-        <span className={\`presence-live-dot \${status === "ready" ? "is-live" : ""}\`} />
-        {status === "ready" ? \`\${count} online\` : status === "loading" ? "Connecting…" : "Presence unavailable"}
+        <span className={`presence-live-dot ${status === "ready" ? "is-live" : ""}`} />
+        {status === "ready" ? `${count} online` : status === "loading" ? "Connecting…" : "Presence unavailable"}
       </button>
 
       {open && <section className="presence-popover" aria-label="Team presence and profile">
         <div className="presence-popover-head">
-          <div><b>Team presence</b><small>{status === "ready" ? \`\${count} online now\` : status === "loading" ? "Connecting to workspace…" : "Presence service unavailable"}</small></div>
+          <div><b>Team presence</b><small>{status === "ready" ? `${count} online now` : status === "loading" ? "Connecting to workspace…" : "Presence service unavailable"}</small></div>
           <button className="icon presence-close" type="button" aria-label="Close presence panel" onClick={() => setOpen(false)}><X size={17} /></button>
         </div>
         <div className="presence-me">
@@ -203,7 +203,7 @@ export default function TeamPresence({ token, email, role }: Props) {
           {PRESETS.map((preset) => <button key={preset.key} type="button" className="presence-avatar-option"
             disabled={saving} aria-pressed={!me?.has_custom_avatar && me?.avatar_key === preset.key}
             title={preset.label} onClick={() => void savePreset(preset.key)}>
-            <span className={\`presence-face presence-face--\${preset.key}\`}><span>{preset.emoji}</span></span>
+            <span className={`presence-face presence-face--${preset.key}`}><span>{preset.emoji}</span></span>
             <small>{preset.label.split(" ")[1]}</small>
             {!me?.has_custom_avatar && me?.avatar_key === preset.key && <Check className="presence-selected" size={13} />}
           </button>)}
