@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { tutorialTracks } from "./tutorial";
+import { tutorialTracks, tutorialStorageKey } from "./tutorial";
 
 describe("new-user tutorial content", () => {
+  it("keeps the completion key scoped to a normalized user email", () => {
+    expect(tutorialStorageKey(" Admin@Nexora.demo ")).toBe("nexora-tutorial-status:admin@nexora.demo");
+    expect(tutorialStorageKey("admin@nexora.demo")).not.toBe(tutorialStorageKey("finance@nexora.demo"));
+  });
+
   it("offers all six learning paths", () => {
     expect(tutorialTracks.map((track) => track.id)).toEqual([
       "start", "business", "analytics", "personalize", "admin", "databricks",
