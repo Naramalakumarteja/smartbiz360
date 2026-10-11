@@ -15,7 +15,6 @@ from .auth import current_user, passwords, token, require, role_name, PERMISSION
 from .security_audit import add_security_event, install_audit_middleware
 from analytics.service import summary
 from analytics.enterprise import rfm, campaign_roi, cash_flow, temporal_records
-from ml.service import forecast
 from .schemas import (
     DashboardResponse,
     ModuleResponse,
@@ -297,6 +296,8 @@ def data_quality(db: Session = Depends(get_db), user: User = Depends(current_use
 @app.get("/api/forecasting")
 def forecasting(db: Session = Depends(get_db), user: User = Depends(current_user)):
     require(db, user, "forecasting")
+    from ml.service import forecast
+
     return forecast(summary(db)["trend"])
 
 

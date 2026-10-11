@@ -1,8 +1,6 @@
 """Authenticated inference and persisted model metadata; GET never trains models."""
 import csv
 from io import StringIO
-import numpy as np
-import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, model_validator
@@ -11,7 +9,6 @@ from sqlalchemy.orm import Session
 from .db import Base, get_db
 from .auth import current_user, require
 from .models import User
-from ml.pipeline import load_bundle, MARKETING_FEATURES, serial
 
 router=APIRouter(prefix='/api/predictive',tags=['Predictive analytics'])
 
@@ -51,7 +48,7 @@ def dashboard_data(db,horizon):
         c=categories.setdefault(row['category'],dict(category=row['category'],predicted_demand=0,inventory=0))
         c['predicted_demand']+=row['predicted_demand'];c['inventory']+=row['inventory']
     result['models']['demand']['categories']=list(categories.values())
-    return serial(result)
+    return result
 
 
 @router.get('/dashboard')
@@ -85,6 +82,8 @@ class CampaignEstimate(BaseModel):
 @router.post('/marketing/estimate')
 def campaign_estimate(body:CampaignEstimate,db:Session=Depends(get_db),user:User=Depends(current_user)):
     authorize(db,user)
+    import pandas as pd
+    from ml.pipeline import MARKETING_FEATURES, load_bundle
     saved=saved_models(db)
     try:bundle=load_bundle()
     except (FileNotFoundError,ValueError) as exc:raise HTTPException(503,'Saved model artifact unavailable; retrain models.') from exc
