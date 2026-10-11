@@ -15,10 +15,6 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: SEED_PASSWORD
-        generateValue: true
+        sync: false
       - key: CORS_ORIGINS
         sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: COPILOT_LLM_MODEL
-        value: ""
