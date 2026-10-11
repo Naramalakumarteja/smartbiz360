@@ -60,7 +60,7 @@ type Session = {
 import { Logo, Kpi, DataTable, type Row } from "./components";
 import { apiUrl } from "./apiUrl";
 import { getDailyQuote, getLocalDateKey, getQuoteStorageKey, type DailyQuote } from "./dailyQuote";
-import { tutorialTracks, type TutorialTrackId } from "./tutorial";
+import { tutorialTracks, tutorialStorageKey, type TutorialTrackId } from "./tutorial";
 type Summary = {
   revenue: number;
   gross_profit: number;

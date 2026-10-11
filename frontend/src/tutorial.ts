@@ -71,6 +71,3 @@ export const tutorialTracks: TutorialTrack[] = [
 ] as const;
 export type TutorialTrackId = (typeof tutorialTracks)[number]["id"];
 
-export function tutorialStorageKey(email: string): string {
-  return `nexora-tutorial-status:${email.trim().toLowerCase()}`;
-}
