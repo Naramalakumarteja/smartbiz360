@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Camera, CircleHelp, X, Upload, Check } from "lucide-react";
+import { Camera, CircleHelp, X, Upload, Check, ShieldCheck, Sparkles, Palette } from "lucide-react";
 import { apiUrl } from "./apiUrl";
 
 type Person = {
@@ -20,6 +20,18 @@ const PRESETS = [
   { key: "teal-octopus", label: "Teal Octopus", emoji: "🐙" },
 ] as const;
 type PresetKey = typeof PRESETS[number]["key"];
+type AdminEffect = "aurora" | "cosmic" | "ember";
+const ADMIN_EFFECTS: { key: AdminEffect; label: string; detail: string }[] = [
+  { key: "aurora", label: "Aurora", detail: "Northern lights" },
+  { key: "cosmic", label: "Cosmic", detail: "Nebula glow" },
+  { key: "ember", label: "Ember", detail: "Warm energy" },
+];
+function readAdminEffect(email: string): AdminEffect {
+  try {
+    const value = localStorage.getItem(`nexora-admin-profile-effect:${email.trim().toLowerCase()}`);
+    return ADMIN_EFFECTS.some((effect) => effect.key === value) ? value as AdminEffect : "aurora";
+  } catch { return "aurora"; }
+}
 
 function authHeaders(token: string) { return { Authorization: `Bearer ${token}` }; }
 
@@ -78,7 +90,18 @@ export default function TeamPresence({ token, email, role }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const avatarCache = useRef<Record<number, { version: string; url: string }>>({});
   const [avatarUrls, setAvatarUrls] = useState<Record<number, string>>({});
+  const isAdmin = role.trim().toUpperCase() === "ADMIN";
+  const [adminEffect, setAdminEffect] = useState<AdminEffect>(() => readAdminEffect(email));
   const me = users.find((person) => person.email.toLowerCase() === email.toLowerCase());
+  const adminDisplayName = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (character) => character.toUpperCase()) || "Workspace Admin";
+  useEffect(() => { setAdminEffect(readAdminEffect(email)); }, [email]);
+
+  function chooseAdminEffect(effect: AdminEffect) {
+    setAdminEffect(effect);
+    try { localStorage.setItem(`nexora-admin-profile-effect:${email.trim().toLowerCase()}`, effect); }
+    catch { /* The visual effect still works if local storage is disabled. */ }
+  }
+
   const avatarSignature = useMemo(
     () => users.map((person) => `${person.id}:${person.has_custom_avatar ? person.avatar_updated_at : "preset"}`).sort().join("|"),
     [users],
@@ -189,7 +212,97 @@ export default function TeamPresence({ token, email, role }: Props) {
         {status === "ready" ? `${count} online` : status === "loading" ? "Connecting…" : "Presence unavailable"}
       </button>
 
-      {open && <section className="presence-popover" aria-label="Team presence and profile">
+
+      {open && isAdmin && (
+        <div className="admin-profile-overlay" role="presentation" onClick={() => setOpen(false)}>
+          <section
+            className={`admin-profile-showcase admin-effect--${adminEffect}`}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Administrator profile studio"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <aside className="admin-profile-sidebar">
+              <div className="admin-profile-sidebar-head">
+                <div className="admin-studio-brand"><span className="admin-studio-brand-icon"><Palette size={17} /></span><span><b>Profile Studio</b><small>NEXORA ADMIN</small></span></div>
+                <button type="button" className="admin-studio-close" aria-label="Close profile studio" onClick={() => setOpen(false)}><X size={18} /></button>
+              </div>
+              <div className="admin-studio-identity">
+                <div className="admin-studio-avatar-wrap">
+                  <Face person={me} urls={avatarUrls} />
+                  <span className="admin-studio-online" title="Online" />
+                </div>
+                <div className="admin-studio-identity-copy"><b>{adminDisplayName}</b><span>{email}</span><small><ShieldCheck size={12} /> Administrator</small></div>
+              </div>
+              <div className="admin-studio-section-title"><span>PROFILE EFFECT</span><small>Admin only</small></div>
+              <div className="admin-effect-options">
+                {ADMIN_EFFECTS.map((effect) => (
+                  <button key={effect.key} type="button" className={`admin-effect-option ${adminEffect === effect.key ? "selected" : ""}`}
+                    aria-pressed={adminEffect === effect.key} onClick={() => chooseAdminEffect(effect.key)}>
+                    <span className={`admin-effect-mini admin-effect-mini--${effect.key}`}><i /><i /><i /></span>
+                    <span><b>{effect.label}</b><small>{effect.detail}</small></span>
+                    {adminEffect === effect.key && <Check size={15} />}
+                  </button>
+                ))}
+              </div>
+              <div className="admin-studio-section-title"><span>AVATAR DECORATION</span><small>Choose a look</small></div>
+              <div className="presence-avatar-grid admin-avatar-grid">
+                {PRESETS.map((preset) => <button key={preset.key} type="button" className="presence-avatar-option"
+                  disabled={saving} aria-pressed={!me?.has_custom_avatar && me?.avatar_key === preset.key}
+                  title={preset.label} onClick={() => void savePreset(preset.key)}>
+                  <span className={`presence-face presence-face--${preset.key}`}><span>{preset.emoji}</span></span>
+                  <small>{preset.label.split(" ")[1]}</small>
+                  {!me?.has_custom_avatar && me?.avatar_key === preset.key && <Check className="presence-selected" size={13} />}
+                </button>)}
+              </div>
+              <input ref={fileInput} className="presence-file-input" type="file" accept="image/png,image/jpeg,image/webp"
+                onChange={(event) => void uploadPhoto(event.currentTarget.files?.[0])} />
+              <button type="button" className="admin-studio-upload" disabled={saving} onClick={() => fileInput.current?.click()}>
+                {saving ? <span className="presence-spinner" /> : <Camera size={15} />}
+                Upload profile picture
+                <Upload size={14} />
+              </button>
+              <small className="admin-studio-note">PNG, JPG or WebP · square crop · stored in the workspace database</small>
+              {message && <p className="presence-message" role="status">{message}</p>}
+              {error && <p className="presence-error" role="alert">{error}</p>}
+            </aside>
+            <div className="admin-profile-stage">
+              <div className="admin-stage-topline"><span><Sparkles size={15} /> MOTION PROFILE</span><span>LIVE PREVIEW</span></div>
+              <div className="admin-stage-orb admin-stage-orb-one" />
+              <div className="admin-stage-orb admin-stage-orb-two" />
+              <div className="admin-stage-orb admin-stage-orb-three" />
+              <div className="admin-profile-preview-card">
+                <div className="admin-profile-cover">
+                  <div className="admin-cover-stars"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                  <span className="admin-cover-tag"><Sparkles size={12} /> NEXORA ELITE</span>
+                  <div className="admin-cover-wave" />
+                </div>
+                <div className="admin-preview-profile-body">
+                  <div className="admin-preview-avatar-ring"><Face person={me} urls={avatarUrls} /></div>
+                  <div className="admin-preview-action"><span className="admin-presence-pill"><i /> Online</span><span className="admin-role-badge"><ShieldCheck size={12} /> ADMIN</span></div>
+                  <div className="admin-preview-nameplate"><b>{adminDisplayName}</b><span><Sparkles size={13} /> WORKSPACE GUARDIAN</span></div>
+                  <p className="admin-preview-email">{email}</p>
+                  <div className="admin-preview-divider" />
+                  <div className="admin-preview-about"><span>ABOUT ME</span><p>Building a sharper view of the business, one insight at a time.</p></div>
+                  <div className="admin-preview-stats"><span><b>{count}</b><small>TEAM ONLINE</small></span><span><b>ADMIN</b><small>ACCESS LEVEL</small></span><span><b>NEXORA</b><small>WORKSPACE</small></span></div>
+                </div>
+              </div>
+              <div className="admin-profile-stage-footer"><span className="admin-motion-indicator"><i /> Motion is on</span><span>Special profile cosmetics are visible to administrators only.</span></div>
+              <div className="admin-stage-online-strip">
+                <div><b>Team presence</b><small>{status === "ready" ? `${count} online now` : status === "loading" ? "Connecting…" : "Presence unavailable"}</small></div>
+                <div className="admin-stage-online-people">
+                  {users.slice(0, 7).map((person) => <span className="admin-online-avatar" key={person.id} title={person.email}>
+                    <Face person={person} urls={avatarUrls} size="small" />
+                    <i />
+                  </span>)}
+                  {users.length > 7 && <span className="admin-online-overflow">+{users.length - 7}</span>}
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+      {open && !isAdmin && <section className="presence-popover" aria-label="Team presence and profile">
         <div className="presence-popover-head">
           <div><b>Team presence</b><small>{status === "ready" ? `${count} online now` : status === "loading" ? "Connecting to workspace…" : "Presence service unavailable"}</small></div>
           <button className="icon presence-close" type="button" aria-label="Close presence panel" onClick={() => setOpen(false)}><X size={17} /></button>
