@@ -59,6 +59,7 @@ type Session = {
 };
 import { Logo, Kpi, DataTable, type Row } from "./components";
 import { apiUrl } from "./apiUrl";
+import { getDailyQuote, getLocalDateKey, getQuoteStorageKey, type DailyQuote } from "./dailyQuote";
 type Summary = {
   revenue: number;
   gross_profit: number;
@@ -201,6 +202,7 @@ export default function App() {
     [result, setResult] = useState<any>(null),
     [modal, setModal] = useState(false),
     [notes, setNotes] = useState<any[] | null>(null);
+  const [dailyQuote, setDailyQuote] = useState<DailyQuote | null>(null);
   useEffect(()=>{window.history.replaceState(null,"",`#/${page}`)},[page]);
   useEffect(() => {
     const nextOwner = session?.email?.trim().toLowerCase() ?? null;
@@ -260,6 +262,36 @@ export default function App() {
     })();
     return () => { live = false; };
   }, [session?.access_token, refresh]);
+  // Show one quote for each authenticated account once per local calendar day.
+  useEffect(() => {
+    if (!session || verifiedToken !== session.access_token) {
+      setDailyQuote(null);
+      return;
+    }
+    const email = session.email.trim().toLowerCase();
+    const today = getLocalDateKey();
+    try {
+      if (localStorage.getItem(getQuoteStorageKey(email)) === today) {
+        setDailyQuote(null);
+        return;
+      }
+      // Mark it before opening so refreshing or dismissing won't repeatedly interrupt the user.
+      localStorage.setItem(getQuoteStorageKey(email), today);
+    } catch {
+      // Still show today's quote when browser storage is disabled.
+    }
+    setDailyQuote(getDailyQuote(email));
+  }, [session?.access_token, session?.email, verifiedToken]);
+
+  useEffect(() => {
+    if (!dailyQuote) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDailyQuote(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [dailyQuote]);
+
   const query = `?start=${start}&end=${end}`;
   const api = useCallback(async (path: string, method = "GET", body?: unknown) => {
     const r = await fetch(apiUrl(path), {
@@ -686,6 +718,32 @@ export default function App() {
           </footer>
         </main>
       </div>
+      {dailyQuote && (
+        <div className="daily-quote-backdrop" onClick={() => setDailyQuote(null)}>
+          <section
+            className="daily-quote-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="daily-quote-title"
+            aria-describedby="daily-quote-text"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button className="daily-quote-close" type="button" aria-label="Close quote of the day" onClick={() => setDailyQuote(null)}>
+              <X size={18} />
+            </button>
+            <div className="daily-quote-mark"><Sparkles size={18} /></div>
+            <span className="daily-quote-kicker">YOUR DAILY RESET · {getLocalDateKey()}</span>
+            <h2 id="daily-quote-title">Quote of the Day</h2>
+            <div className="daily-quote-glyph" aria-hidden="true">“</div>
+            <blockquote id="daily-quote-text">{dailyQuote.text}</blockquote>
+            <div className="daily-quote-rule"><span /></div>
+            <p className="daily-quote-footer">A Nexora Daily Insight</p>
+            <button className="daily-quote-continue" type="button" onClick={() => setDailyQuote(null)}>
+              Let’s get started <ArrowUpRight size={16} />
+            </button>
+          </section>
+        </div>
+      )}
       {modal && (
         <div className="modal-backdrop">
           <section
