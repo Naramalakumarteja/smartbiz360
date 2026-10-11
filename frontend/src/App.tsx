@@ -125,7 +125,7 @@ function ThemeSettings({activeTheme,onThemeChange,api}:{activeTheme:ThemeId;onTh
  return <div className="settings-layout">
   <section className="panel settings-panel">
    <div className="panel-head"><div><h2>Appearance</h2><p>Choose a workspace look. Your selection applies immediately.</p></div><span className="pill">{selected.name}</span></div>
-   <div className="theme-grid">{themes.map(theme=><button type="button" key={theme.id} className={`theme-card ${activeTheme===theme.id?"active":""}`} aria-pressed={activeTheme===theme.id} onClick={()=>onThemeChange(theme.id)}>
+   <div className="theme-grid">{themes.map(theme=><button type="button" key={theme.id} data-testid={`theme-${theme.id}`} className={`theme-card ${activeTheme===theme.id?"active":""}`} aria-pressed={activeTheme===theme.id} onClick={()=>onThemeChange(theme.id)}>
     <span className="theme-preview" style={{background:theme.bg,borderColor:theme.line,color:theme.text}}>
      <span className="theme-preview-top" style={{borderColor:theme.line}}><i style={{background:"#ff6b6b"}}/><i style={{background:"#f6c453"}}/><i style={{background:"#52c788"}}/><span style={{background:theme.surface,borderColor:theme.line}}/></span>
      <span className="theme-preview-body"><span className="theme-preview-sidebar" style={{background:theme.surface,borderColor:theme.line}}><i style={{background:theme.accent}}/><i/><i/><i/></span><span className="theme-preview-content"><i className="theme-preview-line" style={{background:theme.muted,width:"50%"}}/><i className="theme-preview-line" style={{background:theme.line,width:"80%"}}/><i className="theme-preview-chart" style={{background:theme.accent}}/><i className="theme-preview-line" style={{background:theme.line,width:"65%"}}/></span></span>
@@ -470,10 +470,11 @@ export default function App() {
           <span className="pill">SYNTHETIC DATA ENVIRONMENT</span>
           <h2>Welcome to your workspace</h2>
           <p>Sign in to Nexora Retail & E-Commerce. Demo-only accounts use the locally configured password; all business data is synthetic.</p>
-          <form onSubmit={login}>
+          <form data-testid="login-form" onSubmit={login}>
             <label>
               Work email
               <input
+                data-testid="login-email"
                 name="email"
                 type="email"
                 autoComplete="username"
@@ -484,6 +485,7 @@ export default function App() {
             <label>
               Password
               <input
+                data-testid="login-password"
                 name="password"
                 type="password"
                 required
@@ -495,7 +497,7 @@ export default function App() {
                 {error}
               </p>
             )}
-            <button className="primary" disabled={busy}>
+            <button data-testid="login-submit" className="primary" disabled={busy}>
               {busy ? "Signing in…" : "Sign in to SMARTBIZ"}{" "}
               <ArrowUpRight size={17} />
             </button>
@@ -527,6 +529,7 @@ export default function App() {
             .map(([id, name, Icon], i) => (
               <button
                 key={id}
+                data-testid={`nav-${id}`}
                 className={page === id ? "selected" : ""}
                 onClick={() => {
                   setPage(id);
@@ -724,11 +727,12 @@ export default function App() {
             className="daily-quote-card"
             role="dialog"
             aria-modal="true"
+            data-testid="daily-quote-dialog"
             aria-labelledby="daily-quote-title"
             aria-describedby="daily-quote-text"
             onClick={(event) => event.stopPropagation()}
           >
-            <button className="daily-quote-close" type="button" aria-label="Close quote of the day" onClick={() => setDailyQuote(null)}>
+            <button data-testid="quote-dismiss" className="daily-quote-close" type="button" aria-label="Close quote of the day" onClick={() => setDailyQuote(null)}>
               <X size={18} />
             </button>
             <div className="daily-quote-mark"><Sparkles size={18} /></div>

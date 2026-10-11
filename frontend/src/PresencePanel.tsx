@@ -201,7 +201,7 @@ export default function TeamPresence({ token, email, role }: Props) {
 
   return (
     <div className="presence-control">
-      <button className="presence-profile-trigger" type="button" aria-label="Open profile and avatar settings"
+      <button data-testid="profile-trigger" className="presence-profile-trigger" type="button" aria-label="Open profile and avatar settings"
         aria-expanded={open} onClick={() => { setOpen((value) => !value); setError(""); setMessage(""); }}>
         <Face person={me} urls={avatarUrls} size="small" />
       </button>
@@ -218,6 +218,7 @@ export default function TeamPresence({ token, email, role }: Props) {
           <section
             className={`admin-profile-showcase admin-effect--${adminEffect}`}
             role="dialog"
+            data-testid="admin-profile-studio"
             aria-modal="true"
             aria-label="Administrator profile studio"
             onClick={(event) => event.stopPropagation()}
@@ -302,7 +303,7 @@ export default function TeamPresence({ token, email, role }: Props) {
           </section>
         </div>
       )}
-      {open && !isAdmin && <section className="presence-popover" aria-label="Team presence and profile">
+      {open && !isAdmin && <section data-testid="team-presence-popover" className="presence-popover" aria-label="Team presence and profile">
         <div className="presence-popover-head">
           <div><b>Team presence</b><small>{status === "ready" ? `${count} online now` : status === "loading" ? "Connecting to workspace…" : "Presence service unavailable"}</small></div>
           <button className="icon presence-close" type="button" aria-label="Close presence panel" onClick={() => setOpen(false)}><X size={17} /></button>
