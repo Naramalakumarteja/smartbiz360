@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: smartbiz360-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: deploy/free-tier-api-routing
+    autoDeploy: false
+    buildCommand: pip install -r backend/requirements.txt && python -m scripts.prepare_demo
+    startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_PASSWORD
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: COPILOT_LLM_MODEL
+        value: ""
