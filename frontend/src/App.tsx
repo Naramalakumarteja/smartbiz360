@@ -46,6 +46,9 @@ import {
   Menu,
   X,
   Bell,
+  Palette,
+  Check,
+  Database,
 } from "lucide-react";
 import { money, title } from "./format";
 type Session = {
@@ -71,6 +74,47 @@ type Summary = {
   underperforming: Row[];
   top_customers: Row[];
 };
+
+const themes = [
+ {id:"nexora",name:"Nexora Light",family:"Signature",dark:false,bg:"#f5f7f6",surface:"#ffffff",line:"#e5ebe7",text:"#263f36",muted:"#7a8983",accent:"#215d46",strong:"#174d3e",soft:"#eaf3ed"},
+ {id:"midnight",name:"Midnight",family:"Deep dark",dark:true,bg:"#0b1220",surface:"#111b2e",line:"#27354d",text:"#e6edf7",muted:"#9caec5",accent:"#4f8cff",strong:"#243d78",soft:"#192b4a"},
+ {id:"vscode",name:"VS Code Dark+",family:"Editor classic",dark:true,bg:"#1e1e1e",surface:"#252526",line:"#3c3c3c",text:"#d4d4d4",muted:"#9da3ac",accent:"#3794ff",strong:"#005a9e",soft:"#1f3545"},
+ {id:"dracula",name:"Dracula",family:"Purple night",dark:true,bg:"#282a36",surface:"#343746",line:"#44475a",text:"#f8f8f2",muted:"#bdc0d0",accent:"#bd93f9",strong:"#8f65cf",soft:"#44405a"},
+ {id:"nord",name:"Nord",family:"Arctic blue",dark:true,bg:"#2e3440",surface:"#3b4252",line:"#4c566a",text:"#eceff4",muted:"#b2bdcf",accent:"#88c0d0",strong:"#5e9eaf",soft:"#434d60"},
+ {id:"solarized",name:"Solarized Dark",family:"Low-glare",dark:true,bg:"#002b36",surface:"#073642",line:"#164853",text:"#eee8d5",muted:"#93a1a1",accent:"#2aa198",strong:"#147e77",soft:"#104650"},
+ {id:"monokai",name:"Monokai",family:"High energy",dark:true,bg:"#272822",surface:"#30312a",line:"#494a40",text:"#f8f8f2",muted:"#c0c0ad",accent:"#a6e22e",strong:"#7aa51a",soft:"#414736"},
+ {id:"warm-sand",name:"Warm Sand",family:"Soft light",dark:false,bg:"#f4efe7",surface:"#fffaf2",line:"#e4d8c7",text:"#493b2d",muted:"#877664",accent:"#c06a3a",strong:"#97502c",soft:"#f5e1d2"},
+ {id:"high-contrast",name:"High Contrast",family:"Accessibility",dark:true,bg:"#000000",surface:"#0c0c0c",line:"#777777",text:"#ffffff",muted:"#e0e0e0",accent:"#ffeb3b",strong:"#ffeb3b",soft:"#303000"},
+] as const;
+type ThemeId=(typeof themes)[number]["id"];
+function initialTheme():ThemeId {
+ try { const saved=localStorage.getItem("smartbiz-theme-v2"); if(saved && themes.some(t=>t.id===saved)) return saved as ThemeId; return localStorage.getItem("smartbiz-theme")==="dark"?"midnight":"nexora"; }
+ catch { return "nexora"; }
+}
+function ThemeSettings({activeTheme,onThemeChange}:{activeTheme:ThemeId;onThemeChange:(theme:ThemeId)=>void}) {
+ const selected=themes.find(t=>t.id===activeTheme)??themes[0];
+ return <div className="settings-layout">
+  <section className="panel settings-panel">
+   <div className="panel-head"><div><h2>Appearance</h2><p>Choose a workspace look. Your selection applies immediately.</p></div><span className="pill">{selected.name}</span></div>
+   <div className="theme-grid">{themes.map(theme=><button type="button" key={theme.id} className={`theme-card ${activeTheme===theme.id?"active":""}`} aria-pressed={activeTheme===theme.id} onClick={()=>onThemeChange(theme.id)}>
+    <span className="theme-preview" style={{background:theme.bg,borderColor:theme.line,color:theme.text}}>
+     <span className="theme-preview-top" style={{borderColor:theme.line}}><i style={{background:"#ff6b6b"}}/><i style={{background:"#f6c453"}}/><i style={{background:"#52c788"}}/><span style={{background:theme.surface,borderColor:theme.line}}/></span>
+     <span className="theme-preview-body"><span className="theme-preview-sidebar" style={{background:theme.surface,borderColor:theme.line}}><i style={{background:theme.accent}}/><i/><i/><i/></span>
+      <span className="theme-preview-content"><i className="theme-preview-line" style={{background:theme.muted,width:"50%"}}/><i className="theme-preview-line" style={{background:theme.line,width:"80%"}}/><i className="theme-preview-chart" style={{background:theme.accent}}/><i className="theme-preview-line" style={{background:theme.line,width:"65%"}}/></span></span>
+    </span>
+    <span className="theme-card-footer"><span><b>{theme.name}</b><small>{theme.family}</small></span><span className="theme-swatches" aria-hidden="true"><i style={{background:theme.bg,borderColor:theme.line}}/><i style={{background:theme.surface,borderColor:theme.line}}/><i style={{background:theme.accent,borderColor:theme.accent}}/></span>{activeTheme===theme.id&&<span className="theme-check"><Check size={13}/></span>}</span>
+   </button>)}</div>
+   <p className="settings-footnote">Themes are saved in this browser. The gallery uses built-in colors and adds no external packages.</p>
+  </section>
+  <section className="panel connector-panel">
+   <div className="panel-head"><div><h2>Data connections</h2><p>Choose where Nexora reads business data.</p></div><Database size={21}/></div>
+   <div className="connector-row"><span className="connector-icon"><Database size={19}/></span><div className="connector-copy"><b>Built-in demo workspace</b><small>Available now · synthetic sample data</small></div><span className="connector-state">Active</span></div>
+   <div className="connector-row"><span className="connector-icon"><Database size={19}/></span><div className="connector-copy"><b>Databricks workspace</b><small>Per-customer connection · read-only data access</small></div><span className="connector-state pending">Next</span></div>
+   <p className="connector-note">The Databricks connector is not live yet. Before enabling it, the backend needs customer-level connection ownership, server-side credential protection, read-only query limits, and tenant-isolation tests. No workspace credentials are collected or stored by this screen.</p>
+  </section>
+ </div>;
+}
+
 const nav = [
   ["dashboard", "Overview", LayoutDashboard],
   ["sales", "Sales", ChartNoAxesCombined],
@@ -90,6 +134,7 @@ const nav = [
   ["copilot", "Business copilot", Sparkles],
   ["reports", "Reports", FileText],
   ["admin", "Administration", ShieldCheck],
+  ["settings", "Settings", Palette],
 ] as const;
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => {
@@ -101,7 +146,7 @@ export default function App() {
   });
   const [verifiedToken, setVerifiedToken] = useState("");
   const [page, setPage] = useState(()=>{const route=window.location.hash.replace("#/","");return nav.some(n=>n[0]===route)?route:"dashboard"}),
-    [dark, setDark] = useState(() => {try {return localStorage.getItem("smartbiz-theme") === "dark"} catch {return false}}),
+    [activeTheme, setActiveTheme] = useState<ThemeId>(initialTheme),
     [mobile, setMobile] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -117,7 +162,7 @@ export default function App() {
     [modal, setModal] = useState(false),
     [notes, setNotes] = useState<any[] | null>(null);
   useEffect(()=>{window.history.replaceState(null,"",`#/${page}`)},[page]);
-  useEffect(() => {try {localStorage.setItem("smartbiz-theme", dark ? "dark" : "light")} catch {/* Storage can be disabled by browser policy. */}}, [dark]);
+  useEffect(() => { try { localStorage.setItem("smartbiz-theme-v2",activeTheme); localStorage.setItem("smartbiz-theme",themes.find(t=>t.id===activeTheme)?.dark?"dark":"light"); } catch {/* Storage can be disabled by browser policy. */} },[activeTheme]);
   useEffect(()=>{const navigate=()=>{const route=window.location.hash.replace("#/","");if(nav.some(n=>n[0]===route))setPage(route)};window.addEventListener("hashchange",navigate);return()=>window.removeEventListener("hashchange",navigate)},[]);
   // Treat the server as authoritative for role and module permissions on every app load/token change.
   useEffect(() => {
@@ -298,6 +343,7 @@ export default function App() {
     }
   }
   const label = nav.find((n) => n[0] === page)?.[1] || "Overview";
+  const selectedTheme = themes.find((theme) => theme.id === activeTheme) ?? themes[0];
   if (session && verifiedToken !== session.access_token)
     return <main className="panel" style={{ margin: "10vh auto", padding: 32, maxWidth: 540 }}>
       <h1>Verifying your session</h1>
@@ -373,7 +419,7 @@ export default function App() {
       </div>
     );
   return (
-    <div className={dark ? "app dark" : "app"}>
+    <div className={`app theme-${activeTheme}${selectedTheme.dark ? " dark" : ""}`}>
       <aside className={mobile ? "sidebar open" : "sidebar"}>
         <Logo variant="full" />
         <div className="workspace">
@@ -387,7 +433,7 @@ export default function App() {
         <span className="nav-caption">WORKSPACE</span>
         <nav>
           {nav
-            .filter((n) => session.modules.includes(n[0]))
+            .filter((n) => n[0] === "settings" || session.modules.includes(n[0]))
             .map(([id, name, Icon], i) => (
               <button
                 key={id}
@@ -428,9 +474,9 @@ export default function App() {
             <button
               className="icon"
               aria-label="Toggle color theme"
-              onClick={() => setDark(!dark)}
+              onClick={() => setActiveTheme(selectedTheme.dark ? "nexora" : "midnight")}
             >
-              {dark ? <Sun size={19} /> : <Moon size={19} />}
+              {selectedTheme.dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               className="icon"
@@ -508,14 +554,14 @@ export default function App() {
               </p>
             </div>
             <div className="heading-actions">
-              {session.modules.includes("reports") && !BUSINESS_MODULES.includes(page) && !["reports","dashboard","forecasting","simulations","copilot","admin"].includes(page) && (
+              {session.modules.includes("reports") && !BUSINESS_MODULES.includes(page) && !["reports","dashboard","forecasting","simulations","copilot","admin","settings"].includes(page) && (
                 <button onClick={() => download("pdf")} disabled={busy}>
                   <Download size={16} /> Export report
                 </button>
               )}
             </div>
           </div>
-          <div className="filterbar" style={["dashboard","reports","admin"].includes(page) ? {display:"none"} : undefined}>
+          <div className="filterbar" style={["dashboard","reports","admin","settings"].includes(page) ? {display:"none"} : undefined}>
             <span className="pill">
               <i /> Synthetic business data
             </span>
@@ -556,7 +602,7 @@ export default function App() {
               Updating your workspace…
             </div>
           )}
-          {!session.modules.includes(page) ? (
+          {!session.modules.includes(page) && page !== "settings" ? (
             <section className="panel" role="alert" style={{ padding: 24 }}>
               <h2>Access denied</h2>
               <p>Your account is not authorized to access this module. Contact an administrator if you believe this is incorrect.</p>
@@ -570,6 +616,7 @@ export default function App() {
               {page === "copilot" && <CopilotPage api={api} token={session.access_token}/>}
               {page === "reports" && <ReportsPage api={api} token={session.access_token}/>}
               {page === "admin" && <AdminPage api={api}/>}
+              {page === "settings" && <ThemeSettings activeTheme={activeTheme} onThemeChange={setActiveTheme} />}
             </>
           )}
           <footer>
