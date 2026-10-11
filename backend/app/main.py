@@ -38,6 +38,8 @@ from .executive import router as executive_router
 app.include_router(executive_router)
 from .admin import router as admin_router
 app.include_router(admin_router)
+from .presence import router as presence_router
+app.include_router(presence_router)
 
 from sqlalchemy.exc import OperationalError
 
