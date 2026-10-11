@@ -27,3 +27,40 @@ def test_oauth_secret_is_encrypted_at_rest_and_round_trips():
     encrypted = _encrypt_secret(secret)
     assert secret.encode() not in encrypted
     assert _decrypt_secret(encrypted) == secret
+
+
+def test_databricks_connection_requires_authentication(client):
+    assert client.get("/api/integrations/databricks").status_code == 401
+
+
+def test_databricks_connection_is_private_and_never_returns_secret(client, auth):
+    import os
+
+    secret = "synthetic-oauth-secret-not-real"
+    payload = {
+        "workspace_url": "https://adb-123.4.azuredatabricks.net",
+        "http_path": "/sql/1.0/warehouses/testwarehouse123",
+        "catalog": "main",
+        "schema_name": "default",
+        "client_id": "service-principal-client-id",
+        "client_secret": secret,
+    }
+    saved = client.put("/api/integrations/databricks", headers=auth, json=payload)
+    assert saved.status_code == 200, saved.text
+    assert secret not in saved.text
+    own_connection = client.get("/api/integrations/databricks", headers=auth).json()
+    assert own_connection["configured"] is True
+    assert "client_secret" not in own_connection
+    assert "encrypted_client_secret" not in own_connection
+
+    other_login = client.post(
+        "/api/auth/login",
+        json={"email": "hr_manager@nexora.demo", "password": os.environ["SEED_PASSWORD"]},
+    )
+    assert other_login.status_code == 200
+    other_headers = {"Authorization": "Bearer " + other_login.json()["access_token"]}
+    assert client.get("/api/integrations/databricks", headers=other_headers).json() == {"configured": False}
+
+    deleted = client.delete("/api/integrations/databricks", headers=auth)
+    assert deleted.status_code == 200
+    assert client.get("/api/integrations/databricks", headers=auth).json() == {"configured": False}
