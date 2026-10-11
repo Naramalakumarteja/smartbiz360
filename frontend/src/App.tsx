@@ -377,7 +377,7 @@ export default function App() {
       <aside className={mobile ? "sidebar open" : "sidebar"}>
         <Logo variant="full" />
         <div className="workspace">
-          <span className="avatar">N</span>
+          <span className="avatar workspace-logo"><img src="/assets/nexora-icon.svg" alt="" aria-hidden="true" /></span>
           <div>
             <b>Nexora Retail</b>
             <small>Enterprise workspace</small>

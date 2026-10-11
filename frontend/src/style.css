@@ -1095,3 +1095,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .dark .presence-popover { --surface: #142720; --text: #e6f4ed; --line: #2b4a3d; --muted: #a2b7ad; }
 @media (max-width: 600px) { .presence-count-trigger { font-size: 11px; padding: 7px 8px; } .presence-popover { right: -6px; } }
 @media (prefers-reduced-motion: reduce) { .presence-face, .presence-face > span, .presence-face img, .presence-spinner { animation: none !important; } }
+
+
+/* Nexora brand mark in the workspace switcher */
+.workspace .workspace-logo {
+  flex: 0 0 32px;
+  padding: 0;
+  overflow: hidden;
+  background: #eaf0ec;
+  border: 1px solid #dbe5de;
+}
+.workspace .workspace-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+}
