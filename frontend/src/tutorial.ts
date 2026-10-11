@@ -10,7 +10,7 @@ export type TutorialTrack = {
   adminOnly?: boolean;
   steps: TutorialStep[];
 };
-function tutorialStorageKey(email: string): string {
+export function tutorialStorageKey(email: string): string {
   return `nexora-tutorial-status:${email.trim().toLowerCase()}`;
 }
 export const tutorialTracks: TutorialTrack[] = [
