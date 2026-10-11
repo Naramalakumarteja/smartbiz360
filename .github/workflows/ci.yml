@@ -59,7 +59,7 @@ jobs:
           SMARTBIZ_E2E_EMAIL: ${{ secrets.SMARTBIZ_E2E_EMAIL }}
           SMARTBIZ_E2E_PASSWORD: ${{ secrets.SMARTBIZ_E2E_PASSWORD }}
           SMARTBIZ_E2E_ROLE: ${{ vars.SMARTBIZ_E2E_ROLE }}
-        run: python automation/browser/smoke_test.py
+        run: python automation/browser/run_browser_smoke.py
 
   frontend-build:
     runs-on: ubuntu-latest

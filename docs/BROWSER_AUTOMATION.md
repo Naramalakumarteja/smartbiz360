@@ -10,7 +10,7 @@ From the repository root, install the browser dependency and Chromium:
 python -m pip install -r automation/browser/requirements.txt
 python -m playwright install chromium
 $env:SMARTBIZ_E2E_BASE_URL = "https://smartbiz360.pages.dev"
-python automation/browser/smoke_test.py
+python automation/browser/run_browser_smoke.py
 ```
 
 The public smoke test verifies the login page. To run authenticated checks, set environment variables in your terminal (never save them into a tracked file):
@@ -19,7 +19,7 @@ The public smoke test verifies the login page. To run authenticated checks, set 
 $env:SMARTBIZ_E2E_EMAIL = "your-dedicated-test-account@example.com"
 $env:SMARTBIZ_E2E_PASSWORD = "<test account password>"
 $env:SMARTBIZ_E2E_ROLE = "ADMIN" # only for the admin profile journey
-python automation/browser/smoke_test.py
+python automation/browser/run_browser_smoke.py
 ```
 
 Use a dedicated test account with synthetic/demo data, not a personal production credential. Clear the variables when finished with `Remove-Item Env:SMARTBIZ_E2E_EMAIL`, `Remove-Item Env:SMARTBIZ_E2E_PASSWORD`, and `Remove-Item Env:SMARTBIZ_E2E_ROLE`.

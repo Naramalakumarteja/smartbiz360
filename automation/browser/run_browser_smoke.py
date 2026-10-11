@@ -1,4 +1,4 @@
-"""Browser smoke and optional authenticated journey checks for SMARTBIZ 360.
+"""Browser automation smoke and optional authenticated journey checks for SMARTBIZ 360.
 
 No login credentials are stored in source control. Authenticated journeys run only when
 SMARTBIZ_E2E_EMAIL and SMARTBIZ_E2E_PASSWORD are supplied as environment variables.
