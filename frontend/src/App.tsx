@@ -1,4 +1,5 @@
 import AdminPage from "./AdminPage";
+import TeamPresence from "./PresencePanel";
 import ReportsPage from "./ReportsPage";
 import ExecutivePage from "./ExecutivePage";
 import CopilotPage from "./CopilotPage";
@@ -444,7 +445,7 @@ export default function App() {
             >
               <Bell size={19} />
             </button>
-            <span className="avatar small">{session.role.slice(0, 1)}</span>
+            <TeamPresence token={session.access_token} email={session.email} role={session.role} />
             <button
               className="icon"
               aria-label="Sign out"
