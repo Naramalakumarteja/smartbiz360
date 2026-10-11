@@ -87,9 +87,16 @@ const themes = [
  {id:"high-contrast",name:"High Contrast",family:"Accessibility",dark:true,bg:"#000000",surface:"#0c0c0c",line:"#777777",text:"#ffffff",muted:"#e0e0e0",accent:"#ffeb3b",strong:"#ffeb3b",soft:"#303000"},
 ] as const;
 type ThemeId=(typeof themes)[number]["id"];
-function initialTheme():ThemeId {
- try { const saved=localStorage.getItem("smartbiz-theme-v2"); if(saved && themes.some(t=>t.id===saved)) return saved as ThemeId; return localStorage.getItem("smartbiz-theme")==="dark"?"midnight":"nexora"; }
- catch { return "nexora"; }
+function themeStorageKey(email:string):string {
+ return "smartbiz-theme-v2:user:"+email.trim().toLowerCase();
+}
+function initialTheme(email?:string):ThemeId {
+ try {
+  const userSaved=email?localStorage.getItem(themeStorageKey(email)):null;
+  const saved=userSaved||localStorage.getItem("smartbiz-theme-v2");
+  if(saved&&themes.some(t=>t.id===saved))return saved as ThemeId;
+  return localStorage.getItem("smartbiz-theme")==="dark"?"midnight":"nexora";
+ } catch { return "nexora"; }
 }
 type DatabricksInfo = { configured: boolean; workspace_url?: string; http_path?: string; catalog?: string; schema_name?: string; client_id?: string; status?: string; last_tested_at?: string | null };
 type AppApi = (path:string, method?:string, body?:unknown)=>Promise<any>;
@@ -124,11 +131,11 @@ function ThemeSettings({activeTheme,onThemeChange,api}:{activeTheme:ThemeId;onTh
     </span>
     <span className="theme-card-footer"><span><b>{theme.name}</b><small>{theme.family}</small></span><span className="theme-swatches" aria-hidden="true"><i style={{background:theme.bg,borderColor:theme.line}}/><i style={{background:theme.surface,borderColor:theme.line}}/><i style={{background:theme.accent,borderColor:theme.accent}}/></span>{activeTheme===theme.id&&<span className="theme-check"><Check size={13}/></span>}</span>
    </button>)}</div>
-   <p className="settings-footnote">Theme preferences are saved in this browser. The gallery requires no external packages.</p>
+   <p className="settings-footnote">Theme preferences are saved separately for each signed-in account in this browser. The gallery requires no external packages.</p>
   </section>
   <section className="panel connector-panel">
    <div className="panel-head"><div><h2>Databricks workspace</h2><p>Connect a workspace owned by your organization.</p></div><Database size={21}/></div>
-   <p className="connector-note">Use a Databricks service principal configured for read-only access to your SQL warehouse and selected catalog/schema. Save stores the OAuth secret encrypted on the server; it is never sent back to the browser. SQL warehouse usage may incur charges in your Databricks account.</p>
+   <p className="connector-note">This connection belongs to the signed-in account. Use a Databricks service principal configured for read-only access to your SQL warehouse and selected catalog/schema. The OAuth secret is encrypted on the server and never returned to the browser. SQL warehouse usage may incur charges in your Databricks account. This first stage tests the connection and previews table data; existing dashboard modules still use the built-in synthetic dataset until explicit customer-table mappings are added.</p>
    <form className="databricks-form" onSubmit={saveConnection}>
     <label>Workspace URL<input type="url" required placeholder="https://adb-…azuredatabricks.net" value={workspaceUrl} onChange={e=>setWorkspaceUrl(e.target.value)} autoComplete="url"/></label>
     <label>SQL warehouse HTTP Path<input required placeholder="/sql/1.0/warehouses/…" value={httpPath} onChange={e=>setHttpPath(e.target.value)}/></label>
@@ -178,7 +185,8 @@ export default function App() {
   });
   const [verifiedToken, setVerifiedToken] = useState("");
   const [page, setPage] = useState(()=>{const route=window.location.hash.replace("#/","");return nav.some(n=>n[0]===route)?route:"dashboard"}),
-    [activeTheme, setActiveTheme] = useState<ThemeId>(initialTheme),
+    [activeTheme, setActiveTheme] = useState<ThemeId>(()=>initialTheme(session?.email)),
+    [themeOwnerEmail, setThemeOwnerEmail] = useState<string | null>(()=>session?.email?.trim().toLowerCase() ?? null),
     [mobile, setMobile] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -194,7 +202,25 @@ export default function App() {
     [modal, setModal] = useState(false),
     [notes, setNotes] = useState<any[] | null>(null);
   useEffect(()=>{window.history.replaceState(null,"",`#/${page}`)},[page]);
-  useEffect(() => { try { localStorage.setItem("smartbiz-theme-v2",activeTheme); localStorage.setItem("smartbiz-theme",themes.find(t=>t.id===activeTheme)?.dark?"dark":"light"); } catch {/* Storage can be disabled by browser policy. */} },[activeTheme]);
+  useEffect(() => {
+    const nextOwner = session?.email?.trim().toLowerCase() ?? null;
+    if (nextOwner === themeOwnerEmail) return;
+    try {
+      const saved = nextOwner ? localStorage.getItem(themeStorageKey(nextOwner)) : localStorage.getItem("smartbiz-theme-v2");
+      if (saved && themes.some((theme) => theme.id === saved)) setActiveTheme(saved as ThemeId);
+      else setActiveTheme(localStorage.getItem("smartbiz-theme") === "dark" ? "midnight" : "nexora");
+    } catch { setActiveTheme("nexora"); }
+    setThemeOwnerEmail(nextOwner);
+  }, [session?.email, themeOwnerEmail]);
+  useEffect(() => {
+    const currentOwner = session?.email?.trim().toLowerCase() ?? null;
+    if (currentOwner !== themeOwnerEmail) return;
+    try {
+      localStorage.setItem("smartbiz-theme-v2", activeTheme);
+      if (currentOwner) localStorage.setItem(themeStorageKey(currentOwner), activeTheme);
+      localStorage.setItem("smartbiz-theme", themes.find((theme) => theme.id === activeTheme)?.dark ? "dark" : "light");
+    } catch {/* Storage can be disabled by browser policy. */}
+  }, [activeTheme, session?.email, themeOwnerEmail]);
   useEffect(()=>{const navigate=()=>{const route=window.location.hash.replace("#/","");if(nav.some(n=>n[0]===route))setPage(route)};window.addEventListener("hashchange",navigate);return()=>window.removeEventListener("hashchange",navigate)},[]);
   // Treat the server as authoritative for role and module permissions on every app load/token change.
   useEffect(() => {
