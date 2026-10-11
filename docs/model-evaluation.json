@@ -1,0 +1,107 @@
+{
+  "revenue": {
+    "metrics": {
+      "MAE": 3309067.892711,
+      "RMSE": 3922090.390962,
+      "R2": -3.333357,
+      "seasonal_naive_MAE": 3605107.758333
+    },
+    "training_rows": 24,
+    "validation_rows": 6,
+    "notes": [
+      "Last six complete months held out before refitting all history.",
+      "Band uses the 90th percentile of six holdout absolute errors; approximate, not calibrated coverage.",
+      "Compare model MAE with seasonal-naive MAE; a model can underperform its baseline."
+    ]
+  },
+  "churn": {
+    "metrics": {
+      "accuracy": 0.565843,
+      "precision": 0.477778,
+      "recall": 0.320896,
+      "F1": 0.383929,
+      "ROC_AUC": 0.609147,
+      "Brier": 0.225561,
+      "majority_accuracy": 0.578427,
+      "positive_labels": 938,
+      "negative_labels": 1287
+    },
+    "training_rows": 4481,
+    "validation_rows": 2225,
+    "notes": [
+      "Target: no purchase in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity."
+    ]
+  },
+  "attrition": {
+    "metrics": {
+      "accuracy": 0.96875,
+      "precision": null,
+      "recall": 0.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.951284,
+      "Brier": 0.028495,
+      "majority_accuracy": 0.96875,
+      "positive_labels": 7,
+      "negative_labels": 217
+    },
+    "training_rows": 551,
+    "validation_rows": 224,
+    "notes": [
+      "Target: recorded employment exit in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity.",
+      "Promotion history is absent and excluded. Salary uses historical paid payroll, which can vary with paid days.",
+      "Few recorded exits: exploratory model only. Do not use individual scores for employment decisions."
+    ]
+  },
+  "demand": {
+    "metrics": {
+      "MAE": 5.371966,
+      "RMSE": 6.90643,
+      "R2": 0.604748,
+      "seasonal_naive_MAE": 5.534722
+    },
+    "training_rows": 2880,
+    "validation_rows": 720,
+    "notes": [
+      "Each product holds out its last six complete months. Category forecasts sum product predictions.",
+      "Inventory is current persisted stock. Stock-out scenario assumes no replenishment or returns.",
+      "High = point demand exceeds stock; Medium = upper error scenario exceeds stock. These are scenario labels, not stock-out probabilities.",
+      "Summed product error bounds are conservative scenarios, not a calibrated joint interval."
+    ]
+  },
+  "segmentation": {
+    "metrics": {
+      "silhouette": 0.415598
+    },
+    "training_rows": 1179,
+    "validation_rows": 0,
+    "notes": [
+      "Unsupervised fit: no accuracy, precision or R2 is claimed. Silhouette measures separation in standardized log-RFM space.",
+      "Business labels rank fitted centroids by frequency/value relative to recency; they are descriptive, not a ground-truth class.",
+      "Customers with no purchases are excluded because purchase RFM is undefined."
+    ]
+  },
+  "marketing": {
+    "metrics": {
+      "MAE": 7.563283,
+      "RMSE": 9.558589,
+      "R2": 0.725579,
+      "mean_baseline_MAE": 15.125
+    },
+    "training_rows": 96,
+    "validation_rows": 24,
+    "notes": [
+      "At day 7, predict remaining campaign conversions using only the observed first week and planned duration/channel.",
+      "Table contains out-of-time holdout predictions for completed campaigns, not live future campaign claims.",
+      "Last six start-months held out; training campaigns must end before the holdout begins.",
+      "Coefficients show associations, not the causal effect of changing campaign spend."
+    ]
+  }
+}

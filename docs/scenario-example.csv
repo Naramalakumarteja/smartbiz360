@@ -1,0 +1,92 @@
+Scenario,"Management review: price +5%, marketing +10%, two hires",Engine,scenario-v1,Saved at,2026-10-10T01:06:20.644785+00:00
+Reference period,"{""start"": ""2025-07-01"", ""end"": ""2026-06-30"", ""months"": 1, ""reference_days"": 365}"
+Metric,Baseline,Scenario,Difference,Percentage Change,Unit
+Company revenue,24891544.110075,26142785.846452,1251241.736377,5.026774,INR
+Company cost of goods,15733603.131096,15736426.293922,2823.162826,0.017944,INR
+Operating cost + incremental modeled charges,6636118.671515,6775029.544456,138910.872941,2.093255,INR
+Profit after modeled cost changes,2521822.307464,3631330.008074,1109507.70061,43.996268,INR
+Selected-scope demand,1993.447774,1994.341243,0.893469,0.04482,units
+Selected-scope revenue,24891544.110075,26142785.846452,1251241.736377,5.026774,INR
+Selected-scope gross profit,9157940.978979,10406359.55253,1248418.573551,13.632088,INR
+Selected-scope gross margin,36.791374,39.805855,3.014482,8.193448,%
+Selected marketing spend,537992.152226,591791.367449,53799.215223,10.0,INR
+Selected marketing leads,1315.900685,1447.490753,131.590068,10.0,leads
+Selected marketing conversions,235.160959,258.677055,23.516096,10.0,conversions
+Attributed revenue after price/demand interactions,12512417.363765,13763659.100142,1251241.736377,10.0,INR
+Campaign contribution ROI,757.999986,827.893418,69.893432,9.22077,%
+Selected weighted unit purchase cost,7892.658808,7892.658808,0.0,0.0,INR/unit
+Supplier accepted-unit quality,100.0,100.0,0.0,0.0,%
+Supplier mean lead time,5.671018,5.671018,0.0,0.0,days
+Supplier on-time delivery,89.033943,89.033943,0.0,0.0,%
+Selected-scope logistics proxy,44751.444027,44771.501746,20.057718,0.04482,INR
+Selected margin after logistics proxy,36.611588,39.634598,3.02301,8.256976,%
+Safety stock policy,6828.587145,6828.587145,0.0,0.0,units
+Reorder point,7200.0,7200.0,0.0,0.0,units
+Inventory target,22458.0,22458.0,0.0,0.0,units
+Target inventory capital,177253331.505141,177253331.505141,0.0,0.0,INR
+Ending stock without future receipts,20464.552226,20463.658757,-0.893469,-0.004366,units
+Demand beyond stock without future receipts,0,0,0,,units
+Modeled carrying cost,1926241.999862,1926241.999862,0.0,0.0,INR
+Empirical lead-time service level,100.0,100.0,0.0,0.0,%
+Historical lead-demand exceedance,0.0,0.0,0.0,,%
+Department active headcount,105,107,2,1.904762,employees
+Projected workforce salary cost,4467309.0,4552400.6,85091.6,1.904762,INR
+Department completed-goal capacity,820.416667,836.043651,15.626984,1.904762,goals
+Completed goals per employee-month,7.813492,7.813492,0.0,0.0,goals
+
+Input,Value
+name,"Management review: price +5%, marketing +10%, two hires"
+kind,custom
+start,
+end,
+months,1
+product_id,
+category_id,
+campaign_id,
+channel,
+supplier_id,
+department_id,
+price_change,5.0
+elasticity,-1.0
+demand_change,0.0
+budget_change,10.0
+marketing_response,1.0
+purchase_cost_change,0.0
+logistics_change,0.0
+safety_stock,
+reorder_point,
+inventory_target,
+carrying_rate,20.0
+hires,2
+exits,0
+salary_change,0.0
+productivity_change,0.0
+
+Assumption,Value,Source
+Projection basis,1 months × 30.4375 days / 365 reference days,"Historical daily run rate, not a forecast or seasonality model"
+Currency,"INR, excluding tax",Project accounting policy
+Price elasticity,-1,Editable assumption; historical prices do not identify causal elasticity
+Independent demand change (%),0,"User assumption, applied multiplicatively with price response"
+Marketing response exponent,1,"Editable response assumption; 1 means proportional response, below 1 means diminishing response"
+Lead → conversion rate (%),17.870722,Observed selected campaign daily metrics; held constant
+Alternative purchase-cost change (%),0,User quote assumption relative to observed sold-unit cost; no alternative-product quote is recorded
+Supplier compatibility,Current supplier mix,Alternative qualification/capacity must be validated separately
+Logistics per sold unit,22.449268,Observed company fulfillment cost / sold units; proxy held proportional to units; not an inbound supplier quote
+Safety stock baseline,6828.587145,"Inferred max(0, recorded reorder point − mean daily demand × observed lead days); not a recorded policy"
+Target inventory baseline,22458.0,"Proxy max(current as-of stock, recorded reorder point); future receipts are not assumed"
+Annual carrying charge (%),20,"User economic-cost assumption; only its incremental change adjusts profit, avoiding a second baseline expense charge"
+Inventory policy mechanics,Average stock=(safety+target)/2; trigger=reorder point,"Safety changes holding cost. Lead-time service is controlled by reorder point/target, so safety alone need not improve service."
+Service / stock-out measure,Share of historical rolling lead-time demand windows covered by the policy,Empirical scenario diagnostic; not a calibrated future probability. Supplier mean lead time and proportional demand are assumed.
+Workforce salary baseline,42545.8,"Mean active contractual monthly salary from employment records; no benefits, severance, recruitment or ramp-up costs included"
+Capacity indicator,Completed goals per employee-month,"Historical employee performance proxy, not manufacturing capacity; workforce capacity does not automatically create sales"
+
+Risk,Indicator,Detail
+Medium,Supplier delivery reliability,Observed on-time rate is below the disclosed 90% management threshold.
+Review,Workforce transition,"Immediate productivity is assumed. Hiring delays, ramp-up, benefits and separation costs are excluded."
+Methodology,"Scenario estimates based on historical relationships and explicit assumptions, not guaranteed real-world predictions."
+Methodology,Company totals include only incremental changes to selected scopes. Price response and selected campaign demand are multiplied before cost changes; overlapping effects are counted once.
+Methodology,Supplier quality and reliability are compared and flagged; they do not automatically create sales or cause defect-loss expenses.
+Methodology,"Budget impacts use historical attributed sales, not incremental causal lift. Inventory capital is separate from profit; only incremental carrying charges enter modeled operating costs."
+Methodology,"Unspecified product/category or campaign/channel means all. Workforce changes affect costs and capacity, not revenue without a separate custom demand assumption."
+Methodology,Aggregate product/category stock diagnostics pool units and may hide individual SKU shortages; policy changes require one product. Ending stock assumes no future receipts after the chosen starting target.
+Methodology,Percentage change is unavailable when baseline is zero. Percentage-valued metric differences are percentage points.

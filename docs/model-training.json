@@ -1,0 +1,395 @@
+{
+  "revenue": {
+    "name": "revenue",
+    "algorithm": "Scaled ridge trend + annual harmonics",
+    "feature_names": [
+      "month_index",
+      "annual_sin",
+      "annual_cos"
+    ],
+    "dataset_size": 30,
+    "training_rows": 24,
+    "validation_rows": 6,
+    "metrics": {
+      "MAE": 3309067.892711,
+      "RMSE": 3922090.390962,
+      "R2": -3.333357,
+      "seasonal_naive_MAE": 3605107.758333
+    },
+    "notes": [
+      "Last six complete months held out before refitting all history.",
+      "Band uses the 90th percentile of six holdout absolute errors; approximate, not calibrated coverage.",
+      "Compare model MAE with seasonal-naive MAE; a model can underperform its baseline."
+    ],
+    "random_seed": 360,
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  },
+  "churn": {
+    "name": "churn",
+    "algorithm": "Imputation + scaling/one-hot + regularized logistic regression",
+    "feature_names": [
+      "recency",
+      "frequency",
+      "monetary",
+      "average_order_value",
+      "recent_purchases",
+      "purchase_trend",
+      "tenure_days"
+    ],
+    "dataset_size": 6706,
+    "training_rows": 4481,
+    "validation_rows": 2225,
+    "metrics": {
+      "accuracy": 0.565843,
+      "precision": 0.477778,
+      "recall": 0.320896,
+      "F1": 0.383929,
+      "ROC_AUC": 0.609148,
+      "Brier": 0.225561,
+      "majority_accuracy": 0.578427,
+      "positive_labels": 938,
+      "negative_labels": 1287
+    },
+    "notes": [
+      "Target: no purchase in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity."
+    ],
+    "random_seed": 360,
+    "train_end": "2025-07-31",
+    "label_end": "2025-10-29",
+    "validation_start": "2025-10-31",
+    "unique_entities": 1148,
+    "training_positive_labels": 1840,
+    "positive_labels": 2778,
+    "important_features": [
+      {
+        "feature": "monetary",
+        "coefficient": -0.537145,
+        "importance": 0.537145
+      },
+      {
+        "feature": "recent_purchases",
+        "coefficient": -0.417126,
+        "importance": 0.417126
+      },
+      {
+        "feature": "frequency",
+        "coefficient": -0.262078,
+        "importance": 0.262078
+      },
+      {
+        "feature": "tenure_days",
+        "coefficient": 0.169085,
+        "importance": 0.169085
+      },
+      {
+        "feature": "recency",
+        "coefficient": -0.124314,
+        "importance": 0.124314
+      },
+      {
+        "feature": "purchase_trend",
+        "coefficient": 0.109393,
+        "importance": 0.109393
+      },
+      {
+        "feature": "average_order_value",
+        "coefficient": 0.011681,
+        "importance": 0.011681
+      }
+    ],
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  },
+  "attrition": {
+    "name": "attrition",
+    "algorithm": "Imputation + scaling/one-hot + regularized logistic regression",
+    "feature_names": [
+      "salary",
+      "overtime",
+      "tenure_days",
+      "satisfaction",
+      "attendance",
+      "performance",
+      "training_hours",
+      "department"
+    ],
+    "dataset_size": 775,
+    "training_rows": 551,
+    "validation_rows": 224,
+    "metrics": {
+      "accuracy": 0.96875,
+      "precision": null,
+      "recall": 0.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.951284,
+      "Brier": 0.028495,
+      "majority_accuracy": 0.96875,
+      "positive_labels": 7,
+      "negative_labels": 217
+    },
+    "notes": [
+      "Target: recorded employment exit in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity.",
+      "Promotion history is absent and excluded. Salary uses historical paid payroll, which can vary with paid days.",
+      "Few recorded exits: exploratory model only. Do not use individual scores for employment decisions."
+    ],
+    "random_seed": 360,
+    "train_end": "2025-07-31",
+    "label_end": "2025-10-29",
+    "validation_start": "2025-10-31",
+    "unique_entities": 120,
+    "training_positive_labels": 7,
+    "positive_labels": 14,
+    "important_features": [
+      {
+        "feature": "overtime",
+        "coefficient": 0.635343,
+        "importance": 0.635343
+      },
+      {
+        "feature": "satisfaction",
+        "coefficient": -0.50319,
+        "importance": 0.50319
+      },
+      {
+        "feature": "performance",
+        "coefficient": -0.490249,
+        "importance": 0.490249
+      },
+      {
+        "feature": "tenure_days",
+        "coefficient": 0.309401,
+        "importance": 0.309401
+      },
+      {
+        "feature": "department_Marketing",
+        "coefficient": -0.210001,
+        "importance": 0.210001
+      },
+      {
+        "feature": "department_Operations",
+        "coefficient": 0.159319,
+        "importance": 0.159319
+      },
+      {
+        "feature": "salary",
+        "coefficient": 0.147,
+        "importance": 0.147
+      },
+      {
+        "feature": "attendance",
+        "coefficient": -0.12923,
+        "importance": 0.12923
+      },
+      {
+        "feature": "department_Sales",
+        "coefficient": 0.096651,
+        "importance": 0.096651
+      },
+      {
+        "feature": "department_People",
+        "coefficient": -0.06584,
+        "importance": 0.06584
+      },
+      {
+        "feature": "training_hours",
+        "coefficient": 0.042717,
+        "importance": 0.042717
+      },
+      {
+        "feature": "department_Finance",
+        "coefficient": 0.020608,
+        "importance": 0.020608
+      }
+    ],
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  },
+  "demand": {
+    "name": "demand",
+    "algorithm": "Per-product scaled ridge trend + annual harmonics",
+    "feature_names": [
+      "month_index",
+      "annual_sin",
+      "annual_cos"
+    ],
+    "dataset_size": 3600,
+    "training_rows": 2880,
+    "validation_rows": 720,
+    "metrics": {
+      "MAE": 5.371966,
+      "RMSE": 6.90643,
+      "R2": 0.604748,
+      "seasonal_naive_MAE": 5.534722
+    },
+    "notes": [
+      "Each product holds out its last six complete months. Category forecasts sum product predictions.",
+      "Inventory is current persisted stock. Stock-out scenario assumes no replenishment or returns.",
+      "High = point demand exceeds stock; Medium = upper error scenario exceeds stock. These are scenario labels, not stock-out probabilities.",
+      "Summed product error bounds are conservative scenarios, not a calibrated joint interval."
+    ],
+    "random_seed": 360,
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  },
+  "segmentation": {
+    "name": "segmentation",
+    "algorithm": "Log1p RFM + standardization + K-Means (k=4)",
+    "feature_names": [
+      "recency",
+      "frequency",
+      "monetary"
+    ],
+    "dataset_size": 1179,
+    "training_rows": 1179,
+    "validation_rows": 0,
+    "metrics": {
+      "silhouette": 0.415598
+    },
+    "notes": [
+      "Unsupervised fit: no accuracy, precision or R2 is claimed. Silhouette measures separation in standardized log-RFM space.",
+      "Business labels rank fitted centroids by frequency/value relative to recency; they are descriptive, not a ground-truth class.",
+      "Customers with no purchases are excluded because purchase RFM is undefined."
+    ],
+    "random_seed": 360,
+    "important_features": [
+      {
+        "feature": "recency",
+        "importance": null
+      },
+      {
+        "feature": "frequency",
+        "importance": null
+      },
+      {
+        "feature": "monetary",
+        "importance": null
+      }
+    ],
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  },
+  "marketing": {
+    "name": "marketing",
+    "algorithm": "Scaled/one-hot ridge regression",
+    "feature_names": [
+      "spend_7d",
+      "impressions_7d",
+      "clicks_7d",
+      "conversions_7d",
+      "remaining_days",
+      "channel"
+    ],
+    "dataset_size": 120,
+    "training_rows": 96,
+    "validation_rows": 24,
+    "metrics": {
+      "MAE": 7.563283,
+      "RMSE": 9.558589,
+      "R2": 0.725579,
+      "mean_baseline_MAE": 15.125
+    },
+    "notes": [
+      "At day 7, predict remaining campaign conversions using only the observed first week and planned duration/channel.",
+      "Table contains out-of-time holdout predictions for completed campaigns, not live future campaign claims.",
+      "Last six start-months held out; training campaigns must end before the holdout begins.",
+      "Coefficients show associations, not the causal effect of changing campaign spend."
+    ],
+    "random_seed": 360,
+    "important_features": [
+      {
+        "feature": "conversions_7d",
+        "coefficient": 12.415276,
+        "importance": 12.415276
+      },
+      {
+        "feature": "channel__channel_Search",
+        "coefficient": 8.549103,
+        "importance": 8.549103
+      },
+      {
+        "feature": "channel__channel_Social",
+        "coefficient": -7.879737,
+        "importance": 7.879737
+      },
+      {
+        "feature": "channel__channel_Affiliate",
+        "coefficient": -2.919288,
+        "importance": 2.919288
+      },
+      {
+        "feature": "channel__channel_Email",
+        "coefficient": 2.249921,
+        "importance": 2.249921
+      },
+      {
+        "feature": "remaining_days",
+        "coefficient": 1.259494,
+        "importance": 1.259494
+      },
+      {
+        "feature": "impressions_7d",
+        "coefficient": 1.130475,
+        "importance": 1.130475
+      },
+      {
+        "feature": "clicks_7d",
+        "coefficient": 0.938096,
+        "importance": 0.938096
+      },
+      {
+        "feature": "spend_7d",
+        "coefficient": -0.391643,
+        "importance": 0.391643
+      }
+    ],
+    "train_end": "2025-12-31",
+    "validation_start": "2026-01-01",
+    "version": "b66488b7236b22ee",
+    "trained_at": "2026-10-09T01:31:10.848960+00:00",
+    "as_of": "2026-06-30",
+    "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+    "pipeline_version": "predictive-v1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "2.3.3"
+  }
+}

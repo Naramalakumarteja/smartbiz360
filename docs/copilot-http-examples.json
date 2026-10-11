@@ -1,0 +1,3246 @@
+[
+  {
+    "answer": "Net profit is INR 5,476,449.14, from revenue INR 68,313,578.86, COGS INR 43,051,917.80 and operating expenses INR 19,785,211.92. Profit declined by INR 9,989,733.00 versus 2025-10-01 to 2025-12-31.",
+    "intent": "finance",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "comparison_start": "2025-10-01",
+      "comparison_end": "2025-12-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Revenue",
+        "value": 68313578.86,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Operating expenses",
+        "value": 19785211.92,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Gross profit",
+        "value": 25261661.06,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Net profit",
+        "value": 5476449.14,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Profit margin",
+        "value": 8.02,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Operating cash flow",
+        "value": 16016358.28,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Budget variance",
+        "value": 3188966.73,
+        "format": "money",
+        "note": "Budget minus actual; positive is under budget."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Revenue contributed INR -31,627,776.34 to the profit change.",
+        "source": "Order items and expenses; current minus comparison period"
+      },
+      {
+        "id": "e2",
+        "text": "COGS contributed INR 21,081,504.48 to the profit change.",
+        "source": "Order items and expenses; current minus comparison period"
+      },
+      {
+        "id": "e3",
+        "text": "Operating expenses contributed INR 556,538.86 to the profit change.",
+        "source": "Order items and expenses; current minus comparison period"
+      },
+      {
+        "id": "e4",
+        "text": "Marketing and logistics expense changes are shown within the expense breakdown; product contribution changes identify products to investigate. These overlapping views must not be added to the profit bridge.",
+        "source": "expenses.category and order_items grouped by product"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Investigate the largest negative bridge component and expense-category changes; validate product volume, pricing and supplier invoices before acting."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Exact profit bridge (INR)",
+        "rows": [
+          {
+            "component": "Revenue",
+            "profit_contribution": -31627776.340000004
+          },
+          {
+            "component": "COGS",
+            "profit_contribution": 21081504.480000004
+          },
+          {
+            "component": "Operating expenses",
+            "profit_contribution": 556538.8599999994
+          }
+        ],
+        "total_rows": 3,
+        "displayed_rows": 3
+      },
+      {
+        "title": "Expense changes; components of operating expenses, not extra bridge charges",
+        "rows": [
+          {
+            "category": "Logistics",
+            "current": 120572.48,
+            "previous": 189067.72,
+            "change": -68495.24
+          },
+          {
+            "category": "Marketing",
+            "current": 1588038.0,
+            "previous": 1677375.0,
+            "change": -89337.0
+          },
+          {
+            "category": "Payroll",
+            "current": 14109686.44,
+            "previous": 14508881.06,
+            "change": -399194.62
+          },
+          {
+            "category": "Rent",
+            "current": 3150000.0,
+            "previous": 3150000.0,
+            "change": 0.0
+          },
+          {
+            "category": "Technology",
+            "current": 660000.0,
+            "previous": 660000.0,
+            "change": 0.0
+          },
+          {
+            "category": "Training",
+            "current": 156915.0,
+            "previous": 156427.0,
+            "change": 488.0
+          }
+        ],
+        "total_rows": 6,
+        "displayed_rows": 6
+      },
+      {
+        "title": "Product contribution and mix; descriptive, not a causal decomposition",
+        "rows": [
+          {
+            "product": "Nova Audio 096",
+            "revenue": 1302268.28,
+            "gross_profit": 554775.41,
+            "previous_gross_profit": 1555993.93,
+            "gross_profit_change": -1001218.52,
+            "revenue_share_percent": 1.91
+          },
+          {
+            "product": "Nova Audio 006",
+            "revenue": 2301653.4,
+            "gross_profit": 1042051.56,
+            "previous_gross_profit": 1749685.02,
+            "gross_profit_change": -707633.46,
+            "revenue_share_percent": 3.37
+          },
+          {
+            "product": "Nova Audio 036",
+            "revenue": 1184176.14,
+            "gross_profit": 435309.14,
+            "previous_gross_profit": 1123300.5,
+            "gross_profit_change": -687991.36,
+            "revenue_share_percent": 1.73
+          },
+          {
+            "product": "Nova Audio 016",
+            "revenue": 6637974.14,
+            "gross_profit": 2218777.82,
+            "previous_gross_profit": 2736078.66,
+            "gross_profit_change": -517300.84,
+            "revenue_share_percent": 9.72
+          },
+          {
+            "product": "Flex Fitness 020",
+            "revenue": 1787003.29,
+            "gross_profit": 813971.89,
+            "previous_gross_profit": 1250034.11,
+            "gross_profit_change": -436062.22,
+            "revenue_share_percent": 2.62
+          },
+          {
+            "product": "Nova Audio 071",
+            "revenue": 1611481.68,
+            "gross_profit": 687520.8,
+            "previous_gross_profit": 1122950.64,
+            "gross_profit_change": -435429.84,
+            "revenue_share_percent": 2.36
+          },
+          {
+            "product": "Flex Fitness 010",
+            "revenue": 1872736.47,
+            "gross_profit": 662078.55,
+            "previous_gross_profit": 1045182.48,
+            "gross_profit_change": -383103.93,
+            "revenue_share_percent": 2.74
+          },
+          {
+            "product": "Nova Audio 001",
+            "revenue": 6193814.06,
+            "gross_profit": 2442613.46,
+            "previous_gross_profit": 2776259.85,
+            "gross_profit_change": -333646.39,
+            "revenue_share_percent": 9.07
+          },
+          {
+            "product": "Nova Audio 101",
+            "revenue": 1801893.86,
+            "gross_profit": 672051.74,
+            "previous_gross_profit": 981294.94,
+            "gross_profit_change": -309243.2,
+            "revenue_share_percent": 2.64
+          },
+          {
+            "product": "Nova Audio 061",
+            "revenue": 1190378.88,
+            "gross_profit": 483341.76,
+            "previous_gross_profit": 791366.72,
+            "gross_profit_change": -308024.96,
+            "revenue_share_percent": 1.74
+          },
+          {
+            "product": "Nova Audio 086",
+            "revenue": 1653540.0,
+            "gross_profit": 697992.0,
+            "previous_gross_profit": 986536.0,
+            "gross_profit_change": -288544.0,
+            "revenue_share_percent": 2.42
+          },
+          {
+            "product": "Flex Fitness 005",
+            "revenue": 542493.0,
+            "gross_profit": 251332.2,
+            "previous_gross_profit": 492089.22,
+            "gross_profit_change": -240757.02,
+            "revenue_share_percent": 0.79
+          },
+          {
+            "product": "Flex Fitness 015",
+            "revenue": 1166872.2,
+            "gross_profit": 505800.6,
+            "previous_gross_profit": 706695.75,
+            "gross_profit_change": -200895.15,
+            "revenue_share_percent": 1.71
+          },
+          {
+            "product": "Aura Home 107",
+            "revenue": 472425.2,
+            "gross_profit": 237527.04,
+            "previous_gross_profit": 430517.76,
+            "gross_profit_change": -192990.72,
+            "revenue_share_percent": 0.69
+          },
+          {
+            "product": "Nova Audio 051",
+            "revenue": 1716037.8,
+            "gross_profit": 778576.2,
+            "previous_gross_profit": 949538.4,
+            "gross_profit_change": -170962.2,
+            "revenue_share_percent": 2.51
+          },
+          {
+            "product": "Nova Audio 021",
+            "revenue": 657471.12,
+            "gross_profit": 265050.32,
+            "previous_gross_profit": 431995.44,
+            "gross_profit_change": -166945.12,
+            "revenue_share_percent": 0.96
+          },
+          {
+            "product": "Aura Home 002",
+            "revenue": 838441.59,
+            "gross_profit": 347376.47,
+            "previous_gross_profit": 514022.74,
+            "gross_profit_change": -166646.27,
+            "revenue_share_percent": 1.23
+          },
+          {
+            "product": "Nova Audio 111",
+            "revenue": 481369.5,
+            "gross_profit": 246793.5,
+            "previous_gross_profit": 413223.0,
+            "gross_profit_change": -166429.5,
+            "revenue_share_percent": 0.7
+          },
+          {
+            "product": "Aura Home 007",
+            "revenue": 1164621.0,
+            "gross_profit": 601005.0,
+            "previous_gross_profit": 753033.0,
+            "gross_profit_change": -152028.0,
+            "revenue_share_percent": 1.7
+          },
+          {
+            "product": "Nova Audio 106",
+            "revenue": 486065.25,
+            "gross_profit": 211655.73,
+            "previous_gross_profit": 362454.51,
+            "gross_profit_change": -150798.78,
+            "revenue_share_percent": 0.71
+          },
+          {
+            "product": "Flex Fitness 080",
+            "revenue": 442410.08,
+            "gross_profit": 183641.92,
+            "previous_gross_profit": 315616.56,
+            "gross_profit_change": -131974.64,
+            "revenue_share_percent": 0.65
+          },
+          {
+            "product": "Flex Fitness 085",
+            "revenue": 401563.15,
+            "gross_profit": 139190.0,
+            "previous_gross_profit": 266688.04,
+            "gross_profit_change": -127498.04,
+            "revenue_share_percent": 0.59
+          },
+          {
+            "product": "Nova Audio 116",
+            "revenue": 496310.16,
+            "gross_profit": 209488.44,
+            "previous_gross_profit": 335817.12,
+            "gross_profit_change": -126328.68,
+            "revenue_share_percent": 0.73
+          },
+          {
+            "product": "Nova Audio 076",
+            "revenue": 460979.52,
+            "gross_profit": 229331.52,
+            "previous_gross_profit": 355274.88,
+            "gross_profit_change": -125943.36,
+            "revenue_share_percent": 0.67
+          },
+          {
+            "product": "Nova Audio 081",
+            "revenue": 418510.08,
+            "gross_profit": 173097.0,
+            "previous_gross_profit": 297534.51,
+            "gross_profit_change": -124437.51,
+            "revenue_share_percent": 0.61
+          },
+          {
+            "product": "Aura Home 042",
+            "revenue": 396106.24,
+            "gross_profit": 176123.84,
+            "previous_gross_profit": 296114.24,
+            "gross_profit_change": -119990.4,
+            "revenue_share_percent": 0.58
+          },
+          {
+            "product": "Prime Apparel 093",
+            "revenue": 141289.89,
+            "gross_profit": 62946.24,
+            "previous_gross_profit": 182801.85,
+            "gross_profit_change": -119855.61,
+            "revenue_share_percent": 0.21
+          },
+          {
+            "product": "Nova Audio 041",
+            "revenue": 2224123.2,
+            "gross_profit": 1079413.92,
+            "previous_gross_profit": 1186539.12,
+            "gross_profit_change": -107125.2,
+            "revenue_share_percent": 3.26
+          },
+          {
+            "product": "Aura Home 027",
+            "revenue": 421456.08,
+            "gross_profit": 198700.56,
+            "previous_gross_profit": 305465.04,
+            "gross_profit_change": -106764.48,
+            "revenue_share_percent": 0.62
+          },
+          {
+            "product": "Flex Fitness 030",
+            "revenue": 321311.9,
+            "gross_profit": 152379.5,
+            "previous_gross_profit": 252393.05,
+            "gross_profit_change": -100013.55,
+            "revenue_share_percent": 0.47
+          }
+        ],
+        "total_rows": 120,
+        "displayed_rows": 30
+      },
+      {
+        "title": "Monthly P&L",
+        "rows": [
+          {
+            "month": "2026-01",
+            "revenue": 25089446.08,
+            "cost": 15709735.76,
+            "expenses": 6729085.91,
+            "net_profit": 2650624.41
+          },
+          {
+            "month": "2026-02",
+            "revenue": 21653668.7,
+            "cost": 13828566.1,
+            "expenses": 6530429.08,
+            "net_profit": 1294673.52
+          },
+          {
+            "month": "2026-03",
+            "revenue": 21570464.08,
+            "cost": 13513615.94,
+            "expenses": 6525696.93,
+            "net_profit": 1531151.21
+          }
+        ],
+        "total_rows": 3,
+        "displayed_rows": 3
+      }
+    ],
+    "links": [
+      {
+        "label": "Finance",
+        "href": "#/finance"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Pre-tax management P&L. Product purchases are capitalized into stock and expensed through cost of goods sold; cash settlements are separate.",
+      "Ratios requiring unmodeled debt, tax or fixed assets are not fabricated."
+    ],
+    "context_version": "copilot-v1",
+    "id": 34,
+    "conversation_id": "885ed280-beab-4e5f-90e6-c223e97ccd9c",
+    "question": "Why did profit decline last quarter?",
+    "created": "2026-10-10T18:15:50.191491"
+  },
+  {
+    "answer": "Products are ranked by revenue in the selected period. Compare units, cost and gross contribution before calling a product successful.",
+    "intent": "sales",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Revenue",
+        "value": 24915204.66,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Orders",
+        "value": 462,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Units sold",
+        "value": 1942,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Average order value",
+        "value": 53929.01,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Latest month growth",
+        "value": null,
+        "format": "percent",
+        "note": "Latest observed month vs previous observed month; partial months are not normalized."
+      },
+      {
+        "label": "Gross margin",
+        "value": 36.77,
+        "format": "percent",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Nova Audio 011, Nova Audio 001, Nova Audio 016",
+        "source": "Product performance from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Revenue: 24,915,204.66 money. ",
+        "source": "sales analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Orders: 462.00 number. ",
+        "source": "sales analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Units sold: 1,942.00 number. ",
+        "source": "sales analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Average order value: 53,929.01 money. ",
+        "source": "sales analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Investigate the strongest and weakest contributors in the linked dashboard before changing budgets or targets."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Product performance",
+        "rows": [
+          {
+            "product": "Nova Audio 011",
+            "revenue": 2333813.28,
+            "cost": 2161827.04,
+            "profit": 171986.24,
+            "quantity": 47
+          },
+          {
+            "product": "Nova Audio 001",
+            "revenue": 2084825.68,
+            "cost": 1262780.4,
+            "profit": 822045.28,
+            "quantity": 34
+          },
+          {
+            "product": "Nova Audio 016",
+            "revenue": 1979026.7,
+            "cost": 1318631.16,
+            "profit": 660395.54,
+            "quantity": 37
+          },
+          {
+            "product": "Nova Audio 096",
+            "revenue": 1189374.62,
+            "cost": 682493.49,
+            "profit": 506881.13,
+            "quantity": 21
+          },
+          {
+            "product": "Nova Audio 086",
+            "revenue": 1158748.0,
+            "cost": 665988.0,
+            "profit": 492760.0,
+            "quantity": 23
+          },
+          {
+            "product": "Nova Audio 056",
+            "revenue": 768038.04,
+            "cost": 512025.36,
+            "profit": 256012.68,
+            "quantity": 14
+          },
+          {
+            "product": "Nova Audio 006",
+            "revenue": 730721.4,
+            "cost": 398445.48,
+            "profit": 332275.92,
+            "quantity": 31
+          },
+          {
+            "product": "Nova Audio 071",
+            "revenue": 718263.6,
+            "cost": 414189.36,
+            "profit": 304074.24,
+            "quantity": 13
+          },
+          {
+            "product": "Nova Audio 041",
+            "revenue": 707536.44,
+            "cost": 364225.68,
+            "profit": 343310.76,
+            "quantity": 14
+          },
+          {
+            "product": "Flex Fitness 010",
+            "revenue": 667912.62,
+            "cost": 429953.28,
+            "profit": 237959.34,
+            "quantity": 38
+          }
+        ],
+        "total_rows": 115,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Sales",
+        "href": "#/sales"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "All values use selected dates and dimensions. Revenue excludes tax; gross margin subtracts historical line-item cost."
+    ],
+    "context_version": "copilot-v1",
+    "id": 35,
+    "conversation_id": "d3bbf582-07bd-494a-92ec-7561e6172c13",
+    "question": "Which products are performing best?",
+    "created": "2026-10-10T18:15:50.649321"
+  },
+  {
+    "answer": "Customers are ranked by observed cumulative gross contribution (CLV proxy). Period revenue and purchase frequency are shown alongside it; this is not predicted lifetime value.",
+    "intent": "customers",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Customer profiles",
+        "value": 1200,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Purchasing customers",
+        "value": 338,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Observed CLV",
+        "value": 199528.74,
+        "format": "money",
+        "note": "Mean cumulative gross contribution through the selected end date; not predicted lifetime value."
+      },
+      {
+        "label": "90-day retention",
+        "value": 59.75,
+        "format": "percent",
+        "note": "Previous 90-day purchasing cohort returning in the latest 90 days."
+      },
+      {
+        "label": "Churn indicators",
+        "value": 862,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Repeat-purchase rate",
+        "value": 24.26,
+        "format": "percent",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Demo Customer 0024, Demo Customer 0160, Demo Customer 0055",
+        "source": "Customer profiles and RFM from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Customer profiles: 1,200.00 number. ",
+        "source": "customers analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Purchasing customers: 338.00 number. ",
+        "source": "customers analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Observed CLV: 199,528.74 money. Mean cumulative gross contribution through the selected end date; not predicted lifetime value.",
+        "source": "customers analytics"
+      },
+      {
+        "id": "e5",
+        "text": "90-day retention: 59.75 percent. Previous 90-day purchasing cohort returning in the latest 90 days.",
+        "source": "customers analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Review the top contributors and their purchase history before proposing retention offers."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Customer profiles and RFM",
+        "rows": [
+          {
+            "customer_id": 24,
+            "customer": "Demo Customer 0024",
+            "recency_days": 7.0,
+            "frequency": 3,
+            "monetary_value": 374930.44,
+            "joined": "2023-11-30",
+            "segment": "Potential Loyalists",
+            "observed_clv": 1317180.49,
+            "average_order_value": 124976.81,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 160,
+            "customer": "Demo Customer 0160",
+            "recency_days": 2.0,
+            "frequency": 5,
+            "monetary_value": 282967.14,
+            "joined": "2023-02-10",
+            "segment": "Loyal",
+            "observed_clv": 1284232.58,
+            "average_order_value": 56593.43,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 55,
+            "customer": "Demo Customer 0055",
+            "recency_days": 3.0,
+            "frequency": 1,
+            "monetary_value": 115459.67,
+            "joined": "2023-10-20",
+            "segment": "Potential Loyalists",
+            "observed_clv": 1270256.43,
+            "average_order_value": 115459.67,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 71,
+            "customer": "Demo Customer 0071",
+            "recency_days": 12.0,
+            "frequency": 3,
+            "monetary_value": 303584.02,
+            "joined": "2023-09-08",
+            "segment": "Potential Loyalists",
+            "observed_clv": 1216179.54,
+            "average_order_value": 101194.67,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 128,
+            "customer": "Demo Customer 0128",
+            "recency_days": null,
+            "frequency": 0,
+            "monetary_value": 0.0,
+            "joined": "2023-05-11",
+            "segment": "Lost Customers",
+            "observed_clv": 1198592.09,
+            "average_order_value": null,
+            "churn_indicator": "Inactive >90 days or no purchases"
+          },
+          {
+            "customer_id": 152,
+            "customer": "Demo Customer 0152",
+            "recency_days": 11.0,
+            "frequency": 2,
+            "monetary_value": 94334.86,
+            "joined": "2023-10-12",
+            "segment": "Potential Loyalists",
+            "observed_clv": 1197920.72,
+            "average_order_value": 47167.43,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 157,
+            "customer": "Demo Customer 0157",
+            "recency_days": null,
+            "frequency": 0,
+            "monetary_value": 0.0,
+            "joined": "2023-07-17",
+            "segment": "Lost Customers",
+            "observed_clv": 1190689.85,
+            "average_order_value": null,
+            "churn_indicator": "Inactive >90 days or no purchases"
+          },
+          {
+            "customer_id": 28,
+            "customer": "Demo Customer 0028",
+            "recency_days": null,
+            "frequency": 0,
+            "monetary_value": 0.0,
+            "joined": "2023-05-31",
+            "segment": "Lost Customers",
+            "observed_clv": 1125424.58,
+            "average_order_value": null,
+            "churn_indicator": "Inactive >90 days or no purchases"
+          },
+          {
+            "customer_id": 144,
+            "customer": "Demo Customer 0144",
+            "recency_days": 11.0,
+            "frequency": 1,
+            "monetary_value": 82821.42,
+            "joined": "2023-04-27",
+            "segment": "Potential Loyalists",
+            "observed_clv": 1123026.32,
+            "average_order_value": 82821.42,
+            "churn_indicator": "Recent purchase"
+          },
+          {
+            "customer_id": 68,
+            "customer": "Demo Customer 0068",
+            "recency_days": null,
+            "frequency": 0,
+            "monetary_value": 0.0,
+            "joined": "2023-08-19",
+            "segment": "Lost Customers",
+            "observed_clv": 1103722.0,
+            "average_order_value": null,
+            "churn_indicator": "Inactive >90 days or no purchases"
+          }
+        ],
+        "total_rows": 1200,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Customers",
+        "href": "#/customers"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Segmentation uses selected-period frequency and recency at the selected end date. Inactivity is an indicator, not a confirmed churn event.",
+      "Observed CLV uses all available historical gross contribution; no unsupported lifetime forecast is made."
+    ],
+    "context_version": "copilot-v1",
+    "id": 36,
+    "conversation_id": "ad8580c3-4da9-4f67-8811-4e3ab68f0644",
+    "question": "Which customers are most valuable?",
+    "created": "2026-10-10T18:15:51.614957"
+  },
+  {
+    "answer": "0 of 1179 scored customers have a High risk band in the saved snapshot as of 2026-06-30. Highest scores are listed with important predictive factors.",
+    "intent": "churn",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Entities scored",
+        "value": 1179,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "High risk",
+        "value": 0,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Model version b66488b7236b22ee; snapshot 2026-06-30. Validation metrics and methodology are included in supporting model information.",
+        "source": "ml_models persisted predictions and metadata"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Review customer engagement and contact history before voluntary retention outreach."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Highest modeled risks",
+        "rows": [
+          {
+            "id": 332,
+            "name": "Demo Customer 0332",
+            "probability": 0.64248,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.385164,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.372823,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "frequency",
+                "log_odds_contribution": 0.19659,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 182,
+            "name": "Demo Customer 0182",
+            "probability": 0.636902,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.421351,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.282985,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 832,
+            "name": "Demo Customer 0832",
+            "probability": 0.63337,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.399904,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.215651,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 902,
+            "name": "Demo Customer 0902",
+            "probability": 0.631881,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.41266,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.280577,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 458,
+            "name": "Demo Customer 0458",
+            "probability": 0.624183,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.366568,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.332987,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 741,
+            "name": "Demo Customer 0741",
+            "probability": 0.620545,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.408314,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.302085,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "frequency",
+                "log_odds_contribution": 0.119126,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 643,
+            "name": "Demo Customer 0643",
+            "probability": 0.620002,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.348443,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.320674,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 756,
+            "name": "Demo Customer 0756",
+            "probability": 0.616849,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.450323,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recent_purchases",
+                "log_odds_contribution": 0.338488,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.253239,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 878,
+            "name": "Demo Customer 0878",
+            "probability": 0.616764,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.410487,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.263785,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "recency",
+                "log_odds_contribution": 0.092623,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 289,
+            "name": "Demo Customer 0289",
+            "probability": 0.615624,
+            "risk": "Medium",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.444529,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "monetary",
+                "log_odds_contribution": 0.22899,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "frequency",
+                "log_odds_contribution": 0.119126,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          }
+        ],
+        "total_rows": 10,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Predictive analytics",
+        "href": "#/forecasting"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Target: no purchase in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity.",
+      "Predictions use the persisted model snapshot, not the selected historical period. Risk scores are not confirmed outcomes."
+    ],
+    "context_version": "copilot-v1",
+    "model": {
+      "version": "b66488b7236b22ee",
+      "as_of": "2026-06-30",
+      "metadata": {
+        "name": "churn",
+        "algorithm": "Imputation + scaling/one-hot + regularized logistic regression",
+        "feature_names": [
+          "recency",
+          "frequency",
+          "monetary",
+          "average_order_value",
+          "recent_purchases",
+          "purchase_trend",
+          "tenure_days"
+        ],
+        "dataset_size": 6706,
+        "training_rows": 4481,
+        "validation_rows": 2225,
+        "metrics": {
+          "accuracy": 0.565843,
+          "precision": 0.477778,
+          "recall": 0.320896,
+          "F1": 0.383929,
+          "ROC_AUC": 0.609148,
+          "Brier": 0.225561,
+          "majority_accuracy": 0.578427,
+          "positive_labels": 938,
+          "negative_labels": 1287
+        },
+        "notes": [
+          "Target: no purchase in the next 90 days.",
+          "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+          "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+          "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+          "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity."
+        ],
+        "random_seed": 360,
+        "train_end": "2025-07-31",
+        "label_end": "2025-10-29",
+        "validation_start": "2025-10-31",
+        "unique_entities": 1148,
+        "training_positive_labels": 1840,
+        "positive_labels": 2778,
+        "important_features": [
+          {
+            "feature": "monetary",
+            "coefficient": -0.537145,
+            "importance": 0.537145
+          },
+          {
+            "feature": "recent_purchases",
+            "coefficient": -0.417126,
+            "importance": 0.417126
+          },
+          {
+            "feature": "frequency",
+            "coefficient": -0.262078,
+            "importance": 0.262078
+          },
+          {
+            "feature": "tenure_days",
+            "coefficient": 0.169085,
+            "importance": 0.169085
+          },
+          {
+            "feature": "recency",
+            "coefficient": -0.124314,
+            "importance": 0.124314
+          },
+          {
+            "feature": "purchase_trend",
+            "coefficient": 0.109393,
+            "importance": 0.109393
+          },
+          {
+            "feature": "average_order_value",
+            "coefficient": 0.011681,
+            "importance": 0.011681
+          }
+        ],
+        "version": "b66488b7236b22ee",
+        "trained_at": "2026-10-09T01:31:10.848960+00:00",
+        "as_of": "2026-06-30",
+        "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+        "pipeline_version": "predictive-v1",
+        "sklearn_version": "1.9.1",
+        "numpy_version": "2.5.3",
+        "pandas_version": "2.3.3"
+      }
+    },
+    "id": 37,
+    "conversation_id": "06077f84-f68c-479e-9fbc-e5dc8ad2c962",
+    "question": "Which customers are at risk of churn?",
+    "created": "2026-10-10T18:15:51.931912"
+  },
+  {
+    "answer": "0 of 105 scored employees have a High risk band in the saved snapshot as of 2026-06-30. Highest scores are listed with important predictive factors.",
+    "intent": "attrition",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Entities scored",
+        "value": 105,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "High risk",
+        "value": 0,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Model version b66488b7236b22ee; snapshot 2026-06-30. Validation metrics and methodology are included in supporting model information.",
+        "source": "ml_models persisted predictions and metadata"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Investigate aggregate workload and engagement; do not use individual scores for employment decisions."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Highest modeled risks",
+        "rows": [
+          {
+            "id": 48,
+            "name": "Demo Associate 048",
+            "probability": 0.31308,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 1.658911,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 1.412931,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 1.327358,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 72,
+            "name": "Demo Associate 072",
+            "probability": 0.169,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 1.300787,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 1.164071,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 1.001269,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 96,
+            "name": "Demo Associate 096",
+            "probability": 0.158986,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 1.1055,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 1.068807,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 0.915019,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 39,
+            "name": "Demo Associate 039",
+            "probability": 0.15256,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 1.609214,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 0.866192,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 0.851694,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 24,
+            "name": "Demo Associate 024",
+            "probability": 0.112528,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 1.557033,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 0.748752,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.732961,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 78,
+            "name": "Demo Associate 078",
+            "probability": 0.07705,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 0.915019,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 0.840463,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.759917,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 120,
+            "name": "Demo Associate 120",
+            "probability": 0.062424,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 0.94665,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 0.902284,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 0.805086,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 117,
+            "name": "Demo Associate 117",
+            "probability": 0.050266,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 1.230901,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 0.91765,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 0.771825,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 62,
+            "name": "Demo Associate 062",
+            "probability": 0.009658,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.478804,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "performance",
+                "log_odds_contribution": 0.277644,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "satisfaction",
+                "log_odds_contribution": 0.265101,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          },
+          {
+            "id": 36,
+            "name": "Demo Associate 036",
+            "probability": 0.009341,
+            "risk": "Low",
+            "important_factors": [
+              {
+                "feature": "tenure_days",
+                "log_odds_contribution": 0.72911,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "salary",
+                "log_odds_contribution": 0.208988,
+                "association": "associated with higher predicted risk"
+              },
+              {
+                "feature": "overtime",
+                "log_odds_contribution": 0.186967,
+                "association": "associated with higher predicted risk"
+              }
+            ]
+          }
+        ],
+        "total_rows": 10,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Predictive analytics",
+        "href": "#/forecasting"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Target: recorded employment exit in the next 90 days.",
+      "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+      "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+      "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+      "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity.",
+      "Promotion history is absent and excluded. Salary uses historical paid payroll, which can vary with paid days.",
+      "Few recorded exits: exploratory model only. Do not use individual scores for employment decisions.",
+      "Predictions use the persisted model snapshot, not the selected historical period. Risk scores are not confirmed outcomes."
+    ],
+    "context_version": "copilot-v1",
+    "model": {
+      "version": "b66488b7236b22ee",
+      "as_of": "2026-06-30",
+      "metadata": {
+        "name": "attrition",
+        "algorithm": "Imputation + scaling/one-hot + regularized logistic regression",
+        "feature_names": [
+          "salary",
+          "overtime",
+          "tenure_days",
+          "satisfaction",
+          "attendance",
+          "performance",
+          "training_hours",
+          "department"
+        ],
+        "dataset_size": 775,
+        "training_rows": 551,
+        "validation_rows": 224,
+        "metrics": {
+          "accuracy": 0.96875,
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "ROC_AUC": 0.951284,
+          "Brier": 0.028495,
+          "majority_accuracy": 0.96875,
+          "positive_labels": 7,
+          "negative_labels": 217
+        },
+        "notes": [
+          "Target: recorded employment exit in the next 90 days.",
+          "Chronological holdout with a 90-day label-maturity gap. Repeated entities can appear at different dates; this evaluates future periods, not unseen people.",
+          "Final model refits all mature snapshots; displayed metrics are from the earlier holdout model.",
+          "Risk bands are management thresholds: Low <40%, Medium 40\u201370%, High \u226570%; not calibrated guarantees.",
+          "Predictive factors describe model associations, not causes. Synthetic data limits real-world validity.",
+          "Promotion history is absent and excluded. Salary uses historical paid payroll, which can vary with paid days.",
+          "Few recorded exits: exploratory model only. Do not use individual scores for employment decisions."
+        ],
+        "random_seed": 360,
+        "train_end": "2025-07-31",
+        "label_end": "2025-10-29",
+        "validation_start": "2025-10-31",
+        "unique_entities": 120,
+        "training_positive_labels": 7,
+        "positive_labels": 14,
+        "important_features": [
+          {
+            "feature": "overtime",
+            "coefficient": 0.635343,
+            "importance": 0.635343
+          },
+          {
+            "feature": "satisfaction",
+            "coefficient": -0.50319,
+            "importance": 0.50319
+          },
+          {
+            "feature": "performance",
+            "coefficient": -0.490249,
+            "importance": 0.490249
+          },
+          {
+            "feature": "tenure_days",
+            "coefficient": 0.309401,
+            "importance": 0.309401
+          },
+          {
+            "feature": "department_Marketing",
+            "coefficient": -0.210001,
+            "importance": 0.210001
+          },
+          {
+            "feature": "department_Operations",
+            "coefficient": 0.159319,
+            "importance": 0.159319
+          },
+          {
+            "feature": "salary",
+            "coefficient": 0.147,
+            "importance": 0.147
+          },
+          {
+            "feature": "attendance",
+            "coefficient": -0.12923,
+            "importance": 0.12923
+          },
+          {
+            "feature": "department_Sales",
+            "coefficient": 0.096651,
+            "importance": 0.096651
+          },
+          {
+            "feature": "department_People",
+            "coefficient": -0.06584,
+            "importance": 0.06584
+          },
+          {
+            "feature": "training_hours",
+            "coefficient": 0.042717,
+            "importance": 0.042717
+          },
+          {
+            "feature": "department_Finance",
+            "coefficient": 0.020608,
+            "importance": 0.020608
+          }
+        ],
+        "version": "b66488b7236b22ee",
+        "trained_at": "2026-10-09T01:31:10.848960+00:00",
+        "as_of": "2026-06-30",
+        "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+        "pipeline_version": "predictive-v1",
+        "sklearn_version": "1.9.1",
+        "numpy_version": "2.5.3",
+        "pandas_version": "2.3.3"
+      }
+    },
+    "id": 38,
+    "conversation_id": "c78865dc-7d5d-451a-af26-99955434dadf",
+    "question": "Which employees have high attrition risk?",
+    "created": "2026-10-10T18:15:52.261932"
+  },
+  {
+    "answer": "Suppliers are ranked from lowest observed score. The score weights delivery 60%, accepted-unit quality 25%, and lead time 15%; review reliability and lead-time evidence before switching.",
+    "intent": "supply-chain",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Suppliers with receipts",
+        "value": 17,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Mean supplier score",
+        "value": 91.69,
+        "format": "number",
+        "note": "60% delivery + 25% accepted-unit quality + 15% lead-time score."
+      },
+      {
+        "label": "On-time receipts",
+        "value": 84.62,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Average lead time",
+        "value": 5.88,
+        "format": "number",
+        "note": "Calendar days."
+      },
+      {
+        "label": "Accepted quality",
+        "value": 100.0,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Logistics cost",
+        "value": 42760.4,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Shipments delivered",
+        "value": 316,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Synthetic Supply Partner 10, Synthetic Supply Partner 18, Synthetic Supply Partner 12",
+        "source": "Supplier scorecards from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Suppliers with receipts: 17.00 number. ",
+        "source": "supply-chain analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Mean supplier score: 91.69 number. 60% delivery + 25% accepted-unit quality + 15% lead-time score.",
+        "source": "supply-chain analytics"
+      },
+      {
+        "id": "e4",
+        "text": "On-time receipts: 84.62 percent. ",
+        "source": "supply-chain analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Average lead time: 5.88 number. Calendar days.",
+        "source": "supply-chain analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Review low-scoring suppliers with procurement and verify alternatives, quotes and product compatibility."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Supplier scorecards",
+        "rows": [
+          {
+            "supplier_id": 10,
+            "deliveries": 1,
+            "on_time": 0,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 14.0,
+            "supplier": "Synthetic Supply Partner 10",
+            "on_time_percent": 0.0,
+            "quality_percent": 100.0,
+            "supplier_score": 33.25
+          },
+          {
+            "supplier_id": 18,
+            "deliveries": 3,
+            "on_time": 1,
+            "units": 165,
+            "defects": 0,
+            "lead_days": 7.0,
+            "supplier": "Synthetic Supply Partner 18",
+            "on_time_percent": 33.33,
+            "quality_percent": 100.0,
+            "supplier_score": 58.5
+          },
+          {
+            "supplier_id": 12,
+            "deliveries": 2,
+            "on_time": 1,
+            "units": 110,
+            "defects": 0,
+            "lead_days": 9.0,
+            "supplier": "Synthetic Supply Partner 12",
+            "on_time_percent": 50.0,
+            "quality_percent": 100.0,
+            "supplier_score": 67.0
+          },
+          {
+            "supplier_id": 1,
+            "deliveries": 1,
+            "on_time": 1,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 01",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 2,
+            "deliveries": 1,
+            "on_time": 1,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 02",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 3,
+            "deliveries": 1,
+            "on_time": 1,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 03",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 4,
+            "deliveries": 1,
+            "on_time": 1,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 04",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 5,
+            "deliveries": 3,
+            "on_time": 3,
+            "units": 165,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 05",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 7,
+            "deliveries": 2,
+            "on_time": 2,
+            "units": 110,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 07",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          },
+          {
+            "supplier_id": 8,
+            "deliveries": 1,
+            "on_time": 1,
+            "units": 55,
+            "defects": 0,
+            "lead_days": 5.0,
+            "supplier": "Synthetic Supply Partner 08",
+            "on_time_percent": 100.0,
+            "quality_percent": 100.0,
+            "supplier_score": 100.0
+          }
+        ],
+        "total_rows": 17,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Supply Chain",
+        "href": "#/supply-chain"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Quality means accepted units / received units. The current fixture has zero defects; quality is therefore 100%, not evidence of real-world supplier excellence.",
+      "Supplier score weights and lead-time penalty are transparent management heuristics."
+    ],
+    "context_version": "copilot-v1",
+    "id": 39,
+    "conversation_id": "0dfaaa67-a15d-4baf-b2bf-237cf4ec791f",
+    "question": "Which supplier is performing poorly?",
+    "created": "2026-10-10T18:15:52.688838"
+  },
+  {
+    "answer": "Channels are ranked by contribution ROI: (attributed revenue \u2212 attributed COGS \u2212 spend) / spend. This measures attribution, not causal incremental lift.",
+    "intent": "marketing",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Campaigns",
+        "value": 4,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Spend",
+        "value": 470766.0,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Leads",
+        "value": 1409,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Conversions",
+        "value": 245,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Attributed revenue",
+        "value": 11859536.73,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "CAC",
+        "value": 94153.2,
+        "format": "money",
+        "note": "Spend / first-time customers whose first order has campaign attribution."
+      },
+      {
+        "label": "Contribution ROI",
+        "value": 863.39,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "ROAS",
+        "value": 25.19,
+        "format": "number",
+        "note": "Revenue / spend."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Email, Affiliate, Search",
+        "source": "Channel contribution ROI from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Campaigns: 4.00 number. ",
+        "source": "marketing analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Spend: 470,766.00 money. ",
+        "source": "marketing analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Leads: 1,409.00 number. ",
+        "source": "marketing analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Conversions: 245.00 number. ",
+        "source": "marketing analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Review attribution quality and marginal returns before reallocating channel budgets."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Channel contribution ROI",
+        "rows": [
+          {
+            "channel": "Email",
+            "spend": 77709.0,
+            "attributed_revenue": 3101056.79,
+            "attributed_cost": 1919907.46,
+            "roi_percent": 1419.96
+          },
+          {
+            "channel": "Affiliate",
+            "spend": 71607.0,
+            "attributed_revenue": 2534010.67,
+            "attributed_cost": 1542246.56,
+            "roi_percent": 1285.01
+          },
+          {
+            "channel": "Search",
+            "spend": 149623.0,
+            "attributed_revenue": 4964057.13,
+            "attributed_cost": 3073436.38,
+            "roi_percent": 1163.59
+          },
+          {
+            "channel": "Social",
+            "spend": 171827.0,
+            "attributed_revenue": 1260412.14,
+            "attributed_cost": 788654.21,
+            "roi_percent": 174.55
+          }
+        ],
+        "total_rows": 4,
+        "displayed_rows": 4
+      }
+    ],
+    "links": [
+      {
+        "label": "Marketing",
+        "href": "#/marketing"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Leads are explicit synthetic captured-lead facts. Conversion counts are attributed orders, not unique customers. Website traffic covers Online only; campaign traffic can include marketplaces.",
+      "Contribution ROI deducts attributed product cost and spend; ROAS does not. Attribution is observational, not causal incrementality."
+    ],
+    "context_version": "copilot-v1",
+    "id": 40,
+    "conversation_id": "687fa27b-94e9-4e15-9114-c1242d5eb6f1",
+    "question": "What marketing channel has the best ROI?",
+    "created": "2026-10-10T18:15:52.911852"
+  },
+  {
+    "answer": "3 of six domains breach the disclosed review rules. These indicators have different units, so the database does not establish a single biggest risk. Start with financial loss and service continuity where flagged, then validate customer, workforce and marketing signals.",
+    "intent": "risk",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Domains to review",
+        "value": 3,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Domains checked",
+        "value": 6,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Finance: Net profit = 2,863,565.45 money; No threshold breach. Review rule: negative profit.",
+        "source": "finance analytics for selected period"
+      },
+      {
+        "id": "e2",
+        "text": "Customers: Churn indicators = 584.00 number; Review. Review rule: customers inactive >90 days or no recorded purchases > 0.",
+        "source": "customers analytics through selected end using full purchase history"
+      },
+      {
+        "id": "e3",
+        "text": "HR: Attrition rate = 0.00 percent; No threshold breach. Review rule: attrition rate > 10%.",
+        "source": "hr analytics for selected period"
+      },
+      {
+        "id": "e4",
+        "text": "Inventory: Low-stock positions = 35.00 number; Review. Review rule: stock positions below 12 units.",
+        "source": "operations analytics for selected period"
+      },
+      {
+        "id": "e5",
+        "text": "Supply chain: On-time receipts = 84.62 percent; Review. Review rule: on-time receipts < 90%.",
+        "source": "supply-chain analytics for selected period"
+      },
+      {
+        "id": "e6",
+        "text": "Marketing: Contribution ROI = 863.39 percent; No threshold breach. Review rule: contribution ROI < 0%.",
+        "source": "marketing analytics for selected period"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Assign an owner to each flagged domain and inspect supporting dashboards; validate thresholds and causes before changing policy."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Cross-domain review indicators",
+        "rows": [
+          {
+            "domain": "Finance",
+            "metric": "Net profit",
+            "value": 2863565.45,
+            "unit": "money",
+            "status": "No threshold breach",
+            "rule": "negative profit"
+          },
+          {
+            "domain": "Customers",
+            "metric": "Churn indicators",
+            "value": 584,
+            "unit": "number",
+            "status": "Review",
+            "rule": "customers inactive >90 days or no recorded purchases > 0"
+          },
+          {
+            "domain": "HR",
+            "metric": "Attrition rate",
+            "value": 0.0,
+            "unit": "percent",
+            "status": "No threshold breach",
+            "rule": "attrition rate > 10%"
+          },
+          {
+            "domain": "Inventory",
+            "metric": "Low-stock positions",
+            "value": 35,
+            "unit": "number",
+            "status": "Review",
+            "rule": "stock positions below 12 units"
+          },
+          {
+            "domain": "Supply chain",
+            "metric": "On-time receipts",
+            "value": 84.62,
+            "unit": "percent",
+            "status": "Review",
+            "rule": "on-time receipts < 90%"
+          },
+          {
+            "domain": "Marketing",
+            "metric": "Contribution ROI",
+            "value": 863.39,
+            "unit": "percent",
+            "status": "No threshold breach",
+            "rule": "contribution ROI < 0%"
+          }
+        ],
+        "total_rows": 6,
+        "displayed_rows": 6
+      }
+    ],
+    "links": [
+      {
+        "label": "Finance",
+        "href": "#/finance"
+      },
+      {
+        "label": "Customers",
+        "href": "#/customers"
+      },
+      {
+        "label": "HR",
+        "href": "#/hr"
+      },
+      {
+        "label": "Inventory",
+        "href": "#/operations"
+      },
+      {
+        "label": "Supply chain",
+        "href": "#/supply-chain"
+      },
+      {
+        "label": "Marketing",
+        "href": "#/marketing"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Rules are management heuristics, not calibrated probabilities or a ranking of expected losses. Inactivity is not confirmed churn."
+    ],
+    "context_version": "copilot-v1",
+    "id": 41,
+    "conversation_id": "3f018821-8f7f-48b7-a7fc-3f691a90a085",
+    "question": "What are the biggest current business risks?",
+    "created": "2026-10-10T18:15:58.219122"
+  },
+  {
+    "answer": "3 of six domains breach the disclosed review rules. These indicators have different units, so the database does not establish a single biggest risk. Start with financial loss and service continuity where flagged, then validate customer, workforce and marketing signals.",
+    "intent": "risk",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Domains to review",
+        "value": 3,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Domains checked",
+        "value": 6,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Finance: Net profit = 2,863,565.45 money; No threshold breach. Review rule: negative profit.",
+        "source": "finance analytics for selected period"
+      },
+      {
+        "id": "e2",
+        "text": "Customers: Churn indicators = 584.00 number; Review. Review rule: customers inactive >90 days or no recorded purchases > 0.",
+        "source": "customers analytics through selected end using full purchase history"
+      },
+      {
+        "id": "e3",
+        "text": "HR: Attrition rate = 0.00 percent; No threshold breach. Review rule: attrition rate > 10%.",
+        "source": "hr analytics for selected period"
+      },
+      {
+        "id": "e4",
+        "text": "Inventory: Low-stock positions = 35.00 number; Review. Review rule: stock positions below 12 units.",
+        "source": "operations analytics for selected period"
+      },
+      {
+        "id": "e5",
+        "text": "Supply chain: On-time receipts = 84.62 percent; Review. Review rule: on-time receipts < 90%.",
+        "source": "supply-chain analytics for selected period"
+      },
+      {
+        "id": "e6",
+        "text": "Marketing: Contribution ROI = 863.39 percent; No threshold breach. Review rule: contribution ROI < 0%.",
+        "source": "marketing analytics for selected period"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Assign an owner to each flagged domain and inspect supporting dashboards; validate thresholds and causes before changing policy."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Cross-domain review indicators",
+        "rows": [
+          {
+            "domain": "Finance",
+            "metric": "Net profit",
+            "value": 2863565.45,
+            "unit": "money",
+            "status": "No threshold breach",
+            "rule": "negative profit"
+          },
+          {
+            "domain": "Customers",
+            "metric": "Churn indicators",
+            "value": 584,
+            "unit": "number",
+            "status": "Review",
+            "rule": "customers inactive >90 days or no recorded purchases > 0"
+          },
+          {
+            "domain": "HR",
+            "metric": "Attrition rate",
+            "value": 0.0,
+            "unit": "percent",
+            "status": "No threshold breach",
+            "rule": "attrition rate > 10%"
+          },
+          {
+            "domain": "Inventory",
+            "metric": "Low-stock positions",
+            "value": 35,
+            "unit": "number",
+            "status": "Review",
+            "rule": "stock positions below 12 units"
+          },
+          {
+            "domain": "Supply chain",
+            "metric": "On-time receipts",
+            "value": 84.62,
+            "unit": "percent",
+            "status": "Review",
+            "rule": "on-time receipts < 90%"
+          },
+          {
+            "domain": "Marketing",
+            "metric": "Contribution ROI",
+            "value": 863.39,
+            "unit": "percent",
+            "status": "No threshold breach",
+            "rule": "contribution ROI < 0%"
+          }
+        ],
+        "total_rows": 6,
+        "displayed_rows": 6
+      }
+    ],
+    "links": [
+      {
+        "label": "Finance",
+        "href": "#/finance"
+      },
+      {
+        "label": "Customers",
+        "href": "#/customers"
+      },
+      {
+        "label": "HR",
+        "href": "#/hr"
+      },
+      {
+        "label": "Inventory",
+        "href": "#/operations"
+      },
+      {
+        "label": "Supply chain",
+        "href": "#/supply-chain"
+      },
+      {
+        "label": "Marketing",
+        "href": "#/marketing"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Rules are management heuristics, not calibrated probabilities or a ranking of expected losses. Inactivity is not confirmed churn."
+    ],
+    "context_version": "copilot-v1",
+    "id": 42,
+    "conversation_id": "e20f422d-ae90-4ae5-b6c8-89435847b5be",
+    "question": "What should management investigate this month?",
+    "created": "2026-10-10T18:16:01.679561"
+  },
+  {
+    "answer": "The saved revenue model provides the following six monthly estimates and uncertainty bounds. Review holdout errors before using them for planning.",
+    "intent": "forecasting",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Forecast horizon (months)",
+        "value": 6,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Forecast revenue total",
+        "value": 182295830.58,
+        "format": "money",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Model version b66488b7236b22ee; snapshot 2026-06-30. Validation metrics and methodology are included in supporting model information.",
+        "source": "ml_models persisted predictions and metadata"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Compare forecast uncertainty with inventory, capacity and cash buffers; monitor actuals."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Monthly revenue forecasts",
+        "rows": [
+          {
+            "month": "2026-07",
+            "forecast": 25150342.02623,
+            "lower": 19041123.199389,
+            "upper": 31259560.853071
+          },
+          {
+            "month": "2026-08",
+            "forecast": 27876244.340644,
+            "lower": 21767025.513803,
+            "upper": 33985463.167485
+          },
+          {
+            "month": "2026-09",
+            "forecast": 30532335.043243,
+            "lower": 24423116.216402,
+            "upper": 36641553.870084
+          },
+          {
+            "month": "2026-10",
+            "forecast": 32496785.335891,
+            "lower": 26387566.50905,
+            "upper": 38606004.162732
+          },
+          {
+            "month": "2026-11",
+            "forecast": 33333090.909752,
+            "lower": 27223872.082911,
+            "upper": 39442309.736593
+          },
+          {
+            "month": "2026-12",
+            "forecast": 32907032.922335,
+            "lower": 26797814.095494,
+            "upper": 39016251.749176
+          }
+        ],
+        "total_rows": 6,
+        "displayed_rows": 6
+      }
+    ],
+    "links": [
+      {
+        "label": "Predictive analytics",
+        "href": "#/forecasting"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Last six complete months held out before refitting all history.",
+      "Band uses the 90th percentile of six holdout absolute errors; approximate, not calibrated coverage.",
+      "Compare model MAE with seasonal-naive MAE; a model can underperform its baseline.",
+      "Predictions use the persisted model snapshot, not the selected historical period. Risk scores are not confirmed outcomes."
+    ],
+    "context_version": "copilot-v1",
+    "model": {
+      "version": "b66488b7236b22ee",
+      "as_of": "2026-06-30",
+      "metadata": {
+        "name": "revenue",
+        "algorithm": "Scaled ridge trend + annual harmonics",
+        "feature_names": [
+          "month_index",
+          "annual_sin",
+          "annual_cos"
+        ],
+        "dataset_size": 30,
+        "training_rows": 24,
+        "validation_rows": 6,
+        "metrics": {
+          "MAE": 3309067.892711,
+          "RMSE": 3922090.390962,
+          "R2": -3.333357,
+          "seasonal_naive_MAE": 3605107.758333
+        },
+        "notes": [
+          "Last six complete months held out before refitting all history.",
+          "Band uses the 90th percentile of six holdout absolute errors; approximate, not calibrated coverage.",
+          "Compare model MAE with seasonal-naive MAE; a model can underperform its baseline."
+        ],
+        "random_seed": 360,
+        "version": "b66488b7236b22ee",
+        "trained_at": "2026-10-09T01:31:10.848960+00:00",
+        "as_of": "2026-06-30",
+        "dataset_fingerprint": "5a07f5ab6dd0b60a600174041376f9d6dfb43c2474a861791876629266925353",
+        "pipeline_version": "predictive-v1",
+        "sklearn_version": "1.9.1",
+        "numpy_version": "2.5.3",
+        "pandas_version": "2.3.3"
+      }
+    },
+    "id": 43,
+    "conversation_id": "48e9f34a-b514-4c03-b294-54d8800d3f67",
+    "question": "Forecast revenue",
+    "created": "2026-10-10T18:16:01.940375"
+  },
+  {
+    "answer": "The hr dashboard provides these recorded performance metrics for 2026-06-01 to 2026-06-30.",
+    "intent": "hr",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Headcount",
+        "value": 105,
+        "format": "number",
+        "note": "Active at selected end date."
+      },
+      {
+        "label": "Attrition rate",
+        "value": 0.0,
+        "format": "percent",
+        "note": "Departures / average opening and closing headcount; not annualized."
+      },
+      {
+        "label": "Average salary",
+        "value": 42545.8,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Attendance",
+        "value": 93.94,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Average performance",
+        "value": 3.86,
+        "format": "number",
+        "note": "Scale 1\u20135."
+      },
+      {
+        "label": "Training completion",
+        "value": 65.57,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Satisfaction",
+        "value": 7.35,
+        "format": "number",
+        "note": "Scale 1\u201310."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Demo Associate 001, Demo Associate 002, Demo Associate 003",
+        "source": "Employee directory from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Headcount: 105.00 number. Active at selected end date.",
+        "source": "hr analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Attrition rate: 0.00 percent. Departures / average opening and closing headcount; not annualized.",
+        "source": "hr analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Average salary: 42,545.80 money. ",
+        "source": "hr analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Attendance: 93.94 percent. ",
+        "source": "hr analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Investigate department-level attendance, workload and training gaps with HR; do not automate individual employment decisions."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Employee directory",
+        "rows": [
+          {
+            "id": 1,
+            "name": "Demo Associate 001",
+            "department": "Sales",
+            "salary": 34989.0,
+            "hire_date": "2022-01-13",
+            "exit_date": null,
+            "satisfaction": 8.4,
+            "overtime": 7.66
+          },
+          {
+            "id": 2,
+            "name": "Demo Associate 002",
+            "department": "Finance",
+            "salary": 26666.0,
+            "hire_date": "2022-10-24",
+            "exit_date": null,
+            "satisfaction": 6.67,
+            "overtime": 4.74
+          },
+          {
+            "id": 3,
+            "name": "Demo Associate 003",
+            "department": "People",
+            "salary": 50962.0,
+            "hire_date": "2022-04-09",
+            "exit_date": null,
+            "satisfaction": 8.49,
+            "overtime": 8.7
+          },
+          {
+            "id": 4,
+            "name": "Demo Associate 004",
+            "department": "Marketing",
+            "salary": 44442.0,
+            "hire_date": "2023-01-06",
+            "exit_date": null,
+            "satisfaction": 9.07,
+            "overtime": 9.76
+          },
+          {
+            "id": 5,
+            "name": "Demo Associate 005",
+            "department": "Operations",
+            "salary": 58937.0,
+            "hire_date": "2022-10-05",
+            "exit_date": null,
+            "satisfaction": 9.25,
+            "overtime": 10.43
+          },
+          {
+            "id": 6,
+            "name": "Demo Associate 006",
+            "department": "Sales",
+            "salary": 35903.0,
+            "hire_date": "2022-10-04",
+            "exit_date": null,
+            "satisfaction": 7.52,
+            "overtime": 5.08
+          },
+          {
+            "id": 7,
+            "name": "Demo Associate 007",
+            "department": "Finance",
+            "salary": 27665.0,
+            "hire_date": "2022-10-09",
+            "exit_date": null,
+            "satisfaction": 8.37,
+            "overtime": 12.95
+          },
+          {
+            "id": 8,
+            "name": "Demo Associate 008",
+            "department": "People",
+            "salary": 36266.0,
+            "hire_date": "2022-01-05",
+            "exit_date": "2026-04-02",
+            "satisfaction": 3.99,
+            "overtime": 26.97
+          },
+          {
+            "id": 9,
+            "name": "Demo Associate 009",
+            "department": "Marketing",
+            "salary": 36507.0,
+            "hire_date": "2022-10-18",
+            "exit_date": null,
+            "satisfaction": 7.77,
+            "overtime": 4.06
+          },
+          {
+            "id": 10,
+            "name": "Demo Associate 010",
+            "department": "Operations",
+            "salary": 37443.0,
+            "hire_date": "2022-09-11",
+            "exit_date": null,
+            "satisfaction": 7.11,
+            "overtime": 13.08
+          }
+        ],
+        "total_rows": 120,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Hr",
+        "href": "#/hr"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Attendance measures scheduled weekdays. Training completion uses persisted assignments, including outstanding courses."
+    ],
+    "context_version": "copilot-v1",
+    "id": 44,
+    "conversation_id": "3563a6e4-b57f-49c7-bbc3-cc211e8d05c2",
+    "question": "Show HR attendance",
+    "created": "2026-10-10T18:16:02.329493"
+  },
+  {
+    "answer": "Inventory positions with the lowest recorded stock are shown first. Review demand and replenishment lead times before changing reorder policies.",
+    "intent": "operations",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Orders processed",
+        "value": 462,
+        "format": "number",
+        "note": "Orders are the processing throughput proxy."
+      },
+      {
+        "label": "Configured capacity",
+        "value": 1650.0,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Capacity utilization",
+        "value": 28.0,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Units demanded",
+        "value": 1942,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Fulfillment rate",
+        "value": 84.74,
+        "format": "percent",
+        "note": "Delivered non-retail orders by selected end / non-retail orders placed in the window."
+      },
+      {
+        "label": "Inventory value",
+        "value": 158341189.7,
+        "format": "money",
+        "note": ""
+      },
+      {
+        "label": "Low-stock positions",
+        "value": 35,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Delivery cycle",
+        "value": 3.74,
+        "format": "number",
+        "note": "Mean calendar days; not factory production time."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Aura Home 017, Prime Apparel 033, Aura Home 047",
+        "source": "Inventory positions from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Orders processed: 462.00 number. Orders are the processing throughput proxy.",
+        "source": "operations analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Configured capacity: 1,650.00 number. ",
+        "source": "operations analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Capacity utilization: 28.00 percent. ",
+        "source": "operations analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Units demanded: 1,942.00 number. ",
+        "source": "operations analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Review low-stock SKUs against demand and supplier lead times."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Inventory positions",
+        "rows": [
+          {
+            "product_id": 17,
+            "warehouse_id": 5,
+            "stock": 8,
+            "product": "Aura Home 017",
+            "value": 11234.72,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 33,
+            "warehouse_id": 3,
+            "stock": 8,
+            "product": "Prime Apparel 033",
+            "value": 50585.28,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 47,
+            "warehouse_id": 3,
+            "stock": 8,
+            "product": "Aura Home 047",
+            "value": 20791.68,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 49,
+            "warehouse_id": 2,
+            "stock": 8,
+            "product": "Core Care 049",
+            "value": 9824.0,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 61,
+            "warehouse_id": 3,
+            "stock": 8,
+            "product": "Nova Audio 061",
+            "value": 209492.48,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 68,
+            "warehouse_id": 4,
+            "stock": 8,
+            "product": "Prime Apparel 068",
+            "value": 15711.84,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 88,
+            "warehouse_id": 4,
+            "stock": 8,
+            "product": "Prime Apparel 088",
+            "value": 14396.16,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 44,
+            "warehouse_id": 4,
+            "stock": 9,
+            "product": "Core Care 044",
+            "value": 26131.68,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 63,
+            "warehouse_id": 3,
+            "stock": 9,
+            "product": "Prime Apparel 063",
+            "value": 30723.84,
+            "reorder_status": "Below reorder level"
+          },
+          {
+            "product_id": 74,
+            "warehouse_id": 4,
+            "stock": 9,
+            "product": "Core Care 074",
+            "value": 4560.57,
+            "reorder_status": "Below reorder level"
+          }
+        ],
+        "total_rows": 600,
+        "displayed_rows": 10
+      }
+    ],
+    "links": [
+      {
+        "label": "Operations",
+        "href": "#/operations"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Capacity is a persisted management planning assumption. This retailer processes orders; no fabricated manufacturing production is shown. Inventory is reconstructed as of the selected end date."
+    ],
+    "context_version": "copilot-v1",
+    "id": 45,
+    "conversation_id": "c5fa8049-df12-4140-b0c3-8f4f5713dbfa",
+    "question": "Show inventory",
+    "created": "2026-10-10T18:16:03.054434"
+  },
+  {
+    "answer": "The digital marketing dashboard provides these recorded performance metrics for 2026-06-01 to 2026-06-30.",
+    "intent": "digital-marketing",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Impressions",
+        "value": 430508,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Clicks",
+        "value": 14836,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "CTR",
+        "value": 3.45,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Website sessions",
+        "value": 9506,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Leads",
+        "value": 1409,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Conversions",
+        "value": 245,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Click conversion rate",
+        "value": 1.65,
+        "format": "percent",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: Search, Social, Email",
+        "source": "Campaign performance from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Impressions: 430,508.00 number. ",
+        "source": "digital-marketing analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Clicks: 14,836.00 number. ",
+        "source": "digital-marketing analytics"
+      },
+      {
+        "id": "e4",
+        "text": "CTR: 3.45 percent. ",
+        "source": "digital-marketing analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Website sessions: 9,506.00 number. ",
+        "source": "digital-marketing analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Investigate the strongest and weakest contributors in the linked dashboard before changing budgets or targets."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Campaign performance",
+        "rows": [
+          {
+            "campaign_id": 117,
+            "campaign": "Jun 2026 Search Growth",
+            "channel": "Search",
+            "spend": 149623.0,
+            "attributed_revenue": 4964057.13,
+            "attributed_cost": 3073436.38,
+            "conversions": 105,
+            "roas": 33.18,
+            "contribution_roi_percent": 1163.59
+          },
+          {
+            "campaign_id": 118,
+            "campaign": "Jun 2026 Social Growth",
+            "channel": "Social",
+            "spend": 171827.0,
+            "attributed_revenue": 1260412.14,
+            "attributed_cost": 788654.21,
+            "conversions": 24,
+            "roas": 7.34,
+            "contribution_roi_percent": 174.55
+          },
+          {
+            "campaign_id": 119,
+            "campaign": "Jun 2026 Email Growth",
+            "channel": "Email",
+            "spend": 77709.0,
+            "attributed_revenue": 3101056.79,
+            "attributed_cost": 1919907.46,
+            "conversions": 59,
+            "roas": 39.91,
+            "contribution_roi_percent": 1419.96
+          },
+          {
+            "campaign_id": 120,
+            "campaign": "Jun 2026 Affiliate Growth",
+            "channel": "Affiliate",
+            "spend": 71607.0,
+            "attributed_revenue": 2534010.67,
+            "attributed_cost": 1542246.56,
+            "conversions": 57,
+            "roas": 35.39,
+            "contribution_roi_percent": 1285.01
+          }
+        ],
+        "total_rows": 4,
+        "displayed_rows": 4
+      }
+    ],
+    "links": [
+      {
+        "label": "Digital Marketing",
+        "href": "#/digital-marketing"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "Leads are explicit synthetic captured-lead facts. Conversion counts are attributed orders, not unique customers. Website traffic covers Online only; campaign traffic can include marketplaces.",
+      "Contribution ROI deducts attributed product cost and spend; ROAS does not. Attribution is observational, not causal incrementality."
+    ],
+    "context_version": "copilot-v1",
+    "id": 46,
+    "conversation_id": "d682ff4a-fd63-4268-beb3-18a93b943cf1",
+    "question": "Show digital marketing CTR",
+    "created": "2026-10-10T18:16:03.367446"
+  },
+  {
+    "answer": "The strategy dashboard provides these recorded performance metrics for 2026-06-01 to 2026-06-30.",
+    "intent": "strategy",
+    "mode": "Deterministic Business Analytics Assistant",
+    "external_ai": false,
+    "source": "Nexora project database and analytics services",
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "comparison_start": "2026-05-01",
+      "comparison_end": "2026-05-31",
+      "data_as_of": "2026-06-30"
+    },
+    "key_metrics": [
+      {
+        "label": "Strategic objectives",
+        "value": 1,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Initiatives",
+        "value": 1,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "Average progress",
+        "value": 37.5,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Net margin",
+        "value": 11.49,
+        "format": "percent",
+        "note": ""
+      },
+      {
+        "label": "Targets achieved",
+        "value": 0,
+        "format": "number",
+        "note": ""
+      },
+      {
+        "label": "SWOT observations",
+        "value": 4,
+        "format": "number",
+        "note": ""
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "text": "Leading records: See supporting row, See supporting row, See supporting row",
+        "source": "Balanced scorecard from database analytics"
+      },
+      {
+        "id": "e2",
+        "text": "Strategic objectives: 1.00 number. ",
+        "source": "strategy analytics"
+      },
+      {
+        "id": "e3",
+        "text": "Initiatives: 1.00 number. ",
+        "source": "strategy analytics"
+      },
+      {
+        "id": "e4",
+        "text": "Average progress: 37.50 percent. ",
+        "source": "strategy analytics"
+      },
+      {
+        "id": "e5",
+        "text": "Net margin: 11.49 percent. ",
+        "source": "strategy analytics"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "text": "Validate strategic targets and recorded initiatives with their owners."
+      }
+    ],
+    "supporting_data": [
+      {
+        "title": "Balanced scorecard",
+        "rows": [
+          {
+            "perspective": "Financial",
+            "metric": "Net margin %",
+            "actual": 11.49,
+            "target": 12.0,
+            "attainment_percent": 95.75
+          },
+          {
+            "perspective": "Customer",
+            "metric": "90-day retention %",
+            "actual": 59.75,
+            "target": 60.0,
+            "attainment_percent": 99.58
+          },
+          {
+            "perspective": "Internal",
+            "metric": "On-time delivery %",
+            "actual": 81.96,
+            "target": 95.0,
+            "attainment_percent": 86.27
+          },
+          {
+            "perspective": "Learning",
+            "metric": "Training completion %",
+            "actual": 65.57,
+            "target": 90.0,
+            "attainment_percent": 72.86
+          }
+        ],
+        "total_rows": 4,
+        "displayed_rows": 4
+      }
+    ],
+    "links": [
+      {
+        "label": "Strategy",
+        "href": "#/strategy"
+      }
+    ],
+    "limitations": [
+      "Relative dates use the latest recorded sale, not today: 2026-06-30",
+      "Scope: company-wide analytics. Product, branch, channel and person names in free text are not filters; use linked dashboards for entity filtering.",
+      "All company records are synthetic. Decision support only; associations and accounting contributions do not establish causality.",
+      "BCG uses trailing 12-month internal category growth as a market-growth proxy and persisted illustrative competitor revenue. It is a scenario matrix, not validated external market-share analysis.",
+      "Management records are current plans; the date filter applies to performance facts. Edit objectives, initiatives, SWOT and planning assumptions in this workspace."
+    ],
+    "context_version": "copilot-v1",
+    "id": 47,
+    "conversation_id": "80659e49-c73d-4c87-b49f-1ca478a8d7da",
+    "question": "Show strategic objectives",
+    "created": "2026-10-10T18:16:04.984266"
+  }
+]

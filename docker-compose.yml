@@ -1,0 +1,55 @@
+name: smartbiz360
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    DATABASE_URL: postgresql+psycopg://smartbiz:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/smartbiz
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+    SEED_PASSWORD: ${SEED_PASSWORD:?Set SEED_PASSWORD}
+    CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+  volumes: ["models:/app/data/models"]
+  init: true
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smartbiz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: smartbiz
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartbiz -d smartbiz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  initialize:
+    <<: *backend
+    command: ["python", "-m", "scripts.prepare_demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+  backend:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 20
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["127.0.0.1:${DEMO_PORT:-5173}:8080"]
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  pgdata:
+  models:
