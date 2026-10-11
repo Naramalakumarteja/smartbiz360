@@ -28,7 +28,7 @@ def test_all_reports_and_exports(client,auth,kind):
             assert any(x['field']=='revenue' for x in rows)
     if kind=='executive':
         from pathlib import Path
-        Path('data/report-validation').mkdir(exist_ok=True)
+        Path('data/report-validation').mkdir(parents=True, exist_ok=True)
         for fmt in ['pdf','xlsx','csv']:Path(f'data/report-validation/executive.{fmt}').write_bytes(client.get(f'/api/reporting/{id}/download/{fmt}',headers=auth).content)
 
 def test_report_history_ownership_delete_restore(client,auth):
