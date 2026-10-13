@@ -1295,3 +1295,462 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 @media(max-width:650px){.tutorial-backdrop{padding:8px}.tutorial-dialog{width:calc(100vw - 16px);max-height:calc(100vh - 16px);border-radius:13px}.tutorial-dialog-header{padding:15px 16px 12px}.tutorial-choice-screen,.tutorial-step-screen{padding:17px}.tutorial-choice-screen h2,.tutorial-step-content h2{font-size:21px}.tutorial-track-grid{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}.tutorial-track-card{min-height:72px!important;padding:10px!important}.tutorial-step-content{padding-top:20px}.tutorial-tip-list{margin-top:15px}.tutorial-dialog-footer{margin-top:16px}.tutorial-navigation{align-items:flex-start;flex-direction:column}.tutorial-nav-buttons{width:100%;justify-content:flex-end}.tutorial-navigation>.tutorial-secondary{align-self:flex-start}}
 @media(max-width:450px){.tutorial-trigger span{display:none}.tutorial-brand small{letter-spacing:.08em}.tutorial-brand b{font-size:12px}.tutorial-track-copy small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.tutorial-backdrop,.tutorial-dialog,.app .tutorial-track-card,.tutorial-progress i{animation:none!important;transition:none!important}}
+
+
+/* Responsive layout hardening: keep the UI inside the active device viewport. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+html {
+  min-height: 100%;
+  scroll-padding-top: 12px;
+}
+body {
+  overflow-x: clip;
+}
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.app {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+.main,
+main,
+.main > header,
+.page-heading,
+.filterbar,
+.kpi-grid,
+.chart-grid,
+.secondary-grid,
+.tool-grid,
+.panel,
+.table-scroll {
+  min-width: 0;
+}
+main {
+  width: 100%;
+}
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  width: auto;
+  max-width: 100%;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.chart,
+.module-chart,
+.chart-empty {
+  min-width: 0;
+  max-width: 100%;
+}
+footer {
+  flex-wrap: wrap;
+  line-height: 1.6;
+}
+.mobile-nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: min(285px, 86vw);
+    max-width: 86vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .sidebar nav {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: rgba(9, 23, 17, 0.56);
+    box-shadow: none;
+    cursor: default;
+    touch-action: none;
+    overscroll-behavior: contain;
+  }
+  .mobile-nav-backdrop:hover {
+    background: rgba(9, 23, 17, 0.56);
+  }
+  .main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+  main {
+    padding-left: clamp(14px, 3.5vw, 24px);
+    padding-right: clamp(14px, 3.5vw, 24px);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chart-grid,
+  .secondary-grid,
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-heading,
+  .filterbar {
+    min-width: 0;
+  }
+  .page-heading {
+    flex-wrap: wrap;
+  }
+  .heading-actions {
+    max-width: 100%;
+  }
+  .heading-actions button {
+    max-width: 100%;
+  }
+  .notification {
+    right: max(10px, env(safe-area-inset-right));
+    width: min(340px, calc(100vw - 20px));
+  }
+  .modal-backdrop {
+    padding: max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .modal {
+    width: min(540px, 100%);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .main > header {
+    height: auto;
+    min-height: 64px;
+    padding: 10px max(12px, env(safe-area-inset-left)) 11px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .breadcrumb {
+    flex: 1 1 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+  .breadcrumb .mobile-toggle {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    touch-action: manipulation;
+  }
+  .breadcrumb b {
+    display: block;
+    min-width: 0;
+    max-width: calc(100vw - 118px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .header-actions {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .header-actions .live {
+    display: none !important;
+  }
+  .header-actions > button,
+  .header-actions .tutorial-trigger,
+  .header-actions .icon {
+    flex: 0 0 auto;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 7px;
+  }
+  .header-actions .tutorial-trigger span {
+    display: none;
+  }
+  .header-actions .presence-control {
+    min-width: 0;
+    gap: 5px;
+  }
+  .header-actions .presence-count-trigger {
+    max-width: 110px;
+    min-height: 34px;
+    padding: 7px 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .main > main {
+    padding-top: 20px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .page-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .page-heading > div:first-child {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .page-heading h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(22px, 6vw, 27px);
+    letter-spacing: -0.65px;
+  }
+  .heading-actions {
+    flex: 0 1 auto;
+  }
+  .filterbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .filterbar > div {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .filterbar label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+  }
+  .filterbar input {
+    width: min(39vw, 152px);
+    min-width: 0;
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+  .kpi-grid {
+    gap: 10px;
+  }
+  .kpi {
+    padding: clamp(12px, 3.4vw, 17px);
+    overflow-wrap: anywhere;
+  }
+  .kpi > div {
+    align-items: flex-start;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .kpi strong {
+    font-size: clamp(19px, 5.4vw, 25px);
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .panel {
+    padding: clamp(14px, 3.8vw, 20px);
+  }
+  .panel-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .panel-head > * {
+    min-width: 0;
+  }
+  .business-kpis,
+  .executive .ex-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .business-charts,
+  .executive .ex-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .copilot {
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0;
+    padding: clamp(16px, 4vw, 24px);
+  }
+  .copilot h2 {
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+  .insight {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .insight button {
+    white-space: normal;
+    margin-left: 0;
+  }
+  .table-search {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .table-search input {
+    flex: 1 1 140px;
+    min-width: 0;
+    width: 100%;
+  }
+  .table-search span {
+    margin-left: 0;
+  }
+  .notification {
+    top: 12px;
+    right: max(8px, env(safe-area-inset-right));
+    width: min(340px, calc(100vw - 16px));
+  }
+  .login {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .login-form {
+    width: 100%;
+    max-width: 570px;
+    padding: 28px max(16px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-bottom));
+  }
+  .login-form h2 {
+    font-size: clamp(21px, 6vw, 26px);
+  }
+  .login-form form {
+    width: 100%;
+  }
+  .login-form input,
+  .login-form button {
+    min-height: 44px;
+  }
+  .modal-backdrop {
+    align-items: flex-start;
+  }
+  .modal {
+    margin: auto 0;
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .daily-quote-backdrop {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+  .daily-quote-card {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+  }
+  .tutorial-backdrop {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .tutorial-dialog {
+    width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .admin-profile-overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .admin-profile-showcase {
+    width: 100%;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+  }
+  footer {
+    gap: 8px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .main > header {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .breadcrumb b {
+    max-width: calc(100vw - 108px);
+  }
+  .header-actions {
+    gap: 3px;
+  }
+  .header-actions .presence-count-trigger {
+    width: 34px;
+    max-width: 34px;
+    padding: 8px;
+    overflow: hidden;
+    font-size: 0;
+  }
+  .header-actions .presence-live-dot {
+    flex: 0 0 8px;
+  }
+  .kpi-grid {
+    gap: 8px;
+  }
+  .kpi {
+    padding: 11px;
+  }
+  .kpi strong {
+    font-size: clamp(18px, 5vw, 21px);
+  }
+  .table-scroll {
+    max-width: 100%;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 850px) {
+  .sidebar {
+    padding-top: 10px;
+  }
+  .sidebar .workspace {
+    margin: 12px 0;
+    padding: 9px;
+  }
+  .sidebar .nav-caption {
+    padding-bottom: 5px;
+  }
+  .sidebar nav button {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .admin-profile-showcase {
+    height: calc(100vh - 12px);
+    height: calc(100dvh - 12px);
+  }
+  .tutorial-dialog {
+    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+}

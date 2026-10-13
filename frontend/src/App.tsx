@@ -210,6 +210,15 @@ export default function App() {
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [tutorialTrackId, setTutorialTrackId] = useState<TutorialTrackId | null>(null);
   const [tutorialStep, setTutorialStep] = useState(0);
+  useEffect(() => {
+    if (!mobile) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobile(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobile]);
+
   useEffect(()=>{window.history.replaceState(null,"",`#/${page}`)},[page]);
   useEffect(() => {
     const nextOwner = session?.email?.trim().toLowerCase() ?? null;
@@ -558,7 +567,7 @@ export default function App() {
     );
   return (
     <div className={`app theme-${activeTheme}${selectedTheme.dark ? " dark" : ""}`}>
-      <aside className={mobile ? "sidebar open" : "sidebar"}>
+      <aside id="workspace-navigation" aria-label="Workspace navigation" className={mobile ? "sidebar open" : "sidebar"}>
         <Logo variant="full" />
         <div className="workspace">
           <span className="avatar workspace-logo"><img src="/assets/nexora-icon.svg" alt="" aria-hidden="true" /></span>
@@ -592,12 +601,23 @@ export default function App() {
           <span className="status-dot" /> Synthetic demo · 30 months
         </div>
       </aside>
+      {mobile && (
+        <button
+          className="mobile-nav-backdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setMobile(false)}
+        />
+      )}
       <div className="main">
         <header>
           <div className="breadcrumb">
             <button
               className="icon mobile-toggle"
-              aria-label="Toggle navigation"
+              data-testid="mobile-nav-toggle"
+              aria-label={mobile ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobile}
+              aria-controls="workspace-navigation"
               onClick={() => setMobile(!mobile)}
             >
               <Menu size={20} />
