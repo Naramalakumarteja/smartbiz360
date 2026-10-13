@@ -141,10 +141,10 @@ async def run():
             toggle = page.get_by_test_id("mobile-nav-toggle")
             await toggle.click()
             await expect(toggle).to_have_attribute("aria-expanded", "true")
-            await expect(page.locator(".sidebar")).to_have_class(re.compile(r"(^|\\s)open(\\s|$)"))
+            assert await page.locator(".sidebar").evaluate("(el) => el.classList.contains('open')")
             await page.get_by_test_id("nav-settings").click()
             await expect(toggle).to_have_attribute("aria-expanded", "false")
-            await expect(page.locator(".sidebar")).not_to_have_class(re.compile(r"(^|\\s)open(\\s|$)"))
+            assert not await page.locator(".sidebar").evaluate("(el) => el.classList.contains('open')")
             print("PASS mobile workspace layout, drawer open/close and navigation")
 
             await page.set_viewport_size({"width": 1440, "height": 1000})
