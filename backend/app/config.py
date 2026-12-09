@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     openai_api_key: str = ""
     copilot_llm_model: str = ""
+    redis_url: str = ""
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
