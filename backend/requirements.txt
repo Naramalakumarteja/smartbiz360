@@ -18,3 +18,4 @@ joblib>=1.4,<2
 cryptography>=42,<47
 databricks-sql-connector>=3.0,<5
 databricks-sdk>=0.40,<1
+redis>=5,<7
