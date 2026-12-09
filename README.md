@@ -75,7 +75,7 @@ cd frontend
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open http://127.0.0.1:5173. Native PostgreSQL users with the bundled cluster can run `scripts/start-postgres.ps1`. Never delete a PID file without checking whether its cluster is running. The current workspace's existing Python environment is `../../work/venv/Scripts/python.exe` relative to this project; see `docs/demo_script.md` for exact workspace commands.
+Open http://127.0.0.1:5173. Native PostgreSQL users with the bundled cluster can run `scripts/start-postgres.ps1`. Never delete a PID file without checking whether its cluster is running. Use the project virtual environment created in the setup section (or the equivalent interpreter path for your operating system); see `docs/demo_script.md` for the demonstration workflow.
 
 ## Docker setup
 
@@ -135,7 +135,22 @@ Backend tests default to disposable SQLite. To test PostgreSQL, set `SMARTBIZ_TE
 
 ## Screenshots
 
-Existing demonstration captures are in `docs/`: `executive-dashboard.png`, `executive-mobile.png`, `business-modules.png`, `predictive-dashboard.png`, `copilot-answer.png`, `reporting-preview.png`. These are earlier captures, not proof of the current UI. Reserved capture slots: Administration desktop, mobile navigation, light/dark comparison and report workflow. Capture these after browser permission is enabled; no fabricated screenshots are included.
+The following are representative demonstration captures from the synthetic-data environment. They illustrate the product UI and workflows; they are not live customer data or proof of current deployment state.
+
+<p align="center">
+  <img src="docs/dashboard.png" alt="SMARTBIZ 360 executive dashboard" width="48%">
+  <img src="docs/executive-mobile.png" alt="SMARTBIZ 360 mobile executive dashboard" width="48%">
+</p>
+<p align="center">
+  <img src="docs/business-modules.png" alt="SMARTBIZ 360 Knowledge workspace" width="48%">
+  <img src="docs/predictive-dashboard.png" alt="SMARTBIZ 360 predictive analytics" width="48%">
+</p>
+<p align="center">
+  <img src="docs/copilot-answer.png" alt="SMARTBIZ 360 Business Copilot" width="48%">
+  <img src="docs/reporting-preview.png" alt="SMARTBIZ 360 reporting preview" width="48%">
+</p>
+
+These are recorded captures. Check the live demo for the current interface.
 
 ## Project documentation
 
