@@ -11,6 +11,7 @@ An MBA/final-year demonstration platform for **Nexora Retail & E-Commerce Pvt. L
 - Nexora Business Copilot: deterministic answers without an API key; optional external enhancement requires explicit opt-in.
 - Nine reports, immutable report snapshots, PDF/XLSX/CSV downloads and recoverable history.
 - Administration: role permissions, user lifecycle, JWT revocation and transactional audit events.
+- Login-failure throttling: eight failures per 15-minute window per client/email key, backed by Render Key Value in the hosted deployment.
 - Appearance settings: nine built-in palettes with account-scoped browser preferences.
 - Databricks integration foundation: per-login OAuth service-principal connection, encrypted credentials, connection test, capped table list and 50-row read-only previews. Existing business modules continue using synthetic demo data until source-to-module mappings are implemented.
 
