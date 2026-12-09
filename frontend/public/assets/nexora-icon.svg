@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Nexora</title>
+  <defs>
+    <linearGradient id="nexora" x1="20" y1="16" x2="108" y2="113" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35E7C0"/>
+      <stop offset=".52" stop-color="#10B990"/>
+      <stop offset="1" stop-color="#087660"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 99V34c0-10 11-15 18-7l42 47V42" stroke="url(#nexora)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 41 98 12M77 12h21v21" stroke="url(#nexora)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M85 77 104 97" stroke="url(#nexora)" stroke-width="11" stroke-linecap="round" opacity=".85"/>
+</svg>

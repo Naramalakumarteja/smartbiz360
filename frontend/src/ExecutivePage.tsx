@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {ResponsiveContainer,ComposedChart,Line,Area,XAxis,YAxis,Tooltip,CartesianGrid} from 'recharts';
 import './executive.css';
+import { apiUrl } from './apiUrl';
 const fmt=(v:any,f='number')=>v==null?'Unavailable':f==='money'?new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',notation:'compact',maximumFractionDigits:2}).format(v):Number(v).toLocaleString('en-IN',{maximumFractionDigits:2})+(f==='percent'?'%':f==='multiple'?'×':'');
 function Spark({data}:{data:any[]}){const vals=data.map(x=>x.value).filter(x=>x!=null);if(vals.length<2)return <small>Insufficient trend history</small>;const lo=Math.min(...vals),hi=Math.max(...vals);return <svg viewBox="0 0 140 28" role="img" aria-label="Monthly trend"><polyline fill="none" stroke="currentColor" strokeWidth="2" points={vals.map((v,i)=>`${i*140/(vals.length-1)},${25-(v-lo)/(hi-lo||1)*22}`).join(' ')}/></svg>}
 export default function ExecutivePage({api,token,modules,onNavigate}:{api:(path:string)=>Promise<any>,token:string,modules:string[],onNavigate:(page:string,start:string,end:string)=>void}){
@@ -8,7 +9,7 @@ export default function ExecutivePage({api,token,modules,onNavigate}:{api:(path:
  const allowed=modules.includes('copilot');
  useEffect(()=>{if(!allowed)return;let active=true;setData(null);setError('');api('/executive?'+(range?range+'&':'')+'horizon='+horizon).then(d=>{if(active){setData(d);setStart(d.period.start);setEnd(d.period.end)}}).catch(e=>active&&setError(e.message));return()=>{active=false}},[range,horizon,revision,allowed]);
  const go=(page:string)=>onNavigate(page,data?.period.start||'',data?.period.end||'');
- async function download(){setReport(true);try{const r=await fetch('/api/reports/pdf?start='+data.period.start+'&end='+data.period.end,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Report generation failed');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='nexora-executive-report.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){setError((e as Error).message)}finally{setReport(false)}}
+ async function download(){setReport(true);try{const r=await fetch(apiUrl('/reports/pdf?start='+data.period.start+'&end='+data.period.end),{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Report generation failed');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='nexora-executive-report.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){setError((e as Error).message)}finally{setReport(false)}}
  const actions=[['sales','View Sales'],['finance','View Finance'],['hr','View HR'],['marketing','View Marketing'],['supply-chain','View Supply Chain'],['simulations','Run Scenario'],['copilot','Ask Copilot'],['reports','Generate Report']];
  if(!allowed)return <section className="panel"><h2>Your workspace</h2><p>The cross-business executive overview is available to executives and analysts. Open your authorized dashboards below.</p>{actions.filter(([p])=>modules.includes(p)).map(([p,l])=><button key={p} onClick={()=>go(p)}>{l}</button>)}</section>;
  return <div className="executive">

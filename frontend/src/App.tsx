@@ -1,4 +1,5 @@
 import AdminPage from "./AdminPage";
+import TeamPresence from "./PresencePanel";
 import ReportsPage from "./ReportsPage";
 import ExecutivePage from "./ExecutivePage";
 import CopilotPage from "./CopilotPage";
@@ -45,6 +46,9 @@ import {
   Menu,
   X,
   Bell,
+  Palette,
+  Check,
+  Database,
 } from "lucide-react";
 import { money, title } from "./format";
 type Session = {
@@ -54,6 +58,9 @@ type Session = {
   modules: string[];
 };
 import { Logo, Kpi, DataTable, type Row } from "./components";
+import { apiUrl } from "./apiUrl";
+import { getDailyQuote, getLocalDateKey, getQuoteStorageKey, type DailyQuote } from "./dailyQuote";
+import { tutorialTracks, tutorialStorageKey, type TutorialTrackId } from "./tutorial";
 type Summary = {
   revenue: number;
   gross_profit: number;
@@ -69,6 +76,88 @@ type Summary = {
   underperforming: Row[];
   top_customers: Row[];
 };
+
+const themes = [
+ {id:"nexora",name:"Nexora Light",family:"Signature",dark:false,bg:"#f5f7f6",surface:"#ffffff",line:"#e5ebe7",text:"#263f36",muted:"#7a8983",accent:"#215d46",strong:"#174d3e",soft:"#eaf3ed"},
+ {id:"midnight",name:"Midnight",family:"Deep dark",dark:true,bg:"#0b1220",surface:"#111b2e",line:"#27354d",text:"#e6edf7",muted:"#9caec5",accent:"#4f8cff",strong:"#243d78",soft:"#192b4a"},
+ {id:"vscode",name:"VS Code Dark+",family:"Editor classic",dark:true,bg:"#1e1e1e",surface:"#252526",line:"#3c3c3c",text:"#d4d4d4",muted:"#9da3ac",accent:"#3794ff",strong:"#005a9e",soft:"#1f3545"},
+ {id:"dracula",name:"Dracula",family:"Purple night",dark:true,bg:"#282a36",surface:"#343746",line:"#44475a",text:"#f8f8f2",muted:"#bdc0d0",accent:"#bd93f9",strong:"#8f65cf",soft:"#44405a"},
+ {id:"nord",name:"Nord",family:"Arctic blue",dark:true,bg:"#2e3440",surface:"#3b4252",line:"#4c566a",text:"#eceff4",muted:"#b2bdcf",accent:"#88c0d0",strong:"#5e9eaf",soft:"#434d60"},
+ {id:"solarized",name:"Solarized Dark",family:"Low-glare",dark:true,bg:"#002b36",surface:"#073642",line:"#164853",text:"#eee8d5",muted:"#93a1a1",accent:"#2aa198",strong:"#147e77",soft:"#104650"},
+ {id:"monokai",name:"Monokai",family:"High energy",dark:true,bg:"#272822",surface:"#30312a",line:"#494a40",text:"#f8f8f2",muted:"#c0c0ad",accent:"#a6e22e",strong:"#7aa51a",soft:"#414736"},
+ {id:"warm-sand",name:"Warm Sand",family:"Soft light",dark:false,bg:"#f4efe7",surface:"#fffaf2",line:"#e4d8c7",text:"#493b2d",muted:"#877664",accent:"#c06a3a",strong:"#97502c",soft:"#f5e1d2"},
+ {id:"high-contrast",name:"High Contrast",family:"Accessibility",dark:true,bg:"#000000",surface:"#0c0c0c",line:"#777777",text:"#ffffff",muted:"#e0e0e0",accent:"#ffeb3b",strong:"#ffeb3b",soft:"#303000"},
+] as const;
+type ThemeId=(typeof themes)[number]["id"];
+
+
+function themeStorageKey(email:string):string {
+ return "smartbiz-theme-v2:user:"+email.trim().toLowerCase();
+}
+function initialTheme(email?:string):ThemeId {
+ try {
+  const userSaved=email?localStorage.getItem(themeStorageKey(email)):null;
+  const saved=userSaved||localStorage.getItem("smartbiz-theme-v2");
+  if(saved&&themes.some(t=>t.id===saved))return saved as ThemeId;
+  return localStorage.getItem("smartbiz-theme")==="dark"?"midnight":"nexora";
+ } catch { return "nexora"; }
+}
+type DatabricksInfo = { configured: boolean; workspace_url?: string; http_path?: string; catalog?: string; schema_name?: string; client_id?: string; status?: string; last_tested_at?: string | null };
+type AppApi = (path:string, method?:string, body?:unknown)=>Promise<any>;
+function ThemeSettings({activeTheme,onThemeChange,api}:{activeTheme:ThemeId;onThemeChange:(theme:ThemeId)=>void;api:AppApi}) {
+ const selected=themes.find(t=>t.id===activeTheme)??themes[0];
+ const [connection,setConnection]=useState<DatabricksInfo|null>(null);
+ const [workspaceUrl,setWorkspaceUrl]=useState("");
+ const [httpPath,setHttpPath]=useState("");
+ const [catalog,setCatalog]=useState("main");
+ const [schemaName,setSchemaName]=useState("default");
+ const [clientId,setClientId]=useState("");
+ const [clientSecret,setClientSecret]=useState("");
+ const [connectionBusy,setConnectionBusy]=useState(false);
+ const [connectionError,setConnectionError]=useState("");
+ const [connectionMessage,setConnectionMessage]=useState("");
+ const [tables,setTables]=useState<string[]>([]);
+ const [selectedTable,setSelectedTable]=useState("");
+ const [preview,setPreview]=useState<any>(null);
+ useEffect(()=>{let live=true;api("/integrations/databricks").then((data)=>{if(!live)return;setConnection(data.configured?data:null);if(data.configured){setWorkspaceUrl(data.workspace_url||"");setHttpPath(data.http_path||"");setCatalog(data.catalog||"main");setSchemaName(data.schema_name||"default");setClientId(data.client_id||"");}}).catch((e)=>{if(live)setConnectionError((e as Error).message)}).finally(()=>{if(live)setConnectionBusy(false)});return()=>{live=false};},[api]);
+ async function saveConnection(event:FormEvent<HTMLFormElement>){event.preventDefault();setConnectionBusy(true);setConnectionError("");setConnectionMessage("");setTables([]);setPreview(null);try{const saved=await api("/integrations/databricks","PUT",{workspace_url:workspaceUrl,http_path:httpPath,catalog,schema_name:schemaName,client_id:clientId,client_secret:clientSecret||undefined});setConnection(saved);setClientSecret("");setConnectionMessage("Configuration saved. Test the connection before browsing tables.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function testConnection(){setConnectionBusy(true);setConnectionError("");setConnectionMessage("");try{const data=await api("/integrations/databricks/test","POST");setConnection(data);setConnectionMessage("Connected successfully. You can now browse tables in the selected schema.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function browseTables(){setConnectionBusy(true);setConnectionError("");setPreview(null);try{const data=await api("/integrations/databricks/tables");setTables(data.tables||[]);setSelectedTable(data.tables?.[0]||"");setConnectionMessage(data.truncated?"Showing the first 250 tables.":"Table list loaded.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function previewTable(){if(!selectedTable)return;setConnectionBusy(true);setConnectionError("");try{setPreview(await api("/integrations/databricks/tables/"+encodeURIComponent(selectedTable)+"/preview"));}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ async function removeConnection(){setConnectionBusy(true);setConnectionError("");try{await api("/integrations/databricks","DELETE");setConnection(null);setWorkspaceUrl("");setHttpPath("");setCatalog("main");setSchemaName("default");setClientId("");setClientSecret("");setTables([]);setPreview(null);setConnectionMessage("Databricks workspace disconnected.");}catch(e){setConnectionError((e as Error).message)}finally{setConnectionBusy(false)}}
+ return <div className="settings-layout">
+  <section className="panel settings-panel">
+   <div className="panel-head"><div><h2>Appearance</h2><p>Choose a workspace look. Your selection applies immediately.</p></div><span className="pill">{selected.name}</span></div>
+   <div className="theme-grid">{themes.map(theme=><button type="button" key={theme.id} data-testid={`theme-${theme.id}`} className={`theme-card ${activeTheme===theme.id?"active":""}`} aria-pressed={activeTheme===theme.id} onClick={()=>onThemeChange(theme.id)}>
+    <span className="theme-preview" style={{background:theme.bg,borderColor:theme.line,color:theme.text}}>
+     <span className="theme-preview-top" style={{borderColor:theme.line}}><i style={{background:"#ff6b6b"}}/><i style={{background:"#f6c453"}}/><i style={{background:"#52c788"}}/><span style={{background:theme.surface,borderColor:theme.line}}/></span>
+     <span className="theme-preview-body"><span className="theme-preview-sidebar" style={{background:theme.surface,borderColor:theme.line}}><i style={{background:theme.accent}}/><i/><i/><i/></span><span className="theme-preview-content"><i className="theme-preview-line" style={{background:theme.muted,width:"50%"}}/><i className="theme-preview-line" style={{background:theme.line,width:"80%"}}/><i className="theme-preview-chart" style={{background:theme.accent}}/><i className="theme-preview-line" style={{background:theme.line,width:"65%"}}/></span></span>
+    </span>
+    <span className="theme-card-footer"><span><b>{theme.name}</b><small>{theme.family}</small></span><span className="theme-swatches" aria-hidden="true"><i style={{background:theme.bg,borderColor:theme.line}}/><i style={{background:theme.surface,borderColor:theme.line}}/><i style={{background:theme.accent,borderColor:theme.accent}}/></span>{activeTheme===theme.id&&<span className="theme-check"><Check size={13}/></span>}</span>
+   </button>)}</div>
+   <p className="settings-footnote">Theme preferences are saved separately for each signed-in account in this browser. The gallery requires no external packages.</p>
+  </section>
+  <section className="panel connector-panel">
+   <div className="panel-head"><div><h2>Databricks workspace</h2><p>Connect a workspace owned by your organization.</p></div><Database size={21}/></div>
+   <p className="connector-note">This connection belongs to the signed-in account. Use a Databricks service principal configured for read-only access to your SQL warehouse and selected catalog/schema. The OAuth secret is encrypted on the server and never returned to the browser. SQL warehouse usage may incur charges in your Databricks account. This first stage tests the connection and previews table data; existing dashboard modules still use the built-in synthetic dataset until explicit customer-table mappings are added.</p>
+   <form className="databricks-form" onSubmit={saveConnection}>
+    <label>Workspace URL<input type="url" required placeholder="https://adb-…azuredatabricks.net" value={workspaceUrl} onChange={e=>setWorkspaceUrl(e.target.value)} autoComplete="url"/></label>
+    <label>SQL warehouse HTTP Path<input required placeholder="/sql/1.0/warehouses/…" value={httpPath} onChange={e=>setHttpPath(e.target.value)}/></label>
+    <div className="databricks-form-row"><label>Catalog<input required value={catalog} onChange={e=>setCatalog(e.target.value)}/></label><label>Schema<input required value={schemaName} onChange={e=>setSchemaName(e.target.value)}/></label></div>
+    <label>Service-principal OAuth client ID<input required value={clientId} onChange={e=>setClientId(e.target.value)} autoComplete="off"/></label>
+    <label>OAuth client secret<input type="password" required={!connection} value={clientSecret} onChange={e=>setClientSecret(e.target.value)} placeholder={connection?"Saved securely · enter only to rotate":"Paste the service-principal secret"} autoComplete="new-password"/><small>{connection?"Leave blank to keep the existing secret. The secret is write-only.":"The secret is sent only to this app's HTTPS API and is encrypted before storage."}</small></label>
+    <div className="connector-actions"><button className="primary" type="submit" disabled={connectionBusy}>{connectionBusy?"Saving…":connection?"Save changes":"Save connection"}</button>{connection&&<><button type="button" disabled={connectionBusy} onClick={testConnection}>Test connection</button><button type="button" disabled={connectionBusy} onClick={removeConnection}>Disconnect</button></>}</div>
+   </form>
+   {connectionError&&<p className="connector-message connector-error" role="alert">{connectionError}</p>}
+   {connectionMessage&&<p className="connector-message" role="status">{connectionMessage}</p>}
+   {connection&&<div className="connector-status"><span className={`connector-state ${connection.status==="connected"?"":"pending"}`}>{connection.status==="connected"?"Connected":connection.status==="failed"?"Connection failed":"Saved · not tested"}</span><small>Workspace: {connection.workspace_url} · Catalog/schema: {connection.catalog}.{connection.schema_name}</small>{connection.last_tested_at&&<small>Last checked: {new Date(connection.last_tested_at).toLocaleString()}</small>}</div>}
+   {connection?.status==="connected"&&<div className="table-browser"><div className="connector-actions"><button type="button" disabled={connectionBusy} onClick={browseTables}>Browse tables</button>{tables.length>0&&<><select aria-label="Table to preview" value={selectedTable} onChange={e=>{setSelectedTable(e.target.value);setPreview(null)}}>{tables.map(t=><option key={t} value={t}>{t}</option>)}</select><button type="button" disabled={connectionBusy||!selectedTable} onClick={previewTable}>Preview 50 rows</button></>}</div>
+   {tables.length>0&&<small>{tables.length} table(s) listed · preview capped at 50 rows</small>}
+   {preview&&<div className="table-scroll databricks-preview"><table><thead><tr>{preview.columns.map((column:string)=><th key={column}>{column}</th>)}</tr></thead><tbody>{preview.rows.map((row:Record<string,unknown>,index:number)=><tr key={index}>{preview.columns.map((column:string)=><td key={column}>{row[column]===null||row[column]===undefined?"—":String(row[column])}</td>)}</tr>)}</tbody></table><small>Read-only preview · maximum {preview.limit} rows</small></div>}</div>}
+  </section>
+ </div>;
+}
+
 const nav = [
   ["dashboard", "Overview", LayoutDashboard],
   ["sales", "Sales", ChartNoAxesCombined],
@@ -88,6 +177,7 @@ const nav = [
   ["copilot", "Business copilot", Sparkles],
   ["reports", "Reports", FileText],
   ["admin", "Administration", ShieldCheck],
+  ["settings", "Settings", Palette],
 ] as const;
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => {
@@ -99,7 +189,8 @@ export default function App() {
   });
   const [verifiedToken, setVerifiedToken] = useState("");
   const [page, setPage] = useState(()=>{const route=window.location.hash.replace("#/","");return nav.some(n=>n[0]===route)?route:"dashboard"}),
-    [dark, setDark] = useState(() => {try {return localStorage.getItem("smartbiz-theme") === "dark"} catch {return false}}),
+    [activeTheme, setActiveTheme] = useState<ThemeId>(()=>initialTheme(session?.email)),
+    [themeOwnerEmail, setThemeOwnerEmail] = useState<string | null>(()=>session?.email?.trim().toLowerCase() ?? null),
     [mobile, setMobile] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -114,8 +205,40 @@ export default function App() {
     [result, setResult] = useState<any>(null),
     [modal, setModal] = useState(false),
     [notes, setNotes] = useState<any[] | null>(null);
+  const [dailyQuote, setDailyQuote] = useState<DailyQuote | null>(null);
+  const [dailyQuoteReady, setDailyQuoteReady] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [tutorialTrackId, setTutorialTrackId] = useState<TutorialTrackId | null>(null);
+  const [tutorialStep, setTutorialStep] = useState(0);
+  useEffect(() => {
+    if (!mobile) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobile(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobile]);
+
   useEffect(()=>{window.history.replaceState(null,"",`#/${page}`)},[page]);
-  useEffect(() => {try {localStorage.setItem("smartbiz-theme", dark ? "dark" : "light")} catch {/* Storage can be disabled by browser policy. */}}, [dark]);
+  useEffect(() => {
+    const nextOwner = session?.email?.trim().toLowerCase() ?? null;
+    if (nextOwner === themeOwnerEmail) return;
+    try {
+      const saved = nextOwner ? localStorage.getItem(themeStorageKey(nextOwner)) : localStorage.getItem("smartbiz-theme-v2");
+      if (saved && themes.some((theme) => theme.id === saved)) setActiveTheme(saved as ThemeId);
+      else setActiveTheme(localStorage.getItem("smartbiz-theme") === "dark" ? "midnight" : "nexora");
+    } catch { setActiveTheme("nexora"); }
+    setThemeOwnerEmail(nextOwner);
+  }, [session?.email, themeOwnerEmail]);
+  useEffect(() => {
+    const currentOwner = session?.email?.trim().toLowerCase() ?? null;
+    if (currentOwner !== themeOwnerEmail) return;
+    try {
+      localStorage.setItem("smartbiz-theme-v2", activeTheme);
+      if (currentOwner) localStorage.setItem(themeStorageKey(currentOwner), activeTheme);
+      localStorage.setItem("smartbiz-theme", themes.find((theme) => theme.id === activeTheme)?.dark ? "dark" : "light");
+    } catch {/* Storage can be disabled by browser policy. */}
+  }, [activeTheme, session?.email, themeOwnerEmail]);
   useEffect(()=>{const navigate=()=>{const route=window.location.hash.replace("#/","");if(nav.some(n=>n[0]===route))setPage(route)};window.addEventListener("hashchange",navigate);return()=>window.removeEventListener("hashchange",navigate)},[]);
   // Treat the server as authoritative for role and module permissions on every app load/token change.
   useEffect(() => {
@@ -125,7 +248,7 @@ export default function App() {
     let live = true;
     (async () => {
       try {
-        const response = await fetch("/api/auth/me", {
+        const response = await fetch(apiUrl("/auth/me"), {
           headers: { Authorization: `Bearer ${accessToken}` },
         });
         if (response.status === 401) {
@@ -155,9 +278,76 @@ export default function App() {
     })();
     return () => { live = false; };
   }, [session?.access_token, refresh]);
+  // Show one quote for each authenticated account once per local calendar day.
+  useEffect(() => {
+    if (!session || verifiedToken !== session.access_token) {
+      setDailyQuote(null);
+      setDailyQuoteReady(false);
+      return;
+    }
+    setDailyQuoteReady(false);
+    const email = session.email.trim().toLowerCase();
+    const today = getLocalDateKey();
+    try {
+      if (localStorage.getItem(getQuoteStorageKey(email)) === today) {
+        setDailyQuote(null);
+        setDailyQuoteReady(true);
+        return;
+      }
+      // Mark it before opening so refreshing or dismissing won't repeatedly interrupt the user.
+      localStorage.setItem(getQuoteStorageKey(email), today);
+    } catch {
+      // Still show today's quote when browser storage is disabled.
+    }
+    setDailyQuote(getDailyQuote(email));
+    setDailyQuoteReady(true);
+  }, [session?.access_token, session?.email, verifiedToken]);
+
+  // The first-time tutorial appears only after the daily quote has been handled.
+  useEffect(() => {
+    if (!session || verifiedToken !== session.access_token || !dailyQuoteReady || dailyQuote) return;
+    const key = tutorialStorageKey(session.email);
+    try {
+      if (localStorage.getItem(key)) return;
+    } catch { /* Keep onboarding available if browser storage is disabled. */ }
+    setTutorialTrackId(null);
+    setTutorialStep(0);
+    setTutorialOpen(true);
+  }, [session?.access_token, session?.email, verifiedToken, dailyQuoteReady, dailyQuote]);
+
+  function closeTutorial(status: "completed" | "dismissed" = "dismissed") {
+    if (session) {
+      try { localStorage.setItem(tutorialStorageKey(session.email), status); }
+      catch { /* The guide can still be closed when storage is unavailable. */ }
+    }
+    setTutorialOpen(false);
+    setTutorialTrackId(null);
+    setTutorialStep(0);
+  }
+
+  function openTutorial() {
+    setTutorialTrackId(null);
+    setTutorialStep(0);
+    setTutorialOpen(true);
+  }
+
+  function selectTutorialTrack(trackId: TutorialTrackId) {
+    setTutorialTrackId(trackId);
+    setTutorialStep(0);
+  }
+
+  useEffect(() => {
+    if (!dailyQuote) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDailyQuote(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [dailyQuote]);
+
   const query = `?start=${start}&end=${end}`;
   const api = useCallback(async (path: string, method = "GET", body?: unknown) => {
-    const r = await fetch("/api" + path, {
+    const r = await fetch(apiUrl(path), {
       method,
       headers: {
         "Content-Type": "application/json",
@@ -227,6 +417,8 @@ export default function App() {
         password: f.get("password"),
       });
       sessionStorage.setItem("smartbiz", JSON.stringify(s));
+      setTutorialOpen(false);
+      setTutorialTrackId(null);
       setSession(s);
     } catch (e) {
       setError((e as Error).message);
@@ -238,7 +430,7 @@ export default function App() {
     setError("");
     setBusy(true);
     try {
-      const r = await fetch("/api/reports/" + format + query, {
+      const r = await fetch(apiUrl("/reports/" + format + query), {
         headers: { Authorization: `Bearer ${session!.access_token}` },
       });
       if (!r.ok) throw Error("Could not export this report");
@@ -296,6 +488,7 @@ export default function App() {
     }
   }
   const label = nav.find((n) => n[0] === page)?.[1] || "Overview";
+  const selectedTheme = themes.find((theme) => theme.id === activeTheme) ?? themes[0];
   if (session && verifiedToken !== session.access_token)
     return <main className="panel" style={{ margin: "10vh auto", padding: 32, maxWidth: 540 }}>
       <h1>Verifying your session</h1>
@@ -306,7 +499,7 @@ export default function App() {
     return (
       <div className="login">
         <section className="login-story">
-          <Logo />
+          <Logo variant="full" />
           <div>
             <span className="eyebrow">NEXORA INTELLIGENCE PLATFORM</span>
             <h1>
@@ -328,13 +521,15 @@ export default function App() {
           <small>SMARTBIZ 360 · MBA project demonstration</small>
         </section>
         <section className="login-form">
+          <Logo variant="full" />
           <span className="pill">SYNTHETIC DATA ENVIRONMENT</span>
           <h2>Welcome to your workspace</h2>
           <p>Sign in to Nexora Retail & E-Commerce. Demo-only accounts use the locally configured password; all business data is synthetic.</p>
-          <form onSubmit={login}>
+          <form data-testid="login-form" onSubmit={login}>
             <label>
               Work email
               <input
+                data-testid="login-email"
                 name="email"
                 type="email"
                 autoComplete="username"
@@ -345,6 +540,7 @@ export default function App() {
             <label>
               Password
               <input
+                data-testid="login-password"
                 name="password"
                 type="password"
                 required
@@ -356,7 +552,7 @@ export default function App() {
                 {error}
               </p>
             )}
-            <button className="primary" disabled={busy}>
+            <button data-testid="login-submit" className="primary" disabled={busy}>
               {busy ? "Signing in…" : "Sign in to SMARTBIZ"}{" "}
               <ArrowUpRight size={17} />
             </button>
@@ -370,11 +566,11 @@ export default function App() {
       </div>
     );
   return (
-    <div className={dark ? "app dark" : "app"}>
-      <aside className={mobile ? "sidebar open" : "sidebar"}>
-        <Logo />
+    <div className={`app theme-${activeTheme}${selectedTheme.dark ? " dark" : ""}`}>
+      <aside id="workspace-navigation" aria-label="Workspace navigation" className={mobile ? "sidebar open" : "sidebar"}>
+        <Logo variant="full" />
         <div className="workspace">
-          <span className="avatar">N</span>
+          <span className="avatar workspace-logo"><img src="/assets/nexora-icon.svg" alt="" aria-hidden="true" /></span>
           <div>
             <b>Nexora Retail</b>
             <small>Enterprise workspace</small>
@@ -384,10 +580,11 @@ export default function App() {
         <span className="nav-caption">WORKSPACE</span>
         <nav>
           {nav
-            .filter((n) => session.modules.includes(n[0]))
+            .filter((n) => n[0] === "settings" || session.modules.includes(n[0]))
             .map(([id, name, Icon], i) => (
               <button
                 key={id}
+                data-testid={`nav-${id}`}
                 className={page === id ? "selected" : ""}
                 onClick={() => {
                   setPage(id);
@@ -404,12 +601,23 @@ export default function App() {
           <span className="status-dot" /> Synthetic demo · 30 months
         </div>
       </aside>
+      {mobile && (
+        <button
+          className="mobile-nav-backdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setMobile(false)}
+        />
+      )}
       <div className="main">
         <header>
           <div className="breadcrumb">
             <button
               className="icon mobile-toggle"
-              aria-label="Toggle navigation"
+              data-testid="mobile-nav-toggle"
+              aria-label={mobile ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobile}
+              aria-controls="workspace-navigation"
               onClick={() => setMobile(!mobile)}
             >
               <Menu size={20} />
@@ -422,12 +630,15 @@ export default function App() {
             <span className="live">
               <i /> Connected demo workspace
             </span>
+            <button data-testid="tutorial-open" className="tutorial-trigger" type="button" onClick={openTutorial} aria-label="Open newcomer tutorial">
+              <BookOpen size={16} /> <span>Tutorial</span>
+            </button>
             <button
               className="icon"
               aria-label="Toggle color theme"
-              onClick={() => setDark(!dark)}
+              onClick={() => setActiveTheme(selectedTheme.dark ? "nexora" : "midnight")}
             >
-              {dark ? <Sun size={19} /> : <Moon size={19} />}
+              {selectedTheme.dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               className="icon"
@@ -442,7 +653,7 @@ export default function App() {
             >
               <Bell size={19} />
             </button>
-            <span className="avatar small">{session.role.slice(0, 1)}</span>
+            <TeamPresence token={session.access_token} email={session.email} role={session.role} />
             <button
               className="icon"
               aria-label="Sign out"
@@ -457,6 +668,8 @@ export default function App() {
                 } finally {
                   sessionStorage.removeItem("smartbiz");
                   setSession(null);
+                  setTutorialOpen(false);
+                  setTutorialTrackId(null);
                   setPage("dashboard");
                   setBusy(false);
                 }
@@ -505,14 +718,14 @@ export default function App() {
               </p>
             </div>
             <div className="heading-actions">
-              {session.modules.includes("reports") && !BUSINESS_MODULES.includes(page) && !["reports","dashboard","forecasting","simulations","copilot","admin"].includes(page) && (
+              {session.modules.includes("reports") && !BUSINESS_MODULES.includes(page) && !["reports","dashboard","forecasting","simulations","copilot","admin","settings"].includes(page) && (
                 <button onClick={() => download("pdf")} disabled={busy}>
                   <Download size={16} /> Export report
                 </button>
               )}
             </div>
           </div>
-          <div className="filterbar" style={["dashboard","reports","admin"].includes(page) ? {display:"none"} : undefined}>
+          <div className="filterbar" style={["dashboard","reports","admin","settings"].includes(page) ? {display:"none"} : undefined}>
             <span className="pill">
               <i /> Synthetic business data
             </span>
@@ -553,7 +766,7 @@ export default function App() {
               Updating your workspace…
             </div>
           )}
-          {!session.modules.includes(page) ? (
+          {!session.modules.includes(page) && page !== "settings" ? (
             <section className="panel" role="alert" style={{ padding: 24 }}>
               <h2>Access denied</h2>
               <p>Your account is not authorized to access this module. Contact an administrator if you believe this is incorrect.</p>
@@ -567,6 +780,7 @@ export default function App() {
               {page === "copilot" && <CopilotPage api={api} token={session.access_token}/>}
               {page === "reports" && <ReportsPage api={api} token={session.access_token}/>}
               {page === "admin" && <AdminPage api={api}/>}
+              {page === "settings" && <ThemeSettings activeTheme={activeTheme} onThemeChange={setActiveTheme} api={api} />}
             </>
           )}
           <footer>
@@ -578,6 +792,96 @@ export default function App() {
           </footer>
         </main>
       </div>
+      {tutorialOpen && session && (() => {
+        const selectedTrack = tutorialTracks.find((track) => track.id === tutorialTrackId);
+        const step = selectedTrack?.steps[tutorialStep];
+        const stepCount = selectedTrack?.steps.length ?? 0;
+        const isLastStep = Boolean(selectedTrack && tutorialStep === selectedTrack.steps.length - 1);
+        return (
+          <div className="tutorial-backdrop" onClick={() => closeTutorial("dismissed")}>
+            <section className="tutorial-dialog" role="dialog" data-testid="newcomer-tutorial" aria-modal="true" aria-labelledby="tutorial-title" onClick={(event) => event.stopPropagation()}>
+              <div className="tutorial-accent" />
+              <header className="tutorial-dialog-header">
+                <div className="tutorial-brand"><span><BookOpen size={18} /></span><div><b>Nexora Learning Center</b><small>SMARTBIZ 360 · NEW USER GUIDE</small></div></div>
+                <button data-testid="tutorial-close" type="button" className="tutorial-close" aria-label="Close tutorial" onClick={() => closeTutorial("dismissed")}><X size={18} /></button>
+              </header>
+              {!selectedTrack ? (
+                <div className="tutorial-choice-screen">
+                  <span className="tutorial-eyebrow">START HERE, GO ANYWHERE</span>
+                  <h2 id="tutorial-title">Welcome to Nexora. What would you like to learn?</h2>
+                  <p className="tutorial-intro">Choose a path that fits your work. You can switch paths or reopen this guide whenever you need it.</p>
+                  <div className="tutorial-track-grid">
+                    {tutorialTracks.map((track) => {
+                      const TrackIcon = track.icon;
+                      const locked = Boolean(track.adminOnly && session.role.trim().toUpperCase() !== "ADMIN");
+                      return (
+                        <button type="button" key={track.id} data-testid={`tutorial-track-${track.id}`} className={`tutorial-track-card ${locked ? "locked" : ""}`} onClick={() => selectTutorialTrack(track.id)}>
+                          <span className="tutorial-track-icon"><TrackIcon size={19} /></span>
+                          <span className="tutorial-track-copy"><b>{track.label}</b><small>{track.subtitle}</small><em>{track.length}{locked ? " · ADMIN ACCESS REQUIRED" : ""}</em></span>
+                          <ChevronRight size={17} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="tutorial-dialog-footer"><span>About 3–5 minutes per path</span><button type="button" className="tutorial-secondary" data-testid="tutorial-skip" onClick={() => closeTutorial("dismissed")}>Skip for now</button></div>
+                </div>
+              ) : (
+                <div className="tutorial-step-screen">
+                  <button type="button" className="tutorial-backlink" onClick={() => { setTutorialTrackId(null); setTutorialStep(0); }}><ChevronRight size={15} /> All learning paths</button>
+                  <div className="tutorial-step-progress-top"><span>{selectedTrack.label}</span><span>STEP {tutorialStep + 1} OF {stepCount}</span></div>
+                  <div className="tutorial-progress"><i style={{ width: `${((tutorialStep + 1) / stepCount) * 100}%` }} /></div>
+                  <div className="tutorial-step-content">
+                    <span className="tutorial-step-number">{String(tutorialStep + 1).padStart(2, "0")}</span>
+                    <h2 id="tutorial-title">{step?.title}</h2>
+                    <p className="tutorial-step-body">{step?.body}</p>
+                    <div className="tutorial-tip-list">
+                      {step?.tips.map((tip, index) => <div className="tutorial-tip" key={tip}><span>{index + 1}</span><p>{tip}</p></div>)}
+                    </div>
+                  </div>
+                  <div className="tutorial-dialog-footer tutorial-navigation">
+                    <button type="button" className="tutorial-secondary" data-testid="tutorial-skip" onClick={() => closeTutorial("dismissed")}>Skip tutorial</button>
+                    <div className="tutorial-nav-buttons">
+                      <button type="button" className="tutorial-secondary" data-testid="tutorial-back" disabled={tutorialStep === 0} onClick={() => setTutorialStep((current) => Math.max(0, current - 1))}>Back</button>
+                      {isLastStep ? (
+                        <button type="button" className="tutorial-primary" data-testid="tutorial-finish" onClick={() => closeTutorial("completed")}>Finish guide <Check size={16} /></button>
+                      ) : (
+                        <button type="button" className="tutorial-primary" data-testid="tutorial-next" onClick={() => setTutorialStep((current) => Math.min(stepCount - 1, current + 1))}>Next step <ArrowUpRight size={16} /></button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        );
+      })()}
+      {dailyQuote && (
+        <div className="daily-quote-backdrop" onClick={() => setDailyQuote(null)}>
+          <section
+            className="daily-quote-card"
+            role="dialog"
+            aria-modal="true"
+            data-testid="daily-quote-dialog"
+            aria-labelledby="daily-quote-title"
+            aria-describedby="daily-quote-text"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button data-testid="quote-dismiss" className="daily-quote-close" type="button" aria-label="Close quote of the day" onClick={() => setDailyQuote(null)}>
+              <X size={18} />
+            </button>
+            <div className="daily-quote-mark"><Sparkles size={18} /></div>
+            <span className="daily-quote-kicker">YOUR DAILY RESET · {getLocalDateKey()}</span>
+            <h2 id="daily-quote-title">Quote of the Day</h2>
+            <div className="daily-quote-glyph" aria-hidden="true">“</div>
+            <blockquote id="daily-quote-text">{dailyQuote.text}</blockquote>
+            <div className="daily-quote-rule"><span /></div>
+            <p className="daily-quote-footer">A Nexora Daily Insight</p>
+            <button className="daily-quote-continue" type="button" onClick={() => setDailyQuote(null)}>
+              Let’s get started <ArrowUpRight size={16} />
+            </button>
+          </section>
+        </div>
+      )}
       {modal && (
         <div className="modal-backdrop">
           <section

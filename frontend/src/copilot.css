@@ -1,1 +1,77 @@
 .nexora-copilot{max-width:1400px;margin:auto}.copilot-welcome{display:flex;gap:16px;align-items:start;margin-bottom:20px}.copilot-welcome h2{margin:0 0 10px}.copilot-welcome p{line-height:1.7}.copilot-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}.copilot-history{align-self:start;max-height:70vh;overflow:auto}.copilot-history button{width:100%;text-align:left;display:flex;align-items:start;gap:8px;line-height:1.5;margin:8px 0;white-space:normal}.copilot-history .selected{border-color:#218d73;background:#218d7318}.copilot-history h3{margin-top:24px}.copilot-history small,.copilot-welcome small{color:var(--muted);line-height:1.6}.copilot-chat{min-width:0}.copilot-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.copilot-suggestions button{font-size:11px;text-align:left;white-space:normal}.copilot-question{padding:16px 20px;margin:24px 0 12px 35px;background:#218d731a;border-radius:12px;font-weight:600;line-height:1.6}.copilot-answer-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.copilot-answer{font-size:15px;line-height:1.9}.copilot-period{font-size:11px;color:var(--muted)}.copilot-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.copilot-metrics>div{padding:14px;background:#218d730b;border:1px solid var(--line);border-radius:8px}.copilot-metrics strong{display:block;font-size:20px;margin:8px 0}.copilot-turn ul{padding-left:20px;font-size:12px;line-height:1.9}.copilot-turn li{margin:8px 0}.copilot-turn li small{display:block;color:var(--muted)}.copilot-turn h3{margin-top:24px}.copilot-turn summary{cursor:pointer;font-weight:600;padding:16px 0}.copilot-turn td{max-width:340px;min-width:100px;white-space:normal;overflow-wrap:anywhere}.copilot-turn pre{white-space:pre-wrap;max-height:350px;overflow:auto;font-size:11px}.copilot-links{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.copilot-links a{color:#218d73}.copilot-composer{margin-top:24px}.copilot-composer fieldset{border:0;padding:0;min-width:0}.copilot-composer textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;padding:14px;margin:10px 0;font:inherit}.copilot-dates{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.copilot-dates label{display:grid;gap:6px;font-size:11px}.copilot-composer button{display:flex;gap:8px;margin-top:18px}.copilot-optin{display:flex;gap:10px;font-size:11px;line-height:1.6}@media(max-width:900px){.copilot-layout{grid-template-columns:1fr}.copilot-history{max-height:200px}.copilot-question{margin-left:0}}
+
+
+/* Nexi — friendly Business Copilot mascot and smart shortcuts */
+.nexi-hero {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0,1fr);
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 14% 44%, rgba(32,211,164,.13), transparent 45%),
+    linear-gradient(120deg, rgba(9,67,53,.07), rgba(24,185,145,.025));
+}
+.nexi-pet-stage { min-height: 190px; position: relative; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+.nexi-pet {
+  display:block;
+  position:relative;
+  z-index:1;
+  width: min(100%, 178px);
+  max-height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 13px rgba(6,52,41,.2));
+  animation: nexi-float 3.8s ease-in-out infinite;
+}
+.nexi-orbit { position:absolute; border:1px solid rgba(31,201,155,.24); border-radius:50%; transform:rotate(-15deg); pointer-events:none; }
+.nexi-orbit-one { width:155px; height:42px; bottom:22px; }
+.nexi-orbit-two { width:123px; height:28px; bottom:28px; transform:rotate(15deg); border-color:rgba(71,219,181,.18); }
+.nexi-pet-status { position:absolute; z-index:2; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap; display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.11em; }
+.nexi-pet-status > span { width:7px; height:7px; border-radius:50%; background:#20bd84; box-shadow:0 0 0 3px rgba(32,189,132,.12); }
+.nexi-hero-copy { min-width:0; }
+.nexi-hero-eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; color:#15876a; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.nexi-hero-copy h2 { margin:0 0 9px; font-size:clamp(23px,3vw,32px); line-height:1.18; letter-spacing:-.035em; }
+.nexi-hero-copy h2 span { display:inline-block; transform-origin:70% 80%; animation:nexi-wave 2.8s ease-in-out infinite; }
+.nexi-hero-copy p { max-width:660px; line-height:1.7; margin:0 0 14px; font-size:14px; }
+.nexi-value-pills { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 10px; }
+.nexi-value-pills span { padding:6px 9px; font-size:10px; border-radius:999px; color:var(--text); background:rgba(31,170,129,.075); border:1px solid rgba(31,170,129,.16); }
+.nexi-hero-copy > small { color:var(--muted); font-size:10px; line-height:1.6; }
+.nexi-quick-actions { margin-bottom:18px; padding:18px; }
+.nexi-section-heading { display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:14px; }
+.nexi-section-heading h3 { margin:0 0 4px; font-size:16px; }
+.nexi-section-heading p { margin:0; color:var(--muted); line-height:1.5; font-size:12px; }
+.nexi-sparkle-mark { flex-shrink:0; display:flex; align-items:center; gap:5px; padding:6px 8px; border-radius:8px; background:rgba(31,170,129,.08); color:#148966; font-size:9px; font-weight:800; letter-spacing:.08em; }
+.nexi-quick-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.nexi-quick-card { display:flex; align-items:center; gap:11px; min-width:0; text-align:left; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--text); transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease; }
+.nexi-quick-card:hover:not(:disabled) { border-color:rgba(27,174,132,.55); transform:translateY(-2px); box-shadow:0 7px 18px rgba(10,70,51,.08); }
+.nexi-quick-card:disabled { opacity:.6; cursor:not-allowed; }
+.nexi-quick-icon { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(145deg,rgba(32,211,164,.17),rgba(32,211,164,.06)); color:#139b76; }
+.nexi-quick-copy { min-width:0; flex:1; display:flex; flex-direction:column; gap:4px; }
+.nexi-quick-copy strong { font-size:12px; }
+.nexi-quick-copy small { color:var(--muted); line-height:1.45; font-size:10px; }
+.nexi-quick-arrow { flex:0 0 16px; color:var(--muted); }
+.copilot-suggestion-label { display:flex; align-items:center; gap:7px; margin:2px 0 9px; color:var(--muted); font-size:11px; font-weight:700; }
+@keyframes nexi-float { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-5px) rotate(-1deg); } }
+@keyframes nexi-wave { 0%,70%,100% { transform:rotate(0deg); } 75%,85% { transform:rotate(12deg); } 80%,90% { transform:rotate(-6deg); } }
+@media(max-width:740px) {
+ .nexi-hero { grid-template-columns:110px minmax(0,1fr); gap:13px; padding:16px; }
+ .nexi-pet-stage { min-height:150px; }
+ .nexi-pet { width:112px; }
+ .nexi-orbit-one { width:104px; }
+ .nexi-orbit-two { width:86px; }
+ .nexi-hero-copy h2 { font-size:23px; }
+ .nexi-value-pills span { font-size:9px; }
+ .nexi-sparkle-mark { display:none; }
+ .nexi-quick-grid { grid-template-columns:1fr; }
+}
+@media(max-width:440px) {
+ .nexi-hero { grid-template-columns:1fr; text-align:center; }
+ .nexi-pet-stage { min-height:150px; }
+ .nexi-pet { width:125px; }
+ .nexi-hero-eyebrow,.nexi-value-pills { justify-content:center; }
+ .nexi-pet-status { bottom:0; }
+}
+@media(prefers-reduced-motion:reduce) { .nexi-pet,.nexi-hero-copy h2 span { animation:none !important; } .nexi-quick-card { transition:none; } }

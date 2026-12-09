@@ -9,9 +9,9 @@ from .db import get_db
 from .auth import current_user,require
 from .models import User,GeneratedReport,Audit
 from reporting.service import build,TYPES
-from reporting.exporters import export_all,MIMES
 
 router=APIRouter(prefix='/api/reporting',tags=['Reporting engine'])
+MIMES={'pdf':'application/pdf','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','csv':'text/csv'}
 class Request(BaseModel):
     model_config=ConfigDict(extra='forbid')
     report_type:Literal['executive','sales','finance','hr','marketing','supply-chain','customers','strategy','predictive']='executive'
@@ -33,6 +33,8 @@ def generate(body:Request,db:Session=Depends(get_db),user:User=Depends(current_u
     require(db,user,'reports')
     try:snapshot=build(db,body.report_type,body.start,body.end)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    from reporting.exporters import export_all
+
     files=export_all(snapshot)
     r=GeneratedReport(id=str(uuid4()),user_id=user.id,report_type=body.report_type,title=snapshot['title'],start=date.fromisoformat(snapshot['period']['start']),end=date.fromisoformat(snapshot['period']['end']),snapshot=snapshot,**files)
     db.add(r);db.add(Audit(user_id=user.id,action='Generated report '+r.id));db.commit();db.refresh(r)

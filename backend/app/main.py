@@ -13,9 +13,9 @@ from .db import get_db
 from .models import *
 from .auth import current_user, passwords, token, require, role_name, PERMISSIONS, DUMMY_PASSWORD_HASH
 from .security_audit import add_security_event, install_audit_middleware
+from .login_throttle import login_throttle
 from analytics.service import summary
 from analytics.enterprise import rfm, campaign_roi, cash_flow, temporal_records
-from ml.service import forecast
 from .schemas import (
     DashboardResponse,
     ModuleResponse,
@@ -38,6 +38,10 @@ from .executive import router as executive_router
 app.include_router(executive_router)
 from .admin import router as admin_router
 app.include_router(admin_router)
+from .presence import router as presence_router
+app.include_router(presence_router)
+from .databricks import router as databricks_router
+app.include_router(databricks_router)
 
 from sqlalchemy.exc import OperationalError
 
@@ -131,11 +135,15 @@ def health(db: Session = Depends(get_db)):
 @app.post("/api/auth/login", response_model=SessionResponse)
 def login(body: Login, request: Request, db: Session = Depends(get_db)):
     email = body.email.strip().lower()
+    client_host = request.client.host if request.client else "unknown"
+    throttle_key = login_throttle.key_for(email, client_host)
+    login_throttle.enforce(throttle_key)
     user = db.scalar(select(User).where(User.email == email))
     # Verify a dummy hash for unknown accounts so responses are less distinguishable.
     stored_hash = user.password_hash if user is not None else DUMMY_PASSWORD_HASH
     password_valid = passwords.verify(body.password, stored_hash)
     if user is None or not password_valid or not user.active:
+        login_throttle.record_failure(throttle_key)
         add_security_event(
             db,
             request,
@@ -147,6 +155,7 @@ def login(body: Login, request: Request, db: Session = Depends(get_db)):
         )
         db.commit()
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    login_throttle.clear(throttle_key)
     role = role_name(db, user)
     request.state.actor_id = user.id
     add_security_event(db, request, "auth.login", "auth", f"user:{user.id}")
@@ -293,6 +302,8 @@ def data_quality(db: Session = Depends(get_db), user: User = Depends(current_use
 @app.get("/api/forecasting")
 def forecasting(db: Session = Depends(get_db), user: User = Depends(current_user)):
     require(db, user, "forecasting")
+    from ml.service import forecast
+
     return forecast(summary(db)["trend"])
 
 

@@ -33,6 +33,24 @@ class User(Base):
     token_version: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default="0"
     )
+    avatar_key: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="mint-fox", server_default="'mint-fox'"
+    )
+    avatar_data: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    avatar_mime_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    avatar_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class UserPresence(Base):
+    __tablename__ = "user_presence"
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    last_seen_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, index=True
+    )
 
 
 class Branch(Base):
@@ -236,6 +254,24 @@ class GeneratedReport(Base):
     xlsx: Mapped[bytes] = mapped_column(LargeBinary)
     csv: Mapped[bytes] = mapped_column(LargeBinary)
     deleted: Mapped[bool] = mapped_column(default=False)
+
+class DatabricksConnection(Base):
+    """One encrypted Databricks service-principal credential set per signed-in account."""
+    __tablename__ = "databricks_connections"
+    __table_args__ = (UniqueConstraint("user_id", name="uq_databricks_connections_user_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    workspace_host: Mapped[str] = mapped_column(String(255))
+    http_path: Mapped[str] = mapped_column(String(300))
+    catalog: Mapped[str] = mapped_column(String(128))
+    schema_name: Mapped[str] = mapped_column(String(128))
+    client_id: Mapped[str] = mapped_column(String(255))
+    encrypted_client_secret: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    connection_status: Mapped[str] = mapped_column(String(24), nullable=False, default="not_tested", server_default="not_tested")
+    last_tested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
 
 class SecurityEvent(Base):
     __tablename__ = "security_events"

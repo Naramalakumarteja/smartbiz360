@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Nexi, the Nexora Business Copilot pet</title>
+<desc id="desc">A friendly robotic fox with mint green glowing eyes, cream fur, teal accents, and an Nexora N pendant.</desc>
+<defs>
+ <linearGradient id="fur" x1="62" y1="55" x2="240" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".54" stop-color="#F0F8F6"/><stop offset="1" stop-color="#BBDDD5"/></linearGradient>
+ <linearGradient id="ear" x1="68" y1="5" x2="124" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#8AFFF0"/><stop offset="1" stop-color="#0BAF91"/></linearGradient>
+ <linearGradient id="mint" x1="70" y1="40" x2="240" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#70FFE1"/><stop offset=".52" stop-color="#10C9A0"/><stop offset="1" stop-color="#08795F"/></linearGradient>
+ <linearGradient id="visor" x1="81" y1="103" x2="250" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#061A22"/><stop offset=".52" stop-color="#102B35"/><stop offset="1" stop-color="#030C13"/></linearGradient>
+ <radialGradient id="eye" cx="0" cy="0" r="1" gradientTransform="translate(114 142) rotate(90) scale(19)" gradientUnits="userSpaceOnUse"><stop stop-color="#AFFFF3"/><stop offset=".45" stop-color="#39F6CF"/><stop offset="1" stop-color="#0A9F85"/></radialGradient>
+ <filter id="shadow" x="14" y="0" width="292" height="340" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#063A33" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="160" cy="315" rx="101" ry="14" fill="#13CDA6" opacity=".13"/>
+<ellipse cx="160" cy="312" rx="81" ry="8" stroke="#35E9C2" stroke-width="2" opacity=".65"/>
+<g filter="url(#shadow)">
+ <!-- fluffy tail -->
+ <path d="M217 241C258 218 280 244 274 270C270 290 244 302 215 287C231 279 239 262 217 241Z" fill="url(#fur)" stroke="#9CCFC4" stroke-width="2"/>
+ <path d="M244 250C263 247 269 260 260 273C253 283 240 284 232 278" stroke="url(#mint)" stroke-width="12" stroke-linecap="round"/>
+ <!-- ears -->
+ <path d="M75 111C56 84 37 44 43 20C45 10 55 8 64 17C90 40 111 58 130 81L75 111Z" fill="url(#fur)" stroke="#A3D6CC" stroke-width="3"/>
+ <path d="M69 88C55 64 52 42 55 31C70 42 87 58 101 76L69 88Z" fill="url(#ear)"/>
+ <path d="M208 78C224 52 245 25 265 20C276 17 281 25 277 37C269 60 257 91 238 111L208 78Z" fill="url(#fur)" stroke="#A3D6CC" stroke-width="3"/>
+ <path d="M231 77C245 56 258 41 266 36C263 53 253 71 243 89L231 77Z" fill="url(#ear)"/>
+ <!-- feet and body -->
+ <path d="M92 234C88 215 101 201 123 204L198 204C222 208 229 227 218 251L202 281C194 295 172 294 163 278L151 256L136 280C126 296 104 291 99 275L92 234Z" fill="url(#fur)" stroke="#B5DCD4" stroke-width="3"/>
+ <path d="M104 251C107 238 121 239 130 251L136 265C126 277 112 275 105 266Z" fill="#D5EAE5"/>
+ <path d="M178 250C187 239 201 241 207 252L200 268C192 277 180 270 178 250Z" fill="#D5EAE5"/>
+ <!-- arms -->
+ <path d="M100 214C81 220 73 239 85 254C93 265 107 262 114 251L122 232Z" fill="url(#fur)" stroke="#B5DCD4" stroke-width="3"/>
+ <path d="M202 215C219 224 226 240 214 253C204 264 193 256 189 246L185 230Z" fill="url(#fur)" stroke="#B5DCD4" stroke-width="3"/>
+ <!-- chest -->
+ <path d="M129 208C125 191 134 180 159 180C184 180 194 192 188 209L181 233C175 245 145 245 137 232Z" fill="url(#fur)" stroke="#B5DCD4" stroke-width="2.5"/>
+ <circle cx="159" cy="207" r="18" fill="url(#mint)" stroke="#B4FFF0" stroke-width="2"/>
+ <path d="M155 196H164V215H155Z" fill="#F2FFFC" opacity=".93"/>
+ <path d="M150 211L159 220L169 205" stroke="#F2FFFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+ <!-- neck and headphones -->
+ <path d="M125 115C129 91 191 91 196 115L198 137H123Z" fill="#0B2932"/>
+ <path d="M79 100C91 74 114 61 158 61C202 61 231 78 242 106C256 135 246 169 230 188C213 207 187 216 158 215C123 214 95 198 79 175C64 154 65 123 79 100Z" fill="url(#fur)" stroke="#B2DCD3" stroke-width="3"/>
+ <!-- visor -->
+ <path d="M82 112C90 95 116 87 158 87C199 87 228 98 238 115C249 135 241 160 226 176C210 194 186 202 158 201C127 201 104 190 88 173C75 158 73 132 82 112Z" fill="url(#visor)" stroke="#3E998A" stroke-width="2.5"/>
+ <!-- eyes -->
+ <ellipse cx="116" cy="143" rx="15" ry="20" fill="url(#eye)"/>
+ <ellipse cx="201" cy="143" rx="15" ry="20" fill="url(#eye)"/>
+ <ellipse cx="116" cy="143" rx="8" ry="12" fill="#03232A"/>
+ <ellipse cx="201" cy="143" rx="8" ry="12" fill="#03232A"/>
+ <circle cx="111" cy="137" r="4.5" fill="#E3FFF9"/>
+ <circle cx="196" cy="137" r="4.5" fill="#E3FFF9"/>
+ <!-- nose / smile -->
+ <path d="M153 161C157 156 162 156 166 161C164 168 156 168 153 161Z" fill="#75EAD7"/>
+ <path d="M148 173C155 181 166 181 173 173" stroke="#71F5DA" stroke-width="3.5" stroke-linecap="round"/>
+ <!-- headphone bands and side pads -->
+ <path d="M82 118C75 76 101 55 137 50C174 45 216 59 235 94" stroke="#0D323C" stroke-width="12" stroke-linecap="round"/>
+ <path d="M86 109C83 81 107 61 137 57C174 51 210 66 229 94" stroke="url(#mint)" stroke-width="4" stroke-linecap="round"/>
+ <rect x="66" y="120" width="20" height="43" rx="9" fill="#153E46" stroke="#79E9D6" stroke-width="2.5"/>
+ <rect x="234" y="120" width="20" height="43" rx="9" fill="#153E46" stroke="#79E9D6" stroke-width="2.5"/>
+ <rect x="72" y="130" width="8" height="23" rx="4" fill="url(#mint)"/>
+ <rect x="240" y="130" width="8" height="23" rx="4" fill="url(#mint)"/>
+ <!-- forehead sensor -->
+ <rect x="145" y="67" width="29" height="11" rx="5.5" fill="url(#mint)"/>
+ <circle cx="158" cy="72" r="3" fill="#EFFFFB"/>
+</g>
+</svg>

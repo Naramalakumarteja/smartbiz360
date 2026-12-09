@@ -3,7 +3,6 @@
 from datetime import date
 from io import BytesIO
 from typing import Literal
-import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, ConfigDict
@@ -94,6 +93,8 @@ def export(
     user: User = Depends(current_user),
 ):
     check_module(db, user, module)
+    import pandas as pd
+
     result = build_module(db, module, **params)
     tables = result["tables"]
     if dataset >= len(tables):

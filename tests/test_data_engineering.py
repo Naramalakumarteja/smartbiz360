@@ -5,7 +5,7 @@ from sqlalchemy import select, insert, update, create_engine
 from sqlalchemy.exc import IntegrityError
 from backend.app.db import Base, SessionLocal
 from database.generate import generate, fingerprint
-from database.quality import validate_database, validate
+from database.quality import OPERATIONAL_TABLES, validate_database, validate
 from analytics.enterprise import rfm, campaign_roi, cash_flow
 
 
@@ -15,6 +15,7 @@ def snapshot(client):
         return {
             t.name: [dict(r) for r in db.execute(select(t).order_by(t.c.id)).mappings()]
             for t in Base.metadata.sorted_tables
+            if t.name not in OPERATIONAL_TABLES
         }
 
 
