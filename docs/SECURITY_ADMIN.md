@@ -10,6 +10,14 @@
 - Admin can create users, edit email/role/status, deactivate users and reset passwords. Passwords must be 12–128 characters. Email addresses are normalized and unique. The last active administrator cannot be removed or demoted. Locked user rows are refreshed before session-version changes.
 - Administration shows user accounts, roles/modules, database reachability, database counts, activity/failed/denied counts over the preceding 24 hours, and paginated audit history with a result filter and actor email.
 
+## Login throttling
+
+- Failed login attempts are scoped to the normalized email and the ASGI client address. The compound identifier is HMAC-hashed with the server JWT secret before it is used as a storage key; plaintext email addresses are not stored in the throttle backend.
+- Eight failed attempts in a 15-minute window trigger HTTP 429 with a `Retry-After` header. A successful login clears the corresponding counter.
+- Set `REDIS_URL` to a private Redis/Valkey connection URL in hosted deployments so counters are shared across workers and survive application restarts.
+- If `REDIS_URL` is blank, the app uses a bounded process-local fallback for local development or a single process. Those counters reset when the process restarts and are not shared across instances.
+- If `REDIS_URL` is explicitly configured but the Redis service is unavailable, login fails closed with HTTP 503 rather than silently falling back to weaker protection.
+
 ## Audit semantics
 
 `security_events` stores UTC timestamp, actor ID (nullable for anonymous requests), action, module, entity, result and request ID. Passwords, tokens and request bodies are never stored in these events. The API exposes actor email from the current user record.
@@ -21,11 +29,12 @@ Events cover login success/failure, logout, business record creation/update, rep
 ## Configuration and activation
 
 - Keep `.env` private and excluded from version control. `JWT_SECRET` must be at least 32 characters; use a randomly generated value. Changing it invalidates existing JWTs.
+- Configure `REDIS_URL` for shared login-failure throttling in hosted deployments; never commit the Redis connection URL.
 - Configure explicit `CORS_ORIGINS`. Wildcard origins are rejected. Authentication uses Bearer headers, not ambient cookies.
 - Database queries use SQLAlchemy expressions/bound parameters. Dynamic analytical table choices are allowlisted. Validation responses omit submitted input. Unexpected errors return a generic message; diagnostics remain in server logs.
 - Apply `python -m alembic -c backend/alembic.ini upgrade head` from the project root. Existing installation already has migration 0007; these follow-up fixes require no new migration.
 - Restart an already-running backend to load Python changes. Vite reloads frontend changes automatically. Sign out and sign back in if an older browser session has stale permissions.
-- Production HTTPS, secret distribution/rotation, backup retention and infrastructure-level rate limiting remain deployment responsibilities. This local implementation is not a claim of independent penetration testing or production certification.
+- Production HTTPS, secret distribution/rotation, Redis availability, backup retention and infrastructure-level rate limiting remain deployment responsibilities. This local implementation is not a claim of independent penetration testing or production certification.
 
 ## Verification
 
