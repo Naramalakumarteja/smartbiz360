@@ -7,8 +7,8 @@ Use synthetic data only. Check `data/demo-readiness.json`, sign in once, and kee
 Current workspace commands, in PowerShell:
 
 ```powershell
-Set-Location 'C:\Users\tejak\Documents\Codex\2026-10-08\files-pasted-by-the-user-you-2\outputs\smartbiz360'
-$py = 'C:\Users\tejak\Documents\Codex\2026-10-08\files-pasted-by-the-user-you-2\work\venv\Scripts\python.exe'
+Set-Location 'C:\path\to\smartbiz360'
+$py = '.\.venv\Scripts\python.exe'
 & .\scripts\start-postgres.ps1
 & $py -m scripts.prepare_demo
 & $py -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
@@ -17,7 +17,7 @@ $py = 'C:\Users\tejak\Documents\Codex\2026-10-08\files-pasted-by-the-user-you-2\
 Run the frontend in a second terminal from the same project root:
 
 ```powershell
-Set-Location 'C:\Users\tejak\Documents\Codex\2026-10-08\files-pasted-by-the-user-you-2\outputs\smartbiz360\frontend'
+Set-Location 'C:\path\to\smartbiz360\frontend'
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
