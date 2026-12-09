@@ -18,3 +18,8 @@ services:
         sync: false
       - key: CORS_ORIGINS
         sync: false
+      - key: REDIS_URL
+        fromService:
+          name: smartbiz360-rate-limit
+          type: keyvalue
+          property: connectionString
