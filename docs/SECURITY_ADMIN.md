@@ -16,6 +16,7 @@
 - Eight failed attempts in a 15-minute window trigger HTTP 429 with a `Retry-After` header. A successful login clears the corresponding counter.
 - Set `REDIS_URL` to a private Redis/Valkey connection URL in hosted deployments so counters are shared across workers and survive application restarts.
 - If `REDIS_URL` is blank, the app uses a bounded process-local fallback for local development or a single process. Those counters reset when the process restarts and are not shared across instances.
+- The current Render Key Value resource uses the free plan with persistence disabled, so rate-limit counters can reset if that datastore itself restarts or is recreated. Treat this as abuse throttling, not a durable security audit log.
 - If `REDIS_URL` is explicitly configured but the Redis service is unavailable, login fails closed with HTTP 503 rather than silently falling back to weaker protection.
 
 ## Audit semantics
